@@ -1,4 +1,5 @@
-"""ib: doctor, download, workload, serve, chat, smoke, bench, report, failure-drill, down."""
+"""ib: doctor, download, workload, serve, chat, smoke, bench, report, schedule-audit,
+failure-drill, down."""
 
 from __future__ import annotations
 
@@ -140,8 +141,26 @@ def cmd_bench(args: argparse.Namespace) -> int:
 def cmd_report(args: argparse.Namespace) -> int:
     from .bench.report import build_report
 
-    print(build_report(Path(args.run)))
+    print(build_report(Path(args.run), Path(args.out) if args.out else None))
     return 0
+
+
+def cmd_schedule_audit(args: argparse.Namespace) -> int:
+    """Check arrival schedules of planned suites, or of saved runs. Loads no model."""
+    from .bench.schedule import audit_runs, audit_suites
+
+    paths = [Path(p) for p in args.paths]
+    result = audit_runs(paths) if args.records else audit_suites(ROOT, paths)
+    if args.json:
+        Path(args.json).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    for row in result["schedules"]:
+        print(f"{row['slot']:60} n={row['requests']:4} {row['schedule_sha256'][:12]}")
+    for message in result["warnings"]:
+        print("warning:", message)
+    for message in result["problems"]:
+        print("PROBLEM:", message)
+    print(f"{len(result['schedules'])} schedules, {len(result['problems'])} problems")
+    return 1 if result["problems"] else 0
 
 
 def cmd_drill(_: argparse.Namespace) -> int:
@@ -198,7 +217,13 @@ def main(argv: list[str] | None = None) -> int:
     bench.add_argument("suite")
     bench.add_argument("--model-path", default=str(DEFAULT_MODEL))
     bench.add_argument("--no-model", action="store_true", help="fixture suites need no weights")
-    add("report", cmd_report).add_argument("run")
+    report = add("report", cmd_report)
+    report.add_argument("run")
+    report.add_argument("--out", help="write here instead of into the run directory")
+    audit = add("schedule-audit", cmd_schedule_audit)
+    audit.add_argument("paths", nargs="+", help="suite files, or run directories with --records")
+    audit.add_argument("--records", action="store_true", help="audit saved per-request records")
+    audit.add_argument("--json", help="also write the result to this file")
     add("failure-drill", cmd_drill)
     add("down", cmd_down)
     args = parser.parse_args(argv)

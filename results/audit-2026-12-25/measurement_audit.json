@@ -1,0 +1,4468 @@
+{
+  "20261224T101520Z-cpu-r0": {
+    "closed-c1-short|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 46.5,
+          "compliant_per_s": {
+            "v1": 0.17204301075268819,
+            "v2": 0.17204301075268819,
+            "v2_timed_from_schedule": 0.17204301075268819
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 44.14,
+          "compliant_per_s": {
+            "v1": 0.18124150430442837,
+            "v2": 0.18124150430442837,
+            "v2_timed_from_schedule": 0.18124150430442837
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 41.875,
+          "compliant_per_s": {
+            "v1": 0.191044776119403,
+            "v2": 0.191044776119403,
+            "v2_timed_from_schedule": 0.191044776119403
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.18144309705883985,
+      "matches_report": true
+    },
+    "closed-c1-long|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 57.234,
+          "compliant_per_s": {
+            "v1": 0.13977705559626075,
+            "v2": 0.13977705559626075,
+            "v2_timed_from_schedule": 0.13977705559626075
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 56.984,
+          "compliant_per_s": {
+            "v1": 0.14039028499228656,
+            "v2": 0.14039028499228656,
+            "v2_timed_from_schedule": 0.14039028499228656
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 51.843,
+          "compliant_per_s": {
+            "v1": 0.15431205755841687,
+            "v2": 0.15431205755841687,
+            "v2_timed_from_schedule": 0.15431205755841687
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.14482646604898805,
+      "matches_report": true
+    },
+    "closed-c2-short|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 42.765,
+          "compliant_per_s": {
+            "v1": 0.02338360809072076,
+            "v2": 0.02338360809072076,
+            "v2_timed_from_schedule": 0.02338360809072076
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 42.031,
+          "compliant_per_s": {
+            "v1": 0.02379196307488003,
+            "v2": 0.02379196307488003,
+            "v2_timed_from_schedule": 0.02379196307488003
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 40.359,
+          "compliant_per_s": {
+            "v1": 0.02477762085284771,
+            "v2": 0.02477762085284771,
+            "v2_timed_from_schedule": 0.02477762085284771
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 3,
+        "v2": 3,
+        "v2_timed_from_schedule": 3
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.023984397339482832,
+      "matches_report": true
+    }
+  },
+  "20261224T102349Z-gpu-pilot": {
+    "closed-c1-short|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 6.61,
+          "compliant_per_s": {
+            "v1": 1.2102874432703339,
+            "v2": 1.2102874432703339,
+            "v2_timed_from_schedule": 1.2102874432703339
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.2102874432703339,
+      "matches_report": true
+    },
+    "closed-c1-short|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 6.625,
+          "compliant_per_s": {
+            "v1": 1.2075471698113207,
+            "v2": 1.2075471698113207,
+            "v2_timed_from_schedule": 1.2075471698113207
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.2075471698113207,
+      "matches_report": true
+    },
+    "closed-c4-short|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 55.75,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-short|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 55.828,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-long|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 70.891,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-long|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 70.312,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c16-mixed|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 48,
+          "completed": 48,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 74.937,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 48,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c16-mixed|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 48,
+          "completed": 48,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 75.656,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 48,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c32-mixed|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 64,
+          "completed": 64,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 73.406,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 64,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c32-mixed|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 64,
+          "completed": 0,
+          "rejected": 0,
+          "timeout": 64,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 60.39,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 64,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 64,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c1-short|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 31.25,
+          "compliant_per_s": {
+            "v1": 0.256,
+            "v2": 0.256,
+            "v2_timed_from_schedule": 0.256
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.256,
+      "matches_report": true
+    },
+    "closed-c4-short|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 78.0,
+          "compliant_per_s": {
+            "v1": 0.01282051282051282,
+            "v2": 0.01282051282051282,
+            "v2_timed_from_schedule": 0.01282051282051282
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 1,
+        "v2": 1,
+        "v2_timed_from_schedule": 1
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.01282051282051282,
+      "matches_report": true
+    },
+    "closed-c4-long|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 75.328,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    }
+  },
+  "20261224T104147Z-gpu-diagnose": {
+    "closed-c1-short|syncsched": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 9.0,
+          "compliant_per_s": {
+            "v1": 0.8888888888888888,
+            "v2": 0.8888888888888888,
+            "v2_timed_from_schedule": 0.8888888888888888
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.8888888888888888,
+      "matches_report": true
+    },
+    "closed-c2-short|syncsched": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 52.547,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-short|syncsched": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 56.062,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c1-short|default": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 7.516,
+          "compliant_per_s": {
+            "v1": 1.0643959552949083,
+            "v2": 1.0643959552949083,
+            "v2_timed_from_schedule": 1.0643959552949083
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.0643959552949083,
+      "matches_report": true
+    },
+    "closed-c2-short|default": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 51.234,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-short|default": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 54.531,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c1-short|eager": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 27.812,
+          "compliant_per_s": {
+            "v1": 0.2876456205953711,
+            "v2": 0.2876456205953711,
+            "v2_timed_from_schedule": 0.2876456205953711
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.2876456205953711,
+      "matches_report": true
+    },
+    "closed-c2-short|eager": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 52.375,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-short|eager": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 55.688,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    }
+  },
+  "20261225T061217Z-gpu-native": {
+    "closed-c1-short|native": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 6.5,
+          "compliant_per_s": {
+            "v1": 1.2307692307692308,
+            "v2": 1.2307692307692308,
+            "v2_timed_from_schedule": 1.2307692307692308
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 8,
+        "v2": 8,
+        "v2_timed_from_schedule": 8
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.2307692307692308,
+      "matches_report": true
+    },
+    "closed-c2-short|native": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 51.094,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 8,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c4-short|native": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 54.39,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 16,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    }
+  },
+  "20261225T061623Z-gpu-core": {
+    "closed-c1-short|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.641,
+          "compliant_per_s": {
+            "v1": 1.1627343636449885,
+            "v2": 1.1627343636449885,
+            "v2_timed_from_schedule": 1.1627343636449885
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.813,
+          "compliant_per_s": {
+            "v1": 1.1531254504383133,
+            "v2": 1.1531254504383133,
+            "v2_timed_from_schedule": 1.1531254504383133
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 26.234,
+          "compliant_per_s": {
+            "v1": 0.9148433330793239,
+            "v2": 0.9148433330793239,
+            "v2_timed_from_schedule": 0.9148433330793239
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 72,
+        "v2": 72,
+        "v2_timed_from_schedule": 72
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.0769010490542086,
+      "matches_report": true
+    },
+    "closed-c1-short|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.562,
+          "compliant_per_s": {
+            "v1": 1.1672016340836358,
+            "v2": 1.1672016340836358,
+            "v2_timed_from_schedule": 1.1672016340836358
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.61,
+          "compliant_per_s": {
+            "v1": 1.1644832605506301,
+            "v2": 1.1644832605506301,
+            "v2_timed_from_schedule": 1.1644832605506301
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.438,
+          "compliant_per_s": {
+            "v1": 1.1742831979632113,
+            "v2": 1.1742831979632113,
+            "v2_timed_from_schedule": 1.1742831979632113
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 72,
+        "v2": 72,
+        "v2_timed_from_schedule": 72
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.1686560308658258,
+      "matches_report": true
+    },
+    "closed-c1-short|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.719,
+          "compliant_per_s": {
+            "v1": 1.1583570635658071,
+            "v2": 1.1583570635658071,
+            "v2_timed_from_schedule": 1.1583570635658071
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.594,
+          "compliant_per_s": {
+            "v1": 1.1653879770783842,
+            "v2": 1.1653879770783842,
+            "v2_timed_from_schedule": 1.1653879770783842
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.219,
+          "compliant_per_s": {
+            "v1": 1.1870023245472303,
+            "v2": 1.1870023245472303,
+            "v2_timed_from_schedule": 1.1870023245472303
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 72,
+        "v2": 72,
+        "v2_timed_from_schedule": 72
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.1702491217304738,
+      "matches_report": true
+    },
+    "open-0.25|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 17,
+            "v2": 17,
+            "v2_timed_from_schedule": 17
+          },
+          "wall_seconds": 79.361,
+          "compliant_per_s": {
+            "v1": 0.21421145380735251,
+            "v2": 0.21421145380735251,
+            "v2_timed_from_schedule": 0.21421145380735251
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 14,
+            "v2": 14,
+            "v2_timed_from_schedule": 14
+          },
+          "wall_seconds": 74.363,
+          "compliant_per_s": {
+            "v1": 0.188266630343521,
+            "v2": 0.188266630343521,
+            "v2_timed_from_schedule": 0.188266630343521
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 18,
+            "v2": 18,
+            "v2_timed_from_schedule": 18
+          },
+          "wall_seconds": 88.132,
+          "compliant_per_s": {
+            "v1": 0.20423920994874198,
+            "v2": 0.20423920994874198,
+            "v2_timed_from_schedule": 0.20423920994874198
+          }
+        }
+      ],
+      "offered": 60,
+      "compliant": {
+        "v1": 49,
+        "v2": 49,
+        "v2_timed_from_schedule": 49
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.20223909803320517,
+      "matches_report": true
+    },
+    "open-0.25|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 89.407,
+          "compliant_per_s": {
+            "v1": 0.08947861685817864,
+            "v2": 0.08947861685817864,
+            "v2_timed_from_schedule": 0.08947861685817864
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 74.394,
+          "compliant_per_s": {
+            "v1": 0.026884025598197293,
+            "v2": 0.026884025598197293,
+            "v2_timed_from_schedule": 0.026884025598197293
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 99.866,
+          "compliant_per_s": {
+            "v1": 0.08010738331685521,
+            "v2": 0.08010738331685521,
+            "v2_timed_from_schedule": 0.08010738331685521
+          }
+        }
+      ],
+      "offered": 60,
+      "compliant": {
+        "v1": 18,
+        "v2": 18,
+        "v2_timed_from_schedule": 18
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.06549000859107705,
+      "matches_report": true
+    },
+    "open-0.25|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 7,
+            "v2": 7,
+            "v2_timed_from_schedule": 7
+          },
+          "wall_seconds": 89.345,
+          "compliant_per_s": {
+            "v1": 0.07834812098255342,
+            "v2": 0.07834812098255342,
+            "v2_timed_from_schedule": 0.07834812098255342
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 16,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 74.393,
+          "compliant_per_s": {
+            "v1": 0.026884386978467283,
+            "v2": 0.026884386978467283,
+            "v2_timed_from_schedule": 0.026884386978467283
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 22,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 99.709,
+          "compliant_per_s": {
+            "v1": 0.08023351902565563,
+            "v2": 0.08023351902565563,
+            "v2_timed_from_schedule": 0.08023351902565563
+          }
+        }
+      ],
+      "offered": 60,
+      "compliant": {
+        "v1": 17,
+        "v2": 17,
+        "v2_timed_from_schedule": 17
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.06182200899555878,
+      "matches_report": true
+    },
+    "open-0.5|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 48,
+          "completed": 48,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 100.524,
+          "compliant_per_s": {
+            "v1": 0.019895663584449004,
+            "v2": 0.019895663584449004,
+            "v2_timed_from_schedule": 0.019895663584449004
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 93.548,
+          "compliant_per_s": {
+            "v1": 0.05344831974535186,
+            "v2": 0.05344831974535186,
+            "v2_timed_from_schedule": 0.05344831974535186
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 40,
+          "completed": 40,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 4,
+            "v2": 4,
+            "v2_timed_from_schedule": 4
+          },
+          "wall_seconds": 98.268,
+          "compliant_per_s": {
+            "v1": 0.04070481386815348,
+            "v2": 0.04070481386815348,
+            "v2_timed_from_schedule": 0.04070481386815348
+          }
+        }
+      ],
+      "offered": 126,
+      "compliant": {
+        "v1": 11,
+        "v2": 11,
+        "v2_timed_from_schedule": 11
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.03801626573265145,
+      "matches_report": true
+    },
+    "open-0.5|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 48,
+          "completed": 48,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 30,
+            "v2": 30,
+            "v2_timed_from_schedule": 29
+          },
+          "wall_seconds": 89.055,
+          "compliant_per_s": {
+            "v1": 0.3368688926167209,
+            "v2": 0.3368688926167209,
+            "v2_timed_from_schedule": 0.3256399295294969
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 27,
+            "v2": 27,
+            "v2_timed_from_schedule": 27
+          },
+          "wall_seconds": 84.486,
+          "compliant_per_s": {
+            "v1": 0.3195784016063451,
+            "v2": 0.3195784016063451,
+            "v2_timed_from_schedule": 0.3195784016063451
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 40,
+          "completed": 40,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 32,
+            "v2": 32,
+            "v2_timed_from_schedule": 32
+          },
+          "wall_seconds": 87.331,
+          "compliant_per_s": {
+            "v1": 0.36642000900364685,
+            "v2": 0.36642000900364685,
+            "v2_timed_from_schedule": 0.36642000900364685
+          }
+        }
+      ],
+      "offered": 126,
+      "compliant": {
+        "v1": 89,
+        "v2": 89,
+        "v2_timed_from_schedule": 88
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.3409557677422376,
+      "matches_report": true
+    },
+    "open-0.5|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 48,
+          "completed": 48,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 100.524,
+          "compliant_per_s": {
+            "v1": 0.019895663584449004,
+            "v2": 0.019895663584449004,
+            "v2_timed_from_schedule": 0.019895663584449004
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 93.563,
+          "compliant_per_s": {
+            "v1": 0.053439750950656104,
+            "v2": 0.053439750950656104,
+            "v2_timed_from_schedule": 0.053439750950656104
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 40,
+          "completed": 40,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 4,
+            "v2": 4,
+            "v2_timed_from_schedule": 4
+          },
+          "wall_seconds": 98.237,
+          "compliant_per_s": {
+            "v1": 0.04071765875472237,
+            "v2": 0.04071765875472237,
+            "v2_timed_from_schedule": 0.04071765875472237
+          }
+        }
+      ],
+      "offered": 126,
+      "compliant": {
+        "v1": 11,
+        "v2": 11,
+        "v2_timed_from_schedule": 11
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.03801769109660916,
+      "matches_report": true
+    },
+    "open-1.0|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 90,
+          "completed": 90,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 100.481,
+          "compliant_per_s": {
+            "v1": 0.019904318163957782,
+            "v2": 0.019904318163957782,
+            "v2_timed_from_schedule": 0.019904318163957782
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 97.361,
+          "compliant_per_s": {
+            "v1": 0.010271089471535549,
+            "v2": 0.010271089471535549,
+            "v2_timed_from_schedule": 0.010271089471535549
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 74,
+          "completed": 74,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 101.65,
+          "compliant_per_s": {
+            "v1": 0.009837655303698421,
+            "v2": 0.009837655303698421,
+            "v2_timed_from_schedule": 0.009837655303698421
+          }
+        }
+      ],
+      "offered": 234,
+      "compliant": {
+        "v1": 4,
+        "v2": 4,
+        "v2_timed_from_schedule": 4
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.01333768764639725,
+      "matches_report": true
+    },
+    "open-1.0|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 90,
+          "completed": 90,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 34,
+            "v2": 34,
+            "v2_timed_from_schedule": 34
+          },
+          "wall_seconds": 89.45,
+          "compliant_per_s": {
+            "v1": 0.38010185169358757,
+            "v2": 0.38010185169358757,
+            "v2_timed_from_schedule": 0.38010185169358757
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 44,
+            "v2": 44,
+            "v2_timed_from_schedule": 44
+          },
+          "wall_seconds": 85.517,
+          "compliant_per_s": {
+            "v1": 0.5145196561472918,
+            "v2": 0.5145196561472918,
+            "v2_timed_from_schedule": 0.5145196561472918
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 74,
+          "completed": 74,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 51,
+            "v2": 51,
+            "v2_timed_from_schedule": 51
+          },
+          "wall_seconds": 90.885,
+          "compliant_per_s": {
+            "v1": 0.5611472368059935,
+            "v2": 0.5611472368059935,
+            "v2_timed_from_schedule": 0.5611472368059935
+          }
+        }
+      ],
+      "offered": 234,
+      "compliant": {
+        "v1": 129,
+        "v2": 129,
+        "v2_timed_from_schedule": 129
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.48525624821562435,
+      "matches_report": true
+    },
+    "open-1.0|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 90,
+          "completed": 90,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 100.309,
+          "compliant_per_s": {
+            "v1": 0.01993844822864436,
+            "v2": 0.01993844822864436,
+            "v2_timed_from_schedule": 0.01993844822864436
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 97.345,
+          "compliant_per_s": {
+            "v1": 0.010272777673433573,
+            "v2": 0.010272777673433573,
+            "v2_timed_from_schedule": 0.010272777673433573
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 74,
+          "completed": 74,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 101.634,
+          "compliant_per_s": {
+            "v1": 0.009839204018860341,
+            "v2": 0.009839204018860341,
+            "v2_timed_from_schedule": 0.009839204018860341
+          }
+        }
+      ],
+      "offered": 234,
+      "compliant": {
+        "v1": 4,
+        "v2": 4,
+        "v2_timed_from_schedule": 4
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.013350143306979425,
+      "matches_report": true
+    },
+    "open-2.0|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 121,
+          "completed": 44,
+          "rejected": 0,
+          "timeout": 77,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 73.897,
+          "compliant_per_s": {
+            "v1": 0.013532375731002492,
+            "v2": 0.013532375731002492,
+            "v2_timed_from_schedule": 0.013532375731002492
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 104,
+          "completed": 46,
+          "rejected": 0,
+          "timeout": 58,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 73.251,
+          "compliant_per_s": {
+            "v1": 0.013651722897067646,
+            "v2": 0.013651722897067646,
+            "v2_timed_from_schedule": 0.013651722897067646
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 99,
+          "completed": 56,
+          "rejected": 0,
+          "timeout": 43,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 73.442,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 324,
+      "compliant": {
+        "v1": 2,
+        "v2": 2,
+        "v2_timed_from_schedule": 2
+      },
+      "timeout": 178,
+      "mean_compliant_per_s": 0.009061366209356712,
+      "matches_report": true
+    },
+    "open-2.0|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 121,
+          "completed": 85,
+          "rejected": 0,
+          "timeout": 36,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 3,
+            "v2": 3,
+            "v2_timed_from_schedule": 3
+          },
+          "wall_seconds": 89.115,
+          "compliant_per_s": {
+            "v1": 0.033664421245056336,
+            "v2": 0.033664421245056336,
+            "v2_timed_from_schedule": 0.033664421245056336
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 104,
+          "completed": 101,
+          "rejected": 0,
+          "timeout": 3,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 88.407,
+          "compliant_per_s": {
+            "v1": 0.022622687126306655,
+            "v2": 0.022622687126306655,
+            "v2_timed_from_schedule": 0.022622687126306655
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 99,
+          "completed": 99,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 86.036,
+          "compliant_per_s": {
+            "v1": 0.023246050923380404,
+            "v2": 0.023246050923380404,
+            "v2_timed_from_schedule": 0.023246050923380404
+          }
+        }
+      ],
+      "offered": 324,
+      "compliant": {
+        "v1": 7,
+        "v2": 7,
+        "v2_timed_from_schedule": 7
+      },
+      "timeout": 39,
+      "mean_compliant_per_s": 0.026511053098247795,
+      "matches_report": true
+    },
+    "open-2.0|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 121,
+          "completed": 121,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 78.147,
+          "compliant_per_s": {
+            "v1": 0.012796420365331615,
+            "v2": 0.012796420365331615,
+            "v2_timed_from_schedule": 0.012796420365331615
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 104,
+          "completed": 104,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 73.594,
+          "compliant_per_s": {
+            "v1": 0.013588096080699047,
+            "v2": 0.013588096080699047,
+            "v2_timed_from_schedule": 0.013588096080699047
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 99,
+          "completed": 99,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 73.614,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 324,
+      "compliant": {
+        "v1": 2,
+        "v2": 2,
+        "v2_timed_from_schedule": 2
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.008794838815343554,
+      "matches_report": true
+    },
+    "closed-c8-mixed|R3T": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 52.187,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 52.016,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 63.891,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 96,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c8-mixed|R2": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 75.781,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 75.157,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 74.375,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 96,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c8-mixed|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.218,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.125,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 32,
+          "completed": 32,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.875,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 96,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "closed-c1-short|R0": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 57.14,
+          "compliant_per_s": {
+            "v1": 0.4200210010503777,
+            "v2": 0.4200210010503777,
+            "v2_timed_from_schedule": 0.4200210010503777
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 52.062,
+          "compliant_per_s": {
+            "v1": 0.4609888210213005,
+            "v2": 0.4609888210213005,
+            "v2_timed_from_schedule": 0.4609888210213005
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 61.797,
+          "compliant_per_s": {
+            "v1": 0.3883683673967126,
+            "v2": 0.3883683673967126,
+            "v2_timed_from_schedule": 0.3883683673967126
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 72,
+        "v2": 72,
+        "v2_timed_from_schedule": 72
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.42312606315613027,
+      "matches_report": true
+    }
+  },
+  "20261225T073509Z-gpu-prefix": {
+    "repeated-c1|cache-on": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 23,
+            "v2": 23,
+            "v2_timed_from_schedule": 23
+          },
+          "wall_seconds": 18.016,
+          "compliant_per_s": {
+            "v1": 1.2766429840139786,
+            "v2": 1.2766429840139786,
+            "v2_timed_from_schedule": 1.2766429840139786
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 23,
+            "v2": 23,
+            "v2_timed_from_schedule": 23
+          },
+          "wall_seconds": 19.406,
+          "compliant_per_s": {
+            "v1": 1.1852004534669474,
+            "v2": 1.1852004534669474,
+            "v2_timed_from_schedule": 1.1852004534669474
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 23,
+            "v2": 23,
+            "v2_timed_from_schedule": 23
+          },
+          "wall_seconds": 18.031,
+          "compliant_per_s": {
+            "v1": 1.2755809439286796,
+            "v2": 1.2755809439286796,
+            "v2_timed_from_schedule": 1.2755809439286796
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 69,
+        "v2": 69,
+        "v2_timed_from_schedule": 69
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.245808127136535,
+      "matches_report": true
+    },
+    "unique-c1|cache-on": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.391,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.625,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.703,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "repeated-c1|cache-off": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.39,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.765,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.36,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    },
+    "unique-c1|cache-off": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 42.031,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.422,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.703,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    }
+  },
+  "20261225T075424Z-gpu-quant": {
+    "closed-c1-short|fp16": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.516,
+          "compliant_per_s": {
+            "v1": 1.169818678104708,
+            "v2": 1.169818678104708,
+            "v2_timed_from_schedule": 1.169818678104708
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.421,
+          "compliant_per_s": {
+            "v1": 1.1752607609828971,
+            "v2": 1.1752607609828971,
+            "v2_timed_from_schedule": 1.1752607609828971
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 24,
+            "v2": 24,
+            "v2_timed_from_schedule": 24
+          },
+          "wall_seconds": 20.375,
+          "compliant_per_s": {
+            "v1": 1.177914110429448,
+            "v2": 1.177914110429448,
+            "v2_timed_from_schedule": 1.177914110429448
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 72,
+        "v2": 72,
+        "v2_timed_from_schedule": 72
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 1.1743311831723509,
+      "matches_report": true
+    },
+    "closed-c1-long|fp16": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 41.656,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 42.438,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 24,
+          "completed": 24,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 42.234,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 72,
+      "compliant": {
+        "v1": 0,
+        "v2": 0,
+        "v2_timed_from_schedule": 0
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.0,
+      "matches_report": true
+    }
+  },
+  "20261225T080639Z-cpu-admission": {
+    "open-0.08|Q1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 11,
+          "completed": 10,
+          "rejected": 1,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 10,
+            "v2": 10,
+            "v2_timed_from_schedule": 10
+          },
+          "wall_seconds": 122.979,
+          "compliant_per_s": {
+            "v1": 0.08131450934734785,
+            "v2": 0.08131450934734785,
+            "v2_timed_from_schedule": 0.08131450934734785
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 6,
+          "completed": 5,
+          "rejected": 1,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 82.622,
+          "compliant_per_s": {
+            "v1": 0.06051662297109688,
+            "v2": 0.06051662297109688,
+            "v2_timed_from_schedule": 0.06051662297109688
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 10,
+          "completed": 9,
+          "rejected": 1,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 9,
+            "v2": 9,
+            "v2_timed_from_schedule": 9
+          },
+          "wall_seconds": 78.36,
+          "compliant_per_s": {
+            "v1": 0.11485515211455007,
+            "v2": 0.11485515211455007,
+            "v2_timed_from_schedule": 0.11485515211455007
+          }
+        }
+      ],
+      "offered": 27,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.08556209481099826,
+      "matches_report": true
+    },
+    "open-0.15|Q1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 18,
+          "completed": 16,
+          "rejected": 2,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 13,
+            "v2": 13,
+            "v2_timed_from_schedule": 13
+          },
+          "wall_seconds": 115.64,
+          "compliant_per_s": {
+            "v1": 0.11241766828818932,
+            "v2": 0.11241766828818932,
+            "v2_timed_from_schedule": 0.11241766828818932
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 15,
+          "completed": 13,
+          "rejected": 2,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 12,
+            "v2": 12,
+            "v2_timed_from_schedule": 12
+          },
+          "wall_seconds": 91.505,
+          "compliant_per_s": {
+            "v1": 0.1311400265898016,
+            "v2": 0.1311400265898016,
+            "v2_timed_from_schedule": 0.1311400265898016
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 17,
+          "completed": 15,
+          "rejected": 2,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 14,
+            "v2": 14,
+            "v2_timed_from_schedule": 14
+          },
+          "wall_seconds": 115.431,
+          "compliant_per_s": {
+            "v1": 0.12128443370933087,
+            "v2": 0.12128443370933087,
+            "v2_timed_from_schedule": 0.12128443370933087
+          }
+        }
+      ],
+      "offered": 50,
+      "compliant": {
+        "v1": 39,
+        "v2": 39,
+        "v2_timed_from_schedule": 39
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.1216140428624406,
+      "matches_report": true
+    },
+    "open-0.30|Q1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 41,
+          "completed": 20,
+          "rejected": 21,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 15,
+            "v2": 15,
+            "v2_timed_from_schedule": 15
+          },
+          "wall_seconds": 124.6,
+          "compliant_per_s": {
+            "v1": 0.1203850973006555,
+            "v2": 0.1203850973006555,
+            "v2_timed_from_schedule": 0.1203850973006555
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 33,
+          "completed": 17,
+          "rejected": 16,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 13,
+            "v2": 13,
+            "v2_timed_from_schedule": 13
+          },
+          "wall_seconds": 106.101,
+          "compliant_per_s": {
+            "v1": 0.12252466604070046,
+            "v2": 0.12252466604070046,
+            "v2_timed_from_schedule": 0.12252466604070046
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 33,
+          "completed": 22,
+          "rejected": 11,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 21,
+            "v2": 21,
+            "v2_timed_from_schedule": 20
+          },
+          "wall_seconds": 123.892,
+          "compliant_per_s": {
+            "v1": 0.16950184963789527,
+            "v2": 0.16950184963789527,
+            "v2_timed_from_schedule": 0.16143033298847168
+          }
+        }
+      ],
+      "offered": 107,
+      "compliant": {
+        "v1": 49,
+        "v2": 49,
+        "v2_timed_from_schedule": 48
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.1374705376597504,
+      "matches_report": true
+    },
+    "open-0.08|Q64": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 11,
+          "completed": 11,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 10,
+            "v2": 10,
+            "v2_timed_from_schedule": 10
+          },
+          "wall_seconds": 123.244,
+          "compliant_per_s": {
+            "v1": 0.08113972374274578,
+            "v2": 0.08113972374274578,
+            "v2_timed_from_schedule": 0.08113972374274578
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 6,
+          "completed": 6,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 82.968,
+          "compliant_per_s": {
+            "v1": 0.060264319756727594,
+            "v2": 0.060264319756727594,
+            "v2_timed_from_schedule": 0.060264319756727594
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 10,
+          "completed": 10,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 9,
+            "v2": 9,
+            "v2_timed_from_schedule": 9
+          },
+          "wall_seconds": 78.189,
+          "compliant_per_s": {
+            "v1": 0.11510583008303095,
+            "v2": 0.11510583008303095,
+            "v2_timed_from_schedule": 0.11510583008303095
+          }
+        }
+      ],
+      "offered": 27,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.08550329119416811,
+      "matches_report": true
+    },
+    "open-0.15|Q64": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 18,
+          "completed": 18,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 12,
+            "v2": 12,
+            "v2_timed_from_schedule": 12
+          },
+          "wall_seconds": 117.073,
+          "compliant_per_s": {
+            "v1": 0.1025001010869508,
+            "v2": 0.1025001010869508,
+            "v2_timed_from_schedule": 0.1025001010869508
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 15,
+          "completed": 15,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 11,
+            "v2": 11,
+            "v2_timed_from_schedule": 11
+          },
+          "wall_seconds": 94.872,
+          "compliant_per_s": {
+            "v1": 0.11594550643531909,
+            "v2": 0.11594550643531909,
+            "v2_timed_from_schedule": 0.11594550643531909
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 17,
+          "completed": 17,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 13,
+            "v2": 13,
+            "v2_timed_from_schedule": 13
+          },
+          "wall_seconds": 116.337,
+          "compliant_per_s": {
+            "v1": 0.11174432012719056,
+            "v2": 0.11174432012719056,
+            "v2_timed_from_schedule": 0.11174432012719056
+          }
+        }
+      ],
+      "offered": 50,
+      "compliant": {
+        "v1": 36,
+        "v2": 36,
+        "v2_timed_from_schedule": 36
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.11006330921648681,
+      "matches_report": true
+    },
+    "open-0.30|Q64": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 41,
+          "completed": 17,
+          "rejected": 1,
+          "timeout": 23,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 3,
+            "v2": 3,
+            "v2_timed_from_schedule": 3
+          },
+          "wall_seconds": 138.176,
+          "compliant_per_s": {
+            "v1": 0.021711381262137834,
+            "v2": 0.021711381262137834,
+            "v2_timed_from_schedule": 0.021711381262137834
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 33,
+          "completed": 18,
+          "rejected": 0,
+          "timeout": 15,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 129.305,
+          "compliant_per_s": {
+            "v1": 0.01546732487584513,
+            "v2": 0.01546732487584513,
+            "v2_timed_from_schedule": 0.01546732487584513
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 33,
+          "completed": 22,
+          "rejected": 0,
+          "timeout": 11,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 144.279,
+          "compliant_per_s": {
+            "v1": 0.013862063316998387,
+            "v2": 0.013862063316998387,
+            "v2_timed_from_schedule": 0.013862063316998387
+          }
+        }
+      ],
+      "offered": 107,
+      "compliant": {
+        "v1": 7,
+        "v2": 7,
+        "v2_timed_from_schedule": 7
+      },
+      "timeout": 49,
+      "mean_compliant_per_s": 0.017013589818327117,
+      "matches_report": true
+    }
+  },
+  "20261225T105540Z-cpu-int8": {
+    "closed-c1-short|INT8": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 40.595,
+          "compliant_per_s": {
+            "v1": 0.19707028563708365,
+            "v2": 0.19707028563708365,
+            "v2_timed_from_schedule": 0.19707028563708365
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 35.455,
+          "compliant_per_s": {
+            "v1": 0.22564042202388493,
+            "v2": 0.22564042202388493,
+            "v2_timed_from_schedule": 0.22564042202388493
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 39.308,
+          "compliant_per_s": {
+            "v1": 0.20352043336518985,
+            "v2": 0.20352043336518985,
+            "v2_timed_from_schedule": 0.20352043336518985
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.20874371367538613,
+      "matches_report": true
+    },
+    "closed-c1-long|INT8": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 46.185,
+          "compliant_per_s": {
+            "v1": 0.17321491057175434,
+            "v2": 0.17321491057175434,
+            "v2_timed_from_schedule": 0.17321491057175434
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 41.71,
+          "compliant_per_s": {
+            "v1": 0.19179995126993246,
+            "v2": 0.19179995126993246,
+            "v2_timed_from_schedule": 0.19179995126993246
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 40.911,
+          "compliant_per_s": {
+            "v1": 0.19554837545372358,
+            "v2": 0.19554837545372358,
+            "v2_timed_from_schedule": 0.19554837545372358
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.18685441243180345,
+      "matches_report": true
+    },
+    "closed-c1-short|FP32": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 47.306,
+          "compliant_per_s": {
+            "v1": 0.1691113591472833,
+            "v2": 0.1691113591472833,
+            "v2_timed_from_schedule": 0.1691113591472833
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 49.748,
+          "compliant_per_s": {
+            "v1": 0.16080930595894105,
+            "v2": 0.16080930595894105,
+            "v2_timed_from_schedule": 0.16080930595894105
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 44.708,
+          "compliant_per_s": {
+            "v1": 0.17893935384496693,
+            "v2": 0.17893935384496693,
+            "v2_timed_from_schedule": 0.17893935384496693
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.16962000631706375,
+      "matches_report": true
+    },
+    "closed-c1-long|FP32": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 57.887,
+          "compliant_per_s": {
+            "v1": 0.1382008845768689,
+            "v2": 0.1382008845768689,
+            "v2_timed_from_schedule": 0.1382008845768689
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 60.317,
+          "compliant_per_s": {
+            "v1": 0.13263250890375067,
+            "v2": 0.13263250890375067,
+            "v2_timed_from_schedule": 0.13263250890375067
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 8,
+          "completed": 8,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 8,
+            "v2": 8,
+            "v2_timed_from_schedule": 8
+          },
+          "wall_seconds": 62.584,
+          "compliant_per_s": {
+            "v1": 0.1278288663951661,
+            "v2": 0.1278288663951661,
+            "v2_timed_from_schedule": 0.1278288663951661
+          }
+        }
+      ],
+      "offered": 24,
+      "compliant": {
+        "v1": 24,
+        "v2": 24,
+        "v2_timed_from_schedule": 24
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.13288741995859524,
+      "matches_report": true
+    }
+  },
+  "20261225T110840Z-cpu-confirm": {
+    "open-0.30|Q1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 33,
+          "completed": 17,
+          "rejected": 16,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 10,
+            "v2": 10,
+            "v2_timed_from_schedule": 10
+          },
+          "wall_seconds": 107.877,
+          "compliant_per_s": {
+            "v1": 0.09269835227189721,
+            "v2": 0.09269835227189721,
+            "v2_timed_from_schedule": 0.09269835227189721
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 33,
+          "completed": 18,
+          "rejected": 15,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 12,
+            "v2": 12,
+            "v2_timed_from_schedule": 12
+          },
+          "wall_seconds": 124.981,
+          "compliant_per_s": {
+            "v1": 0.09601497253189105,
+            "v2": 0.09601497253189105,
+            "v2_timed_from_schedule": 0.09601497253189105
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 37,
+          "completed": 19,
+          "rejected": 18,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 13,
+            "v2": 13,
+            "v2_timed_from_schedule": 13
+          },
+          "wall_seconds": 126.322,
+          "compliant_per_s": {
+            "v1": 0.10291190840348519,
+            "v2": 0.10291190840348519,
+            "v2_timed_from_schedule": 0.10291190840348519
+          }
+        }
+      ],
+      "offered": 103,
+      "compliant": {
+        "v1": 35,
+        "v2": 35,
+        "v2_timed_from_schedule": 35
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.09720841106909116,
+      "matches_report": true
+    },
+    "open-0.30|Q64": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 33,
+          "completed": 16,
+          "rejected": 1,
+          "timeout": 16,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 129.305,
+          "compliant_per_s": {
+            "v1": 0.015467336789920787,
+            "v2": 0.015467336789920787,
+            "v2_timed_from_schedule": 0.015467336789920787
+          }
+        }
+      ],
+      "offered": 33,
+      "compliant": {
+        "v1": 2,
+        "v2": 2,
+        "v2_timed_from_schedule": 2
+      },
+      "timeout": 16,
+      "mean_compliant_per_s": 0.015467336789920787,
+      "matches_report": true
+    }
+  },
+  "20261225T111839Z-gpu-confirm": {
+    "open-0.5|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 26,
+            "v2": 26,
+            "v2_timed_from_schedule": 26
+          },
+          "wall_seconds": 84.543,
+          "compliant_per_s": {
+            "v1": 0.30753529803995144,
+            "v2": 0.30753529803995144,
+            "v2_timed_from_schedule": 0.30753529803995144
+          }
+        }
+      ],
+      "offered": 38,
+      "compliant": {
+        "v1": 26,
+        "v2": 26,
+        "v2_timed_from_schedule": 26
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.30753529803995144,
+      "matches_report": true
+    },
+    "open-0.5|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 93.535,
+          "compliant_per_s": {
+            "v1": 0.05345583689747864,
+            "v2": 0.05345583689747864,
+            "v2_timed_from_schedule": 0.05345583689747864
+          }
+        }
+      ],
+      "offered": 38,
+      "compliant": {
+        "v1": 5,
+        "v2": 5,
+        "v2_timed_from_schedule": 5
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.05345583689747864,
+      "matches_report": true
+    },
+    "open-1.0|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 34,
+            "v2": 34,
+            "v2_timed_from_schedule": 34
+          },
+          "wall_seconds": 85.536,
+          "compliant_per_s": {
+            "v1": 0.39749299882029876,
+            "v2": 0.39749299882029876,
+            "v2_timed_from_schedule": 0.39749299882029876
+          }
+        }
+      ],
+      "offered": 70,
+      "compliant": {
+        "v1": 34,
+        "v2": 34,
+        "v2_timed_from_schedule": 34
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.39749299882029876,
+      "matches_report": true
+    },
+    "open-1.0|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 97.354,
+          "compliant_per_s": {
+            "v1": 0.010271763387941148,
+            "v2": 0.010271763387941148,
+            "v2_timed_from_schedule": 0.010271763387941148
+          }
+        }
+      ],
+      "offered": 70,
+      "compliant": {
+        "v1": 1,
+        "v2": 1,
+        "v2_timed_from_schedule": 1
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.010271763387941148,
+      "matches_report": true
+    }
+  },
+  "20261225T135242Z-gpu-confirm": {
+    "open-0.5|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 27,
+            "v2": 27,
+            "v2_timed_from_schedule": 27
+          },
+          "wall_seconds": 84.256,
+          "compliant_per_s": {
+            "v1": 0.3204533613132644,
+            "v2": 0.3204533613132644,
+            "v2_timed_from_schedule": 0.3204533613132644
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 40,
+          "completed": 40,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 33,
+            "v2": 33,
+            "v2_timed_from_schedule": 33
+          },
+          "wall_seconds": 87.264,
+          "compliant_per_s": {
+            "v1": 0.37816312009168884,
+            "v2": 0.37816312009168884,
+            "v2_timed_from_schedule": 0.37816312009168884
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 46,
+          "completed": 46,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 35,
+            "v2": 35,
+            "v2_timed_from_schedule": 35
+          },
+          "wall_seconds": 88.639,
+          "compliant_per_s": {
+            "v1": 0.3948599022999662,
+            "v2": 0.3948599022999662,
+            "v2_timed_from_schedule": 0.3948599022999662
+          }
+        }
+      ],
+      "offered": 124,
+      "compliant": {
+        "v1": 95,
+        "v2": 95,
+        "v2_timed_from_schedule": 95
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.3644921279016398,
+      "matches_report": true
+    },
+    "open-0.5|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 38,
+          "completed": 38,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 5,
+            "v2": 5,
+            "v2_timed_from_schedule": 5
+          },
+          "wall_seconds": 93.669,
+          "compliant_per_s": {
+            "v1": 0.05337920107601622,
+            "v2": 0.05337920107601622,
+            "v2_timed_from_schedule": 0.05337920107601622
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 40,
+          "completed": 40,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 4,
+            "v2": 4,
+            "v2_timed_from_schedule": 4
+          },
+          "wall_seconds": 97.952,
+          "compliant_per_s": {
+            "v1": 0.04083651794125496,
+            "v2": 0.04083651794125496,
+            "v2_timed_from_schedule": 0.04083651794125496
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 46,
+          "completed": 46,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 100.392,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 124,
+      "compliant": {
+        "v1": 9,
+        "v2": 9,
+        "v2_timed_from_schedule": 9
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.03140523967242373,
+      "matches_report": true
+    },
+    "open-1.0|R3": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 38,
+            "v2": 38,
+            "v2_timed_from_schedule": 38
+          },
+          "wall_seconds": 85.594,
+          "compliant_per_s": {
+            "v1": 0.443957146981299,
+            "v2": 0.443957146981299,
+            "v2_timed_from_schedule": 0.443957146981299
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 74,
+          "completed": 74,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 44,
+            "v2": 44,
+            "v2_timed_from_schedule": 44
+          },
+          "wall_seconds": 90.521,
+          "compliant_per_s": {
+            "v1": 0.48607620462760714,
+            "v2": 0.48607620462760714,
+            "v2_timed_from_schedule": 0.48607620462760714
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 90,
+          "completed": 90,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 27,
+            "v2": 27,
+            "v2_timed_from_schedule": 27
+          },
+          "wall_seconds": 91.293,
+          "compliant_per_s": {
+            "v1": 0.29575026758464706,
+            "v2": 0.29575026758464706,
+            "v2_timed_from_schedule": 0.29575026758464706
+          }
+        }
+      ],
+      "offered": 234,
+      "compliant": {
+        "v1": 109,
+        "v2": 109,
+        "v2_timed_from_schedule": 109
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.40859453973118437,
+      "matches_report": true
+    },
+    "open-1.0|R1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 70,
+          "completed": 70,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 97.29,
+          "compliant_per_s": {
+            "v1": 0.010278544533331385,
+            "v2": 0.010278544533331385,
+            "v2_timed_from_schedule": 0.010278544533331385
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 74,
+          "completed": 74,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 101.574,
+          "compliant_per_s": {
+            "v1": 0.009845053420317183,
+            "v2": 0.009845053420317183,
+            "v2_timed_from_schedule": 0.009845053420317183
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 90,
+          "completed": 90,
+          "rejected": 0,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 0,
+            "v2": 0,
+            "v2_timed_from_schedule": 0
+          },
+          "wall_seconds": 103.01,
+          "compliant_per_s": {
+            "v1": 0.0,
+            "v2": 0.0,
+            "v2_timed_from_schedule": 0.0
+          }
+        }
+      ],
+      "offered": 234,
+      "compliant": {
+        "v1": 2,
+        "v2": 2,
+        "v2_timed_from_schedule": 2
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.006707865984549523,
+      "matches_report": true
+    }
+  },
+  "20261225T141859Z-cpu-confirm": {
+    "open-0.30|Q1": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 33,
+          "completed": 15,
+          "rejected": 18,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 9,
+            "v2": 9,
+            "v2_timed_from_schedule": 9
+          },
+          "wall_seconds": 107.532,
+          "compliant_per_s": {
+            "v1": 0.08369572625764579,
+            "v2": 0.08369572625764579,
+            "v2_timed_from_schedule": 0.08369572625764579
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 33,
+          "completed": 21,
+          "rejected": 12,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 18,
+            "v2": 18,
+            "v2_timed_from_schedule": 18
+          },
+          "wall_seconds": 124.049,
+          "compliant_per_s": {
+            "v1": 0.145104195500843,
+            "v2": 0.145104195500843,
+            "v2_timed_from_schedule": 0.145104195500843
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 37,
+          "completed": 19,
+          "rejected": 18,
+          "timeout": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 14,
+            "v2": 14,
+            "v2_timed_from_schedule": 14
+          },
+          "wall_seconds": 129.543,
+          "compliant_per_s": {
+            "v1": 0.10807216518779669,
+            "v2": 0.10807216518779669,
+            "v2_timed_from_schedule": 0.10807216518779669
+          }
+        }
+      ],
+      "offered": 103,
+      "compliant": {
+        "v1": 41,
+        "v2": 41,
+        "v2_timed_from_schedule": 41
+      },
+      "timeout": 0,
+      "mean_compliant_per_s": 0.11229069564876182,
+      "matches_report": true
+    },
+    "open-0.30|Q64": {
+      "repetitions": [
+        {
+          "rep": 0,
+          "offered": 33,
+          "completed": 15,
+          "rejected": 0,
+          "timeout": 18,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 2,
+            "v2": 2,
+            "v2_timed_from_schedule": 2
+          },
+          "wall_seconds": 129.335,
+          "compliant_per_s": {
+            "v1": 0.015463687409820417,
+            "v2": 0.015463687409820417,
+            "v2_timed_from_schedule": 0.015463687409820417
+          }
+        },
+        {
+          "rep": 1,
+          "offered": 33,
+          "completed": 16,
+          "rejected": 0,
+          "timeout": 17,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 145.568,
+          "compliant_per_s": {
+            "v1": 0.00686963062922861,
+            "v2": 0.00686963062922861,
+            "v2_timed_from_schedule": 0.00686963062922861
+          }
+        },
+        {
+          "rep": 2,
+          "offered": 37,
+          "completed": 18,
+          "rejected": 0,
+          "timeout": 19,
+          "failed": 0,
+          "cancelled": 0,
+          "dropped": 0,
+          "compliant": {
+            "v1": 1,
+            "v2": 1,
+            "v2_timed_from_schedule": 1
+          },
+          "wall_seconds": 145.879,
+          "compliant_per_s": {
+            "v1": 0.006855019419138311,
+            "v2": 0.006855019419138311,
+            "v2_timed_from_schedule": 0.006855019419138311
+          }
+        }
+      ],
+      "offered": 103,
+      "compliant": {
+        "v1": 4,
+        "v2": 4,
+        "v2_timed_from_schedule": 4
+      },
+      "timeout": 54,
+      "mean_compliant_per_s": 0.009729445819395778,
+      "matches_report": true
+    }
+  }
+}

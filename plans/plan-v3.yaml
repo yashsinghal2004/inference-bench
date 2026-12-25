@@ -1,0 +1,19 @@
+# v3, frozen before any corrected measurement. Unchanged from v2: SLO, limits, rates, durations,
+# model, engine flags, prompt and output lengths, warm-up, cache resets and selection rule.
+# Changed: (1) arrival seeds are disjoint per experiment and repetition (the v2 runs reused
+# two of three schedules); (2) metric version 2 rejects completed records with missing or
+# impossible timing; (3) suites refuse to measure on battery.
+name: interactive-qwen0.5b-gtx1650
+version: 3
+declared: "2026-12-25"
+slo: {ttft_seconds: 1.0, tpot_seconds: 0.08, e2e_seconds: 8.0}
+client_timeout_seconds: 60
+server_deadline_seconds: 30
+limits: {max_failed_or_timeout_share: 0.01, max_quality_exact_drop_tasks: 1}
+r3: >
+  Admit one request at a time (count policy, max_active=1) with a bounded queue. Reason: in the
+  pilot, a decode step took ~10 ms with one running request and ~190 ms with two or more.
+selection_rule: >
+  Highest mean goodput at the highest common offered load, within quality and failure limits.
+  Improvement only if the min-max goodput ranges over repetitions do not overlap.
+metric_version: 2

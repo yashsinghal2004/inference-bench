@@ -1,0 +1,198 @@
+{
+  "schedules": [
+    {
+      "slot": "gpu-high-v3/open-1.0/rep0",
+      "base_seed": 1001,
+      "arrival_seed": 10141446786256235089,
+      "requests": 85,
+      "schedule_sha256": "5f98dd1b1f39fdc716c7b3479bdbaab282182d7dec6e340933e17d688e4b29c7",
+      "workload_sha256": "23fe9f83992fd88a5d3696a3bf05ee4699877c388bd5babb486b6e9d624b48e4"
+    },
+    {
+      "slot": "gpu-high-v3/open-1.0/rep1",
+      "base_seed": 1002,
+      "arrival_seed": 15188710036298120855,
+      "requests": 90,
+      "schedule_sha256": "d1e67630a386da4498508e3b0264a8b8ea529c07f0eb1f6aae285052a2042e64",
+      "workload_sha256": "3de67af2272da48537e94f5758a54caf10792af6db37ec82666a19c8400f1a07"
+    },
+    {
+      "slot": "gpu-high-v3/open-1.0/rep2",
+      "base_seed": 1003,
+      "arrival_seed": 2746962721570144699,
+      "requests": 90,
+      "schedule_sha256": "6a727b5132ec071621cfab6a570ac2ffcf8aa222c8a3d55dc7e8a3549d6465e2",
+      "workload_sha256": "dbc15e5d0c1b415da852d3ef252e44ad59083a775e5ca7dcdd3e432ffe793fe5"
+    },
+    {
+      "slot": "gpu-high-v3/open-2.0/rep0",
+      "base_seed": 1001,
+      "arrival_seed": 544196867180364629,
+      "requests": 112,
+      "schedule_sha256": "72386cd3eb5b97b40c950c4799ab8adbc0387cf579d86032b63caeaa64cfe44b",
+      "workload_sha256": "bd97cbf1323b9d9cd8725e71f3bffbb86bf9a71347d259b76d37f5876b84a959"
+    },
+    {
+      "slot": "gpu-high-v3/open-2.0/rep1",
+      "base_seed": 1002,
+      "arrival_seed": 6360217502262425070,
+      "requests": 103,
+      "schedule_sha256": "37c6473eec60ae11b162b76fe8f64ae1f1f61477b650cc99b8610750d993be17",
+      "workload_sha256": "08c517fa7bac47ce80c7d6633aa9c26388d7a86827427fb6262495d0ffeb85e0"
+    },
+    {
+      "slot": "gpu-high-v3/open-2.0/rep2",
+      "base_seed": 1003,
+      "arrival_seed": 1691534790745457293,
+      "requests": 128,
+      "schedule_sha256": "7381aa84bf3362701b42059e0a0f2ecbcc6bc7c0ba16616aba300c3669c2c75e",
+      "workload_sha256": "c56b0bbb285b70dad9ce0594c6c146241cb8de29746538829e6c996b96f35583"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.5/rep0",
+      "base_seed": 1001,
+      "arrival_seed": 10884031054241949020,
+      "requests": 40,
+      "schedule_sha256": "c17ef1abf1dcb3f328b69381e893dfd74b6fbe6d6e56373ae8badf14086777a2",
+      "workload_sha256": "a7f6b363750be8b0cf7874183ed9866a6e0e159654f77261aa0e273e30139ec7"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.5/rep1",
+      "base_seed": 1002,
+      "arrival_seed": 4054384711066392438,
+      "requests": 39,
+      "schedule_sha256": "5e1f35f801dd847643f842e3412746320cad8b432acf9ae26bfdae1eeb5ce8bb",
+      "workload_sha256": "d6d0615a01061f639865a97356ba62f6b19d89cadbd0bc6f060b0a2cd7973730"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.5/rep2",
+      "base_seed": 1003,
+      "arrival_seed": 5317259463747245912,
+      "requests": 49,
+      "schedule_sha256": "734a797bb408dc34b79d616aa0e68de2c98f2fb1113cc676c1c29e922f470f74",
+      "workload_sha256": "eb76c30843e5b065ea8ba177dfd49b722072ac367563122266b83779a3379964"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.25/rep0",
+      "base_seed": 1001,
+      "arrival_seed": 9597404777228254893,
+      "requests": 17,
+      "schedule_sha256": "3ca3596b82100d165dfad7eaaa6f80e04fbefe129d3182107d59b8e975f89713",
+      "workload_sha256": "d1de5b288a2ca41ab39b863b494ce5b01834fdcb784721b69aab0af347498a62"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.25/rep1",
+      "base_seed": 1002,
+      "arrival_seed": 7565426030830504940,
+      "requests": 24,
+      "schedule_sha256": "0feb6ed99b0388cb68b1287ef3ecb3a97dae7296494ca191fdec4a180e9c53d6",
+      "workload_sha256": "cceb668e1a3d513bbbaf72d662642a3d37da123bfab5f6f9a1223c7fc267a221"
+    },
+    {
+      "slot": "gpu-low-v3/open-0.25/rep2",
+      "base_seed": 1003,
+      "arrival_seed": 341051271703398342,
+      "requests": 16,
+      "schedule_sha256": "5469e51cde12533ff189b6852bce4ff04096dd937922a13a99bee36a0c02eb30",
+      "workload_sha256": "24551a7006df6e69df0d81eb2722e8f8804496290c9a8f4c5e873c99d382f917"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-0.5/rep0",
+      "base_seed": 2001,
+      "arrival_seed": 14963159170880596064,
+      "requests": 52,
+      "schedule_sha256": "03e66688ee73531719bb88d3ccd7cfa670f2606e4912c3f151ef2082923b33b3",
+      "workload_sha256": "afa3deb6d9f22e05a60af0b129459848465601f0ed3f76a9faa8b798cba8a8ee"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-0.5/rep1",
+      "base_seed": 2002,
+      "arrival_seed": 11007245089510265428,
+      "requests": 51,
+      "schedule_sha256": "7dbef7ddcd1e61bfba88d7b0e4432252f99c5e8cd501f3654453033ad94d2eda",
+      "workload_sha256": "1aa370bed14809b2bc0c9f6330bade66c898997c02fbd9205ec6bfc8ad1dc7e6"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-0.5/rep2",
+      "base_seed": 2003,
+      "arrival_seed": 9214924944736125605,
+      "requests": 42,
+      "schedule_sha256": "302390cf981cabd91cf944775ba2542e8126b55d1007313e387a980992eebf40",
+      "workload_sha256": "dae600133430f79aed2fa5701d809a15247e9ccf6a26d94e62d457fc06435f11"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-1.0/rep0",
+      "base_seed": 2001,
+      "arrival_seed": 9204402938013769329,
+      "requests": 90,
+      "schedule_sha256": "33a0e35bf1917c2593178944ae33f2b49a1c1ad12a917b5e2b6e8ce007682484",
+      "workload_sha256": "d3aaeeee00ebafcc4847986b3c9ee8b0ff3cfc0f6822a349ddee901657f6da7f"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-1.0/rep1",
+      "base_seed": 2002,
+      "arrival_seed": 1587810721186692209,
+      "requests": 74,
+      "schedule_sha256": "25386b1d1b01be9c1932b336e4b77d118c57c406626267268ffbd22143db7efc",
+      "workload_sha256": "0d1379ddf3b2434a2aa807aaaf10f26e31ac80dcd5ff847dcd6836897b9dd1f5"
+    },
+    {
+      "slot": "gpu-confirm-v3/open-1.0/rep2",
+      "base_seed": 2003,
+      "arrival_seed": 87805112007001291,
+      "requests": 69,
+      "schedule_sha256": "fd925287cf2049901ec5e65cb67b7a55bfca0944dd46695a714ec6474da4acd0",
+      "workload_sha256": "5595ffb63124ac89295b8bbe10556d1a3520834901962a0f08747f9ff069f7fb"
+    },
+    {
+      "slot": "cpu-core-v3/open-0.30/rep0",
+      "base_seed": 3001,
+      "arrival_seed": 431575179336075268,
+      "requests": 29,
+      "schedule_sha256": "1fc7c4f3b30efdb8d748810563550eab9e0f95af49af0b283fb1b4958fc1cfc7",
+      "workload_sha256": "69d4b08e7ea94cacca3e4564f24f83425fa7bab4aab7c6cd26399ecf7bc8db42"
+    },
+    {
+      "slot": "cpu-core-v3/open-0.30/rep1",
+      "base_seed": 3002,
+      "arrival_seed": 3782783738771939511,
+      "requests": 43,
+      "schedule_sha256": "8a52be120f6af02bc0d7719206e17703a4c4044600b483c5ee93dcea40e42456",
+      "workload_sha256": "878da7361d5db41e1a91694bbe92e6a7157d84b5bb9b2cc1699238bee6ea4675"
+    },
+    {
+      "slot": "cpu-core-v3/open-0.30/rep2",
+      "base_seed": 3003,
+      "arrival_seed": 15949528519947032703,
+      "requests": 37,
+      "schedule_sha256": "1c89734969f8c87571903305dadf2c144838334a9714218be4cf036f2bf6ba1b",
+      "workload_sha256": "a37d269257dc98b3073cf650bef8f25db727dc780c760d8365879d728157231e"
+    },
+    {
+      "slot": "cpu-confirm-v3/open-0.30/rep0",
+      "base_seed": 4001,
+      "arrival_seed": 17597233907358417557,
+      "requests": 30,
+      "schedule_sha256": "95a04554d128e1ff3cda4cfd591b535591e5bd9ecb2dab2cdacaa4684fbca563",
+      "workload_sha256": "8a996a4b53ca5360fe8cc16b75b7c68bcb9cc71d076dc9d0bd4b81a04009bd4f"
+    },
+    {
+      "slot": "cpu-confirm-v3/open-0.30/rep1",
+      "base_seed": 4002,
+      "arrival_seed": 3921780102484101983,
+      "requests": 33,
+      "schedule_sha256": "f4e7f001f4c8c0e043d46c697e1235dd7eb12c1d3aa1bca4991ce83cf903c902",
+      "workload_sha256": "af03bc5c9faacba6447aeca56159c64f170733b25db7135183860b51ac196a10"
+    },
+    {
+      "slot": "cpu-confirm-v3/open-0.30/rep2",
+      "base_seed": 4003,
+      "arrival_seed": 12306781383223809879,
+      "requests": 38,
+      "schedule_sha256": "d023a81dec82928fe81c74e7167e112d14ef4ad4dd83b808f7fec88303d7be31",
+      "workload_sha256": "cc86a9a7da4c663a5f45e4e1941e5a9304585cbdeaa7fe3451ffa94f62ac35a7"
+    }
+  ],
+  "problems": [],
+  "warnings": []
+}

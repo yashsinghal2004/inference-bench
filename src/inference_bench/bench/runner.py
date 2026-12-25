@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import random
+import sys
 import time
 import traceback
 from datetime import UTC, datetime
@@ -17,10 +18,11 @@ import yaml
 
 from ..config import MODEL_ID, MODEL_LICENSE, MODEL_REVISION, load_plan
 from . import provenance, quality, servers
-from .loadgen import closed_loop, open_loop, poisson_arrivals
+from .loadgen import closed_loop, open_loop
 from .records import write_records
 from .redact import redact_tree
 from .sampler import Sampler, gpu_sample
+from .schedule import CellPlan, config_fingerprint, order_rng, plan_cell, scheme_of
 from .stats import summarize
 from .workload import load_workload
 
@@ -30,6 +32,7 @@ ENGINE_PORT = 8000
 
 def load_suite(path: Path) -> dict[str, Any]:
     suite: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8"))
+    scheme_of(suite)
     for name, target in suite["targets"].items():
         if target["server"] not in suite["servers"]:
             raise ValueError(f"target {name} references unknown server {target['server']}")
@@ -59,6 +62,15 @@ def require_memory(
         )
 
 
+def require_mains(suite: dict[str, Any]) -> None:
+    """Battery power changes clock speeds, so a suite can refuse to measure on it."""
+    if not suite.get("require_mains"):
+        return
+    battery = psutil.sensors_battery()
+    if battery is not None and not battery.power_plugged:
+        raise RuntimeError("running on battery; this suite requires mains power")
+
+
 class Run:
     def __init__(
         self, root: Path, suite_path: Path, model_path: str, results: Path | None = None
@@ -80,6 +92,9 @@ class Run:
             "started_utc": stamp,
             "suite": self.suite,
             "plan": self.plan.raw,
+            "metric_version": int(self.plan.raw.get("metric_version", 1)),
+            "seed_scheme": scheme_of(self.suite),
+            "argv": sys.argv,
             "model": {"id": MODEL_ID, "revision": MODEL_REVISION, "license": MODEL_LICENSE},
             **provenance.collect(root, model_path),
         }
@@ -116,6 +131,7 @@ class Run:
         baseline = gpu_sample().get("vram_used_mib")
         kind = spec["type"]
         image = spec.get("image", self.suite.get("image"))
+        require_mains(self.suite)
         require_memory(
             spec,
             name,
@@ -190,19 +206,14 @@ class Run:
     def items(self, workload: str) -> list[dict[str, Any]]:
         return load_workload(self.root / self.suite["workload_dir"] / f"{workload}.jsonl")
 
-    async def cell(self, url: str, cell: dict[str, Any], rep: int) -> list[Any]:
-        items = self.items(cell["workload"])
+    async def cell(self, url: str, cell: dict[str, Any], plan: CellPlan) -> list[Any]:
         ignore_eos = self.suite.get("ignore_eos", True)
         timeout = self.plan.raw["client_timeout_seconds"]
         if cell["mode"] == "closed":
-            # Rotate so repetitions do not replay an identical order.
-            count = cell["requests"]
-            chosen = [items[(i + rep * count) % len(items)] for i in range(count)]
             return await closed_loop(
-                url, chosen, cell["concurrency"], MODEL_ID, ignore_eos, timeout
+                url, plan.items, cell["concurrency"], MODEL_ID, ignore_eos, timeout
             )
-        offsets = poisson_arrivals(cell["rate"], cell["duration"], self.suite["seed"] + rep)
-        return await open_loop(url, items, offsets, MODEL_ID, ignore_eos, timeout)
+        return await open_loop(url, plan.items, plan.offsets, MODEL_ID, ignore_eos, timeout)
 
     def warmup(self, url: str) -> None:
         items = self.items(self.suite["warmup"]["workload"])
@@ -235,7 +246,7 @@ class Run:
         self.event("quality", target=target, **scores)
 
     def execute(self) -> Path:
-        rng = random.Random(self.suite["seed"])
+        rng = order_rng(self.suite)
         for rep in range(self.suite["reps"]):
             groups = list(self.suite["servers"])
             rng.shuffle(groups)
@@ -309,11 +320,15 @@ class Run:
             # Cold-cache start for every prefix cell, so runs cannot contaminate each other.
             reset = httpx.post(f"{server.url}/reset_prefix_cache", trust_env=False, timeout=30)
             self.event("reset_prefix_cache", cell=name, status=reset.status_code)
+            if reset.status_code != 200:
+                raise RuntimeError(f"prefix cache reset failed with {reset.status_code}")
+        require_mains(self.suite)
+        plan = plan_cell(self.suite, cell, rep, self.items(cell["workload"]))
         self.label = name
-        records = asyncio.run(self.cell(url, cell, rep))
+        records = asyncio.run(self.cell(url, cell, plan))
         self.label = ""
         write_records(self.dir / "cells" / f"{name}.jsonl", records)
-        summary = summarize(records, self.plan.slo)
+        summary = summarize(records, self.plan.slo, self.manifest["metric_version"])
         self.cells.append(
             {
                 "file": f"cells/{name}.jsonl",
@@ -322,6 +337,11 @@ class Run:
                 "cell": cell["name"],
                 "rep": rep,
                 "spec": cell,
+                "offered": len(plan.items),
+                "arrival_seed": plan.arrival_seed,
+                "schedule_sha256": plan.schedule_sha256,
+                "workload_sha256": plan.workload_sha256,
+                "config_sha256": config_fingerprint(self.suite, target),
             }
         )
         self.event(

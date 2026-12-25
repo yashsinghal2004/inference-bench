@@ -1,0 +1,28 @@
+# Disjoint confirmation at shared rates: other prompts and other arrival schedules.
+name: gpu-confirm-v3
+kind: genuine
+plan: plans/plan-v3.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed2
+seed: 2
+reps: 3
+quality_reps: 0
+seed_scheme: sha256-cell-v1
+experiment: gpu-confirm
+seeds: [2001, 2002, 2003]
+order_seed: 13
+require_mains: true
+warmup: {workload: short, requests: 3}
+servers:
+  vllm:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64"]
+targets:
+  R1: {server: vllm, via: direct}
+  R3: {server: vllm, via: gateway, gateway: {policy: count, max_active: 1, max_queue: 64, deadline_seconds: 30}}
+cells:
+  - {name: open-0.5, mode: open, workload: short, rate: 0.5, duration: 90, reset_prefix_cache: true}
+  - {name: open-1.0, mode: open, workload: short, rate: 1.0, duration: 90, reset_prefix_cache: true}

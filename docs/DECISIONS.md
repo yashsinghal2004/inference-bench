@@ -27,6 +27,11 @@ beyond capacity. A better one would name the highest load where the SLO is still
   alike (median wait 8.9 s vs 9.5 s); no starvation was seen.
 - `bitsandbytes` 4-bit is not a supported method in vLLM 0.35.0.
 
+**Correction to decision 8** ([comparison](CORRECTED_RESULTS.md)). The figures above come from
+arrival schedules that the later "confirmation" partly reused. On independent schedules the cap's
+goodput at 1.0 requests/s is much lower, though still above stock, and it fails harder at 2.0.
+Treat the size of the gain as unsettled.
+
 **Decision 9** ([report](../results/20261225T080639Z-cpu-admission/report.md)). Predeclared rule
 met: at 0.30 requests/s the ranges do not overlap (0.12–0.17 vs 0.01–0.02). At 0.08 both are
 equal; the short queue rejects 3 of 27 requests there, which the long queue would have served,

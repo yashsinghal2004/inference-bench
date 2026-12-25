@@ -1,0 +1,434 @@
+[
+  {
+    "t": 1798211106.321096,
+    "event": "server_ready",
+    "server": "vllm__rep0",
+    "cold_start_s": 136.5,
+    "vram_before_mib": 139.0,
+    "vram_after_load_mib": 2078.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  {
+    "t": 1798211134.5895452,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-1.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211236.94292,
+    "event": "cell",
+    "name": "R2__open-1.0__rep0",
+    "completed": "85/85",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.3527020000037737
+  },
+  {
+    "t": 1798211237.7928028,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-1.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211340.1616116,
+    "event": "cell",
+    "name": "R1__open-1.0__rep0",
+    "completed": "84/85",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.329224899993278
+  },
+  {
+    "t": 1798211340.7109027,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-1.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211432.252881,
+    "event": "cell",
+    "name": "R3__open-1.0__rep0",
+    "completed": "85/85",
+    "good": 27,
+    "goodput": 0.298,
+    "ttft_p50": 1.7632713000057265
+  },
+  {
+    "t": 1798211432.5860934,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-2.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211523.0797465,
+    "event": "cell",
+    "name": "R3__open-2.0__rep0",
+    "completed": "91/112",
+    "good": 3,
+    "goodput": 0.033,
+    "ttft_p50": 19.400621599983424
+  },
+  {
+    "t": 1798211523.4768565,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-2.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211597.9002743,
+    "event": "cell",
+    "name": "R2__open-2.0__rep0",
+    "completed": "41/112",
+    "good": 1,
+    "goodput": 0.014,
+    "ttft_p50": 1.7337435000226833
+  },
+  {
+    "t": 1798211598.408581,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-2.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798211672.984672,
+    "event": "cell",
+    "name": "R1__open-2.0__rep0",
+    "completed": "112/112",
+    "good": 1,
+    "goodput": 0.014,
+    "ttft_p50": 3.1355905499658547
+  },
+  {
+    "t": 1798211680.5237348,
+    "event": "quality",
+    "target": "R1",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798211687.9385188,
+    "event": "quality",
+    "target": "R2",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798211694.3954594,
+    "event": "quality",
+    "target": "R3",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798211860.0540197,
+    "event": "server_ready",
+    "server": "vllm__rep1",
+    "cold_start_s": 160.0,
+    "vram_before_mib": 185.0,
+    "vram_after_load_mib": 2073.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  {
+    "t": 1798211899.1613886,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-1.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798211991.091442,
+    "event": "cell",
+    "name": "R3__open-1.0__rep1",
+    "completed": "90/90",
+    "good": 14,
+    "goodput": 0.154,
+    "ttft_p50": 2.772393999999622
+  },
+  {
+    "t": 1798211991.5566263,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-1.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798212094.0527256,
+    "event": "cell",
+    "name": "R1__open-1.0__rep1",
+    "completed": "90/90",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.3800476999895182
+  },
+  {
+    "t": 1798212094.5291975,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-1.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798212197.4433312,
+    "event": "cell",
+    "name": "R2__open-1.0__rep1",
+    "completed": "90/90",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.3815186000138056
+  },
+  {
+    "t": 1798212198.2889886,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-2.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798212275.2725341,
+    "event": "cell",
+    "name": "R1__open-2.0__rep1",
+    "completed": "103/103",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 2.13149360002717
+  },
+  {
+    "t": 1798212276.187237,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-2.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798212366.8535652,
+    "event": "cell",
+    "name": "R3__open-2.0__rep1",
+    "completed": "98/103",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 14.970603499969002
+  },
+  {
+    "t": 1798212367.4317002,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-2.0__rep1",
+    "status": 200
+  },
+  {
+    "t": 1798212441.493539,
+    "event": "cell",
+    "name": "R2__open-2.0__rep1",
+    "completed": "44/103",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.9563682499865536
+  },
+  {
+    "t": 1798212642.3406944,
+    "event": "server_ready",
+    "server": "vllm__rep2",
+    "cold_start_s": 195.6,
+    "vram_before_mib": 225.0,
+    "vram_after_load_mib": 2160.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  {
+    "t": 1798212686.4216433,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-1.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798212777.8174498,
+    "event": "cell",
+    "name": "R3__open-1.0__rep2",
+    "completed": "90/90",
+    "good": 11,
+    "goodput": 0.124,
+    "ttft_p50": 2.7637438499950804
+  },
+  {
+    "t": 1798212778.4140234,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-1.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798212879.48994,
+    "event": "cell",
+    "name": "R1__open-1.0__rep2",
+    "completed": "90/90",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.3695165499811992
+  },
+  {
+    "t": 1798212880.0797744,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-1.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798212981.042544,
+    "event": "cell",
+    "name": "R2__open-1.0__rep2",
+    "completed": "90/90",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.3838969500211533
+  },
+  {
+    "t": 1798212981.5504358,
+    "event": "reset_prefix_cache",
+    "cell": "R2__open-2.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798213057.4221673,
+    "event": "cell",
+    "name": "R2__open-2.0__rep2",
+    "completed": "46/128",
+    "good": 1,
+    "goodput": 0.013,
+    "ttft_p50": 2.78535630000988
+  },
+  {
+    "t": 1798213057.8825805,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-2.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798213137.9988797,
+    "event": "cell",
+    "name": "R1__open-2.0__rep2",
+    "completed": "128/128",
+    "good": 1,
+    "goodput": 0.013,
+    "ttft_p50": 3.5968249500147067
+  },
+  {
+    "t": 1798213138.5278184,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-2.0__rep2",
+    "status": 200
+  },
+  {
+    "t": 1798213228.9455009,
+    "event": "cell",
+    "name": "R3__open-2.0__rep2",
+    "completed": "84/128",
+    "good": 2,
+    "goodput": 0.022,
+    "ttft_p50": 18.086752899980638
+  }
+]
