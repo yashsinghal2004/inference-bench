@@ -1,0 +1,10 @@
+[
+  {
+    "t": 1798178947.5184686,
+    "event": "group_failed",
+    "group": "native",
+    "rep": 0,
+    "error": "only 3384 MiB RAM free; native needs 4000",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 240, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 108, in start_server\n    require_memory(spec, name, gpu_sample(), psutil.virtual_memory().available / 2**20)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 50, in require_memory\n    raise RuntimeError(f\"only {ram_available_mib:.0f} MiB RAM free; {name} needs {ram}\")\nRuntimeError: only 3384 MiB RAM free; native needs 4000\n"
+  }
+]

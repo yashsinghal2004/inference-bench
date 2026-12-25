@@ -1,0 +1,35 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:04<22:55,  4.76s/it]Loading weights:  88%|████████▊ | 255/290 [00:04<00:00, 71.96it/s]Loading weights: 100%|██████████| 290/290 [00:05<00:00, 55.02it/s]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+/usr/local/lib/python3.14/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+2026-12-25 07:33:58,053 inference_bench.gateway trace=c56db1550cea4ef4a362da856afba0a2 outcome=completed seconds=4.119
+2026-12-25 07:34:00,810 inference_bench.gateway trace=e0844e81ed4c40a1872bc2ad1ec08a33 outcome=completed seconds=2.753
+2026-12-25 07:34:03,714 inference_bench.gateway trace=42bf0e179f3e4c6d81440f9a0cb95d8b outcome=completed seconds=2.901
+2026-12-25 07:34:06,809 inference_bench.gateway trace=4a512b83ebd54ffd8538cb4575bb69c4 outcome=completed seconds=2.849
+2026-12-25 07:34:09,587 inference_bench.gateway trace=eb195a3330424dd0ad9db3da59417c62 outcome=completed seconds=2.774
+2026-12-25 07:34:12,066 inference_bench.gateway trace=b5b154366c0b4bc6b5b0bdf7fc9f05b0 outcome=completed seconds=2.476
+2026-12-25 07:34:14,611 inference_bench.gateway trace=a08e56dcef0f47938480f330c29eb851 outcome=completed seconds=2.542
+2026-12-25 07:34:16,899 inference_bench.gateway trace=14b21b3543844f60b2f377051b17727e outcome=completed seconds=2.285
+2026-12-25 07:34:19,114 inference_bench.gateway trace=aabd9b5d9d6e4684ae8353f652479028 outcome=completed seconds=2.212
+2026-12-25 07:34:21,329 inference_bench.gateway trace=dbb52d46d67f46dc869f9080bacbbf80 outcome=completed seconds=2.212
+2026-12-25 07:34:23,527 inference_bench.gateway trace=71b2fe7af14247e3b5afae809cd2cee7 outcome=completed seconds=2.196
+2026-12-25 07:34:26,343 inference_bench.gateway trace=431bd7bd76c644b7bb35ac890308a477 outcome=completed seconds=2.812
+2026-12-25 07:34:29,565 inference_bench.gateway trace=0d2d2a9f4a77489ca72822f4853659da outcome=completed seconds=3.220
+2026-12-25 07:34:32,342 inference_bench.gateway trace=ad639734b8634f788d8494ce647cc20a outcome=completed seconds=2.776
+2026-12-25 07:34:35,064 inference_bench.gateway trace=148545fe2d0144c58aa2764cd00a90af outcome=completed seconds=2.718
+2026-12-25 07:34:38,348 inference_bench.gateway trace=4e4337da43ca4fc7b45099a96004e85a outcome=completed seconds=3.279
+2026-12-25 07:34:41,112 inference_bench.gateway trace=27af0987ff484809a776733452c8f20e outcome=completed seconds=2.761
+2026-12-25 07:34:43,887 inference_bench.gateway trace=1d6aa3cf713941b8ac2cf0664525e102 outcome=completed seconds=2.772
+2026-12-25 07:34:46,098 inference_bench.gateway trace=a4462adaf8b84174b65f56c4ffb72584 outcome=completed seconds=2.209
+2026-12-25 07:34:48,302 inference_bench.gateway trace=2d6596c146ed490481e5b09a0dff019d outcome=completed seconds=2.200
+2026-12-25 07:34:51,241 inference_bench.gateway trace=ea3025d91753452d84ee020b25c19878 outcome=completed seconds=2.937
+2026-12-25 07:34:53,407 inference_bench.gateway trace=2d46bc9611654200b723dc48bfa1a222 outcome=completed seconds=2.162
+2026-12-25 07:34:55,800 inference_bench.gateway trace=41f67df20d2a4462a1d55e2124702c8c outcome=completed seconds=2.390
+2026-12-25 07:34:58,470 inference_bench.gateway trace=459f65ef4c024b5ebaff92fef59b21a9 outcome=completed seconds=2.667
+2026-12-25 07:35:00,911 inference_bench.gateway trace=540209b4026c412fadb537ce32b88a62 outcome=completed seconds=2.437
+2026-12-25 07:35:03,161 inference_bench.gateway trace=91116601030f4b5c981d36cedd8c7020 outcome=completed seconds=2.248
+2026-12-25 07:35:05,746 inference_bench.gateway trace=893ce2abd49c42919177ac0eaef941b6 outcome=completed seconds=2.582

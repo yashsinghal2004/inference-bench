@@ -1,0 +1,30 @@
+# Pilot: find feasible load levels and the first bottleneck. Results are NOT comparison evidence.
+name: gpu-pilot
+kind: smoke
+plan: plans/plan-v1.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 1
+quality_reps: 1
+warmup: {workload: short, requests: 3}
+servers:
+  r0:
+    type: transformers-gpu
+    min_free_vram_mib: 2000
+    gateway: {dtype: float16, policy: count, max_active: 1, max_queue: 512, deadline_seconds: 60}
+  vllm:
+    type: vllm
+    min_free_vram_mib: 3200
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75",
+            --max-num-seqs, "64"]
+targets:
+  R0: {server: r0, via: direct}
+  R1: {server: vllm, via: direct}
+  R2: {server: vllm, via: gateway, gateway: {policy: count, max_active: 64, max_queue: 256, deadline_seconds: 30}}
+cells:
+  - {name: closed-c1-short, mode: closed, workload: short, concurrency: 1, requests: 8, reset_prefix_cache: true}
+  - {name: closed-c4-short, mode: closed, workload: short, concurrency: 4, requests: 16, reset_prefix_cache: true}
+  - {name: closed-c4-long, mode: closed, workload: long, concurrency: 4, requests: 16, reset_prefix_cache: true}
+  - {name: closed-c16-mixed, mode: closed, workload: mixed, concurrency: 16, requests: 48, targets: [R1, R2], reset_prefix_cache: true}
+  - {name: closed-c32-mixed, mode: closed, workload: mixed, concurrency: 32, requests: 64, targets: [R1, R2], reset_prefix_cache: true}

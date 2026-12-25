@@ -1,0 +1,92 @@
+[
+  {
+    "file": "cells/fp16__closed-c1-short__rep0.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/fp16__closed-c1-long__rep0.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-long",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/fp16__closed-c1-short__rep1.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-short",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/fp16__closed-c1-long__rep1.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-long",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/fp16__closed-c1-short__rep2.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-short",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/fp16__closed-c1-long__rep2.jsonl",
+    "target": "fp16",
+    "server": "fp16",
+    "cell": "closed-c1-long",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  }
+]

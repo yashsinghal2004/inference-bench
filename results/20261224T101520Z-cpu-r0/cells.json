@@ -1,0 +1,128 @@
+[
+  {
+    "file": "cells/R0__closed-c1-short__rep0.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c1-long__rep0.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-long",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c2-short__rep0.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c2-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c2-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 2,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c1-short__rep1.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-short",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c1-long__rep1.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-long",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c2-short__rep1.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c2-short",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c2-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 2,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c1-short__rep2.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-short",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c1-long__rep2.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c1-long",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/R0__closed-c2-short__rep2.jsonl",
+    "target": "R0",
+    "server": "cpu",
+    "cell": "closed-c2-short",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c2-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 2,
+      "requests": 8
+    }
+  }
+]

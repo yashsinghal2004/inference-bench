@@ -1,0 +1,103 @@
+[
+  {
+    "t": 1798179258.401073,
+    "event": "server_ready",
+    "server": "native__rep0",
+    "cold_start_s": 116.9,
+    "vram_before_mib": 455.0,
+    "vram_after_load_mib": 2365.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64",
+      "--model-impl",
+      "vllm"
+    ]
+  },
+  {
+    "t": 1798179262.342358,
+    "event": "reset_prefix_cache",
+    "cell": "native__closed-c1-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798179269.2074156,
+    "event": "cell",
+    "name": "native__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 1.231,
+    "ttft_p50": 0.29699999999138527
+  },
+  {
+    "t": 1798179269.459428,
+    "event": "reset_prefix_cache",
+    "cell": "native__closed-c2-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798179320.7503068,
+    "event": "cell",
+    "name": "native__closed-c2-short__rep0",
+    "completed": "8/8",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 0.6169999999983702
+  },
+  {
+    "t": 1798179320.9987586,
+    "event": "reset_prefix_cache",
+    "cell": "native__closed-c4-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798179375.61961,
+    "event": "cell",
+    "name": "native__closed-c4-short__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.4689999999827705
+  },
+  {
+    "t": 1798179381.3311367,
+    "event": "quality",
+    "target": "native",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  }
+]

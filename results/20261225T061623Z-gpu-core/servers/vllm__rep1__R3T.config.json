@@ -1,0 +1,20 @@
+{
+  "gateway": {
+    "policy": "token",
+    "token_budget": 700,
+    "max_active": 64,
+    "max_queue": 64,
+    "deadline_seconds": 30,
+    "engine": "vllm",
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_path": "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct",
+    "upstream_url": "http://127.0.0.1:8000",
+    "port": 8102,
+    "host": "127.0.0.1"
+  },
+  "slo": {
+    "ttft_seconds": 1.0,
+    "tpot_seconds": 0.08,
+    "e2e_seconds": 8.0
+  }
+}

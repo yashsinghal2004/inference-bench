@@ -1,0 +1,53 @@
+[
+  {
+    "t": 1798178950.8459291,
+    "event": "group_failed",
+    "group": "vllm",
+    "rep": 0,
+    "error": "only 3326 MiB RAM free; vllm needs 4000",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 240, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 108, in start_server\n    require_memory(spec, name, gpu_sample(), psutil.virtual_memory().available / 2**20)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 50, in require_memory\n    raise RuntimeError(f\"only {ram_available_mib:.0f} MiB RAM free; {name} needs {ram}\")\nRuntimeError: only 3326 MiB RAM free; vllm needs 4000\n"
+  },
+  {
+    "t": 1798178970.150674,
+    "event": "server_ready",
+    "server": "r0__rep0",
+    "cold_start_s": 19.0,
+    "vram_before_mib": 444.0,
+    "vram_after_load_mib": 1467.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-v",
+      "~\\Downloads\\inference-bench\\src:/app/src:ro",
+      "-v",
+      "~\\Downloads\\inference-bench\\results\\20261225T060907Z-gpu-core\\servers\\r0__rep0.config.json:/app/run.json:ro",
+      "-e",
+      "PYTHONPATH=/app/src",
+      "--entrypoint",
+      "python3",
+      "vllm/vllm-openai:v0.35.0",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "/app/run.json"
+    ]
+  }
+]

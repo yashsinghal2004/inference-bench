@@ -1,0 +1,8 @@
+# Fixture profile (offline, no torch): the gateway, drills and metric tests.
+fastapi==0.121.3
+uvicorn==0.38.0
+httpx==0.28.1
+pydantic==2.12.5
+prometheus-client==0.23.1
+PyYAML==6.0.3
+psutil==7.1.3

@@ -1,0 +1,114 @@
+{
+  "run": "20261224T101520Z-cpu-r0",
+  "kind": "genuine",
+  "started_utc": "20261224T101520Z",
+  "suite": {
+    "name": "cpu-r0",
+    "kind": "genuine",
+    "plan": "plans/plan-cpu-v1.yaml",
+    "workload_dir": "workloads/seed1",
+    "seed": 1,
+    "reps": 3,
+    "quality_reps": 1,
+    "warmup": {
+      "workload": "short",
+      "requests": 1
+    },
+    "servers": {
+      "cpu": {
+        "type": "transformers-cpu",
+        "gateway": {
+          "device": "cpu",
+          "dtype": "float32",
+          "cpu_threads": 6,
+          "policy": "count",
+          "max_active": 1,
+          "max_queue": 64,
+          "deadline_seconds": 180
+        }
+      }
+    },
+    "targets": {
+      "R0": {
+        "server": "cpu",
+        "via": "direct"
+      }
+    },
+    "cells": [
+      {
+        "name": "closed-c1-short",
+        "mode": "closed",
+        "workload": "short",
+        "concurrency": 1,
+        "requests": 8
+      },
+      {
+        "name": "closed-c1-long",
+        "mode": "closed",
+        "workload": "long",
+        "concurrency": 1,
+        "requests": 8
+      },
+      {
+        "name": "closed-c2-short",
+        "mode": "closed",
+        "workload": "short",
+        "concurrency": 2,
+        "requests": 8
+      }
+    ]
+  },
+  "plan": {
+    "name": "cpu-reference-qwen0.5b",
+    "version": 1,
+    "declared": "2026-12-24",
+    "slo": {
+      "ttft_seconds": 5.0,
+      "tpot_seconds": 0.25,
+      "e2e_seconds": 30.0
+    },
+    "client_timeout_seconds": 180,
+    "server_deadline_seconds": 180,
+    "selection_rule": "Reference measurement only; nothing is selected or compared with GPU results."
+  },
+  "model": {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "license": "apache-2.0"
+  },
+  "git_revision": null,
+  "git_dirty": null,
+  "source_sha256": "e4c5308b4ee778db96c706e6b7a5d08b61637c08445f52452eda80790c62e406",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_total_mib": 16085.65625,
+    "python": "3.12.10",
+    "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design, 4096 MiB, 610.62"
+  },
+  "host_packages": {
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2",
+    "fastapi": "0.121.3",
+    "starlette": "0.50.0",
+    "uvicorn": "0.38.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.12.5",
+    "prometheus-client": "0.23.1",
+    "numpy": "2.5.5"
+  },
+  "model_files_sha256": {
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "LICENSE": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "finished_utc": "20261224T102332Z"
+}

@@ -1,0 +1,25 @@
+# Own admission policy under open-loop load: queue of 64 vs queue of 1. One setting differs.
+name: cpu-admission
+kind: genuine
+plan: plans/plan-cpu-v2.yaml
+workload_dir: workloads/seed1
+seed: 1
+reps: 3
+quality_reps: 0
+warmup: {workload: short, requests: 1}
+servers:
+  q64:
+    type: transformers-cpu
+    min_free_ram_mib: 2400
+    gateway: {device: cpu, dtype: float32, cpu_threads: 6, policy: count, max_active: 1, deadline_seconds: 30, max_queue: 64}
+  q1:
+    type: transformers-cpu
+    min_free_ram_mib: 2400
+    gateway: {device: cpu, dtype: float32, cpu_threads: 6, policy: count, max_active: 1, deadline_seconds: 30, max_queue: 1}
+targets:
+  Q64: {server: q64, via: direct}
+  Q1: {server: q1, via: direct}
+cells:
+  - {name: open-0.08, mode: open, workload: short, rate: 0.08, duration: 120}
+  - {name: open-0.15, mode: open, workload: short, rate: 0.15, duration: 120}
+  - {name: open-0.30, mode: open, workload: short, rate: 0.30, duration: 120}

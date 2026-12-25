@@ -1,0 +1,15 @@
+# Dashboard panels as PromQL. Verify against a live stack with scripts/check_queries.py.
+ttft_p95_seconds: histogram_quantile(0.95, sum by (le) (rate(gateway_ttft_seconds_bucket[5m])))
+e2e_p95_seconds: histogram_quantile(0.95, sum by (le) (rate(gateway_e2e_seconds_bucket[5m])))
+queue_wait_p95_seconds: histogram_quantile(0.95, sum by (le) (rate(gateway_queue_wait_seconds_bucket[5m])))
+goodput_rps: rate(gateway_slo_good_total[1m])
+offered_rps_by_outcome: sum by (outcome) (rate(gateway_requests_total[1m]))
+queue_depth: gateway_queued_requests
+active_requests: gateway_active_requests
+reserved_tokens: gateway_reserved_tokens
+output_tokens_per_second: rate(gateway_output_tokens_total[1m])
+engine_running: vllm:num_requests_running
+engine_waiting: vllm:num_requests_waiting
+engine_kv_cache_usage: vllm:kv_cache_usage_perc
+engine_prefix_hit_ratio: rate(vllm:prefix_cache_hits_total[5m]) / rate(vllm:prefix_cache_queries_total[5m])
+engine_preemptions_per_second: rate(vllm:num_preemptions_total[5m])

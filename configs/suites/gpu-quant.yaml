@@ -1,0 +1,29 @@
+# FP16 vs in-flight bitsandbytes 4-bit: same checkpoint, same derived image, same workload.
+name: gpu-quant
+kind: genuine
+plan: plans/plan-v2.yaml
+image: inference-bench/vllm-quant:0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 3
+quality_reps: 1
+warmup: {workload: short, requests: 3}
+servers:
+  fp16:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64"]
+  bnb4:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --quantization, bitsandbytes, --load-format, bitsandbytes]
+targets:
+  fp16: {server: fp16, via: direct}
+  bnb4: {server: bnb4, via: direct}
+cells:
+  - {name: closed-c1-short, mode: closed, workload: short, concurrency: 1, requests: 24, reset_prefix_cache: true}
+  - {name: closed-c1-long, mode: closed, workload: long, concurrency: 1, requests: 24, reset_prefix_cache: true}

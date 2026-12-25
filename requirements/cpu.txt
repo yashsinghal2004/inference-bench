@@ -1,0 +1,7 @@
+# Local CPU profile. Install torch from the CPU index first:
+#   pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+-r fixture.txt
+transformers==4.57.3
+huggingface_hub==0.36.0
+matplotlib==3.10.7
+jinja2==3.1.6

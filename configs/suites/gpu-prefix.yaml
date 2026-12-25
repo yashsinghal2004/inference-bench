@@ -1,0 +1,30 @@
+# Automatic prefix caching off vs on, repeated prefix vs a matched unique control.
+# Concurrency 1: batched decode on this GPU would swamp the effect being measured.
+name: gpu-prefix
+kind: genuine
+plan: plans/plan-v2.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 3
+quality_reps: 0
+warmup: {workload: short, requests: 3}
+servers:
+  cache-off:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --no-enable-prefix-caching]
+  cache-on:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --enable-prefix-caching]
+targets:
+  cache-off: {server: cache-off, via: direct}
+  cache-on: {server: cache-on, via: direct}
+cells:
+  - {name: repeated-c1, mode: closed, workload: repeated, concurrency: 1, requests: 24, reset_prefix_cache: true}
+  - {name: unique-c1, mode: closed, workload: unique, concurrency: 1, requests: 24, reset_prefix_cache: true}

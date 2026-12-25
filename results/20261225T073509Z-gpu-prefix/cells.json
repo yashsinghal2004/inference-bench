@@ -1,0 +1,182 @@
+[
+  {
+    "file": "cells/cache-on__repeated-c1__rep0.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "repeated-c1",
+    "rep": 0,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-on__unique-c1__rep0.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "unique-c1",
+    "rep": 0,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__repeated-c1__rep0.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "repeated-c1",
+    "rep": 0,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__unique-c1__rep0.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "unique-c1",
+    "rep": 0,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-on__repeated-c1__rep1.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "repeated-c1",
+    "rep": 1,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-on__unique-c1__rep1.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "unique-c1",
+    "rep": 1,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__repeated-c1__rep1.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "repeated-c1",
+    "rep": 1,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__unique-c1__rep1.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "unique-c1",
+    "rep": 1,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__repeated-c1__rep2.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "repeated-c1",
+    "rep": 2,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-off__unique-c1__rep2.jsonl",
+    "target": "cache-off",
+    "server": "cache-off",
+    "cell": "unique-c1",
+    "rep": 2,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-on__repeated-c1__rep2.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "repeated-c1",
+    "rep": 2,
+    "spec": {
+      "name": "repeated-c1",
+      "mode": "closed",
+      "workload": "repeated",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/cache-on__unique-c1__rep2.jsonl",
+    "target": "cache-on",
+    "server": "cache-on",
+    "cell": "unique-c1",
+    "rep": 2,
+    "spec": {
+      "name": "unique-c1",
+      "mode": "closed",
+      "workload": "unique",
+      "concurrency": 1,
+      "requests": 24,
+      "reset_prefix_cache": true
+    }
+  }
+]

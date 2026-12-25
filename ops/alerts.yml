@@ -1,0 +1,15 @@
+groups:
+  - name: inference-bench
+    rules:
+      - alert: BackendDown
+        expr: up{job="vllm"} == 0
+        for: 30s
+      - alert: Overloaded
+        expr: sum(rate(gateway_requests_total{outcome=~"queue_full|queue_timeout"}[1m])) > 0.1
+        for: 1m
+      - alert: DeadlineExceeded
+        expr: sum(rate(gateway_requests_total{outcome="deadline_exceeded"}[5m])) > 0
+        for: 5m
+      - alert: PermitsStuck
+        expr: gateway_active_requests > 0 and on() sum(rate(gateway_output_tokens_total[5m])) == 0
+        for: 5m

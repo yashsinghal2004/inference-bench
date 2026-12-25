@@ -1,0 +1,4 @@
+# Gateway container: serves in front of vLLM. transformers is for the tokenizer only; no torch.
+-r fixture.txt
+transformers==4.57.3
+jinja2==3.1.6

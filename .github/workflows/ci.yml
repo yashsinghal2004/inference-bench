@@ -1,0 +1,32 @@
+# Deterministic checks only. GPU and real-model runs are explicit, local and reported separately.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install -r requirements/fixture.txt -r requirements/dev.txt matplotlib==3.10.7
+      - run: pip install --no-deps -e .
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+      - run: mypy
+      - run: pytest -q
+      - run: ib smoke && ib failure-drill
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip wheel --no-deps -w dist .
+      - run: docker build -t inference-bench-gateway .
+      - name: the image can import everything the vLLM gateway needs
+        run: docker run --rm --entrypoint python inference-bench-gateway -c "import jinja2, transformers, inference_bench.engines.vllm_upstream, inference_bench.gateway"

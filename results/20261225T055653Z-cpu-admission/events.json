@@ -1,0 +1,87 @@
+[
+  {
+    "t": 1798178227.0672636,
+    "event": "server_ready",
+    "server": "q1__rep0",
+    "cold_start_s": 10.7,
+    "vram_before_mib": 429.0,
+    "vram_after_load_mib": 427.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T055653Z-cpu-admission\\servers\\q1__rep0.config.json"
+    ]
+  },
+  {
+    "t": 1798178360.8421314,
+    "event": "cell",
+    "name": "Q1__open-0.08__rep0",
+    "completed": "10/11",
+    "good": 9,
+    "goodput": 0.072,
+    "ttft_p50": 0.6174999999930151
+  },
+  {
+    "t": 1798178479.0567145,
+    "event": "cell",
+    "name": "Q1__open-0.15__rep0",
+    "completed": "11/18",
+    "good": 8,
+    "goodput": 0.069,
+    "ttft_p50": 0.8119999999762513
+  },
+  {
+    "t": 1798178607.4805038,
+    "event": "cell",
+    "name": "Q1__open-0.30__rep0",
+    "completed": "18/41",
+    "good": 11,
+    "goodput": 0.086,
+    "ttft_p50": 3.2735000000102445
+  },
+  {
+    "t": 1798178607.6998134,
+    "event": "group_failed",
+    "group": "q64",
+    "rep": 0,
+    "error": "only 2303 MiB RAM free; q64 needs 2700",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 240, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 108, in start_server\n    require_memory(spec, name, gpu_sample(), psutil.virtual_memory().available / 2**20)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 50, in require_memory\n    raise RuntimeError(f\"only {ram_available_mib:.0f} MiB RAM free; {name} needs {ram}\")\nRuntimeError: only 2303 MiB RAM free; q64 needs 2700\n"
+  },
+  {
+    "t": 1798178618.693519,
+    "event": "server_ready",
+    "server": "q1__rep1",
+    "cold_start_s": 10.8,
+    "vram_before_mib": 489.0,
+    "vram_after_load_mib": 467.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T055653Z-cpu-admission\\servers\\q1__rep1.config.json"
+    ]
+  },
+  {
+    "t": 1798178749.7536526,
+    "event": "cell",
+    "name": "Q1__open-0.08__rep1",
+    "completed": "5/6",
+    "good": 4,
+    "goodput": 0.048,
+    "ttft_p50": 0.5149999999557622
+  },
+  {
+    "t": 1798178863.70084,
+    "event": "cell",
+    "name": "Q1__open-0.15__rep1",
+    "completed": "12/15",
+    "good": 11,
+    "goodput": 0.119,
+    "ttft_p50": 2.0780000000086147
+  }
+]

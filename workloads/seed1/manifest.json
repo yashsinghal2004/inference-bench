@@ -1,0 +1,44 @@
+{
+  "seed": 1,
+  "model_path_name": "qwen2.5-0.5b-instruct",
+  "short": {
+    "sha256": "019455fa03b6466be6d1e3a31c8e1f3ca9d8c6aaa4cd6fd68ad15ea210bac234",
+    "count": 256,
+    "prompt_tokens_min": 128,
+    "prompt_tokens_max": 129,
+    "shared_prefix_tokens_min": 25,
+    "shared_prefix_tokens_max": 28
+  },
+  "long": {
+    "sha256": "416a8e4bb5ff118371e7307d785fad27eba750ae7abf93073532c7c96db882a5",
+    "count": 256,
+    "prompt_tokens_min": 512,
+    "prompt_tokens_max": 513,
+    "shared_prefix_tokens_min": 25,
+    "shared_prefix_tokens_max": 27
+  },
+  "mixed": {
+    "sha256": "256cbc5e4c3a678549fc718d453bf3876d8a4a9c218d4cf11256212742c4ff41",
+    "count": 256,
+    "prompt_tokens_min": 128,
+    "prompt_tokens_max": 513,
+    "shared_prefix_tokens_min": 25,
+    "shared_prefix_tokens_max": 28
+  },
+  "repeated": {
+    "sha256": "c166fcb8eae13a382099b066d4b10c3ed423c3d19e4ad2daf69379d400ca6fd2",
+    "count": 256,
+    "prompt_tokens_min": 512,
+    "prompt_tokens_max": 513,
+    "shared_prefix_tokens_min": 468,
+    "shared_prefix_tokens_max": 471
+  },
+  "unique": {
+    "sha256": "20d30cdba5fa10e7994f9181a6b638a445166b95e2dd086cd240cb4a1904bcec",
+    "count": 256,
+    "prompt_tokens_min": 512,
+    "prompt_tokens_max": 513,
+    "shared_prefix_tokens_min": 25,
+    "shared_prefix_tokens_max": 27
+  }
+}

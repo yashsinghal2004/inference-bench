@@ -1,0 +1,821 @@
+{
+  "closed-c1-short|R2": {
+    "reps": 1,
+    "offered": 8,
+    "completed": 8,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 1.0,
+    "goodput_rps": [
+      1.2102874432703339,
+      1.2102874432703339,
+      1.2102874432703339
+    ],
+    "completed_rps": [
+      1.2102874432703339,
+      1.2102874432703339,
+      1.2102874432703339
+    ],
+    "output_tokens_per_s": [
+      77.45839636930137,
+      77.45839636930137,
+      77.45839636930137
+    ],
+    "ttft": {
+      "n": 8,
+      "p50": 0.3125,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 8,
+      "p50": 0.008190476190065965,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 8,
+      "p50": 0.8279999999940628,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 8,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 498,
+      "p50": 0.015,
+      "p95": 0.016,
+      "p99": 0.016
+    },
+    "schedule_lag": {
+      "n": 8,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.0,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c1-short|R1": {
+    "reps": 1,
+    "offered": 8,
+    "completed": 8,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 1.0,
+    "goodput_rps": [
+      1.2075471698113207,
+      1.2075471698113207,
+      1.2075471698113207
+    ],
+    "completed_rps": [
+      1.2075471698113207,
+      1.2075471698113207,
+      1.2075471698113207
+    ],
+    "output_tokens_per_s": [
+      77.28301886792453,
+      77.28301886792453,
+      77.28301886792453
+    ],
+    "ttft": {
+      "n": 8,
+      "p50": 0.3120000000053551,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 8,
+      "p50": 0.008190476190296947,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 8,
+      "p50": 0.8280000000086147,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 498,
+      "p50": 0.015,
+      "p95": 0.016,
+      "p99": 0.016
+    },
+    "schedule_lag": {
+      "n": 8,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.0,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-short|R1": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.28699551569506726,
+      0.28699551569506726,
+      0.28699551569506726
+    ],
+    "output_tokens_per_s": [
+      18.367713004484305,
+      18.367713004484305,
+      18.367713004484305
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 1.5160000000032596,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.19147619047610548,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 13.953000000008615,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 998,
+      "p50": 0.188,
+      "p95": 0.204,
+      "p99": 0.3980199999999936
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.1875,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-short|R2": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.2865945403741111,
+      0.2865945403741111,
+      0.2865945403741111
+    ],
+    "output_tokens_per_s": [
+      18.34205058394311,
+      18.34205058394311,
+      18.34205058394311
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 1.514999999984866,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.19196825396844244,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 13.961000000010245,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 998,
+      "p50": 0.188,
+      "p95": 0.203,
+      "p99": 0.3980199999999936
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.1875,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-long|R2": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.2256986077217959,
+      0.2256986077217959,
+      0.2256986077217959
+    ],
+    "output_tokens_per_s": [
+      14.444710894194937,
+      14.444710894194937,
+      14.444710894194937
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 5.4689999999827705,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.19357936507939094,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 17.695000000006985,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 1004,
+      "p50": 0.188,
+      "p95": 0.204,
+      "p99": 0.375
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 512.0625,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-long|R1": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.22755717373988482,
+      0.22755717373988482,
+      0.22755717373988482
+    ],
+    "output_tokens_per_s": [
+      14.563659119352629,
+      14.563659119352629,
+      14.563659119352629
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 5.48499999998603,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.19320634920621246,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 17.672000000005937,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 1004,
+      "p50": 0.188,
+      "p95": 0.204,
+      "p99": 0.219
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 512.0625,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c16-mixed|R1": {
+    "reps": 1,
+    "offered": 48,
+    "completed": 48,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.6405380519636037,
+      0.6405380519636037,
+      0.6405380519636037
+    ],
+    "output_tokens_per_s": [
+      40.994435325670636,
+      40.994435325670636,
+      40.994435325670636
+    ],
+    "ttft": {
+      "n": 48,
+      "p50": 9.742499999993015,
+      "p95": 12.547000000020489,
+      "p99": null
+    },
+    "tpot": {
+      "n": 48,
+      "p50": 0.24417460317439804,
+      "p95": 0.3535269841269288,
+      "p99": null
+    },
+    "e2e": {
+      "n": 48,
+      "p50": 25.01600000000326,
+      "p95": 25.405999999988126,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 3000,
+      "p50": 0.203,
+      "p95": 0.204,
+      "p99": 3.188
+    },
+    "schedule_lag": {
+      "n": 48,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": null
+    },
+    "prompt_tokens_mean": 320.0416666666667,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c16-mixed|R2": {
+    "reps": 1,
+    "offered": 48,
+    "completed": 48,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.6344506714601494,
+      0.6344506714601494,
+      0.6344506714601494
+    ],
+    "output_tokens_per_s": [
+      40.604842973449564,
+      40.604842973449564,
+      40.604842973449564
+    ],
+    "ttft": {
+      "n": 48,
+      "p50": 9.97650000001886,
+      "p95": 12.572750000003726,
+      "p99": null
+    },
+    "tpot": {
+      "n": 48,
+      "p50": 0.24404761904761904,
+      "p95": 0.35368174603183483,
+      "p99": null
+    },
+    "e2e": {
+      "n": 48,
+      "p50": 25.312000000005355,
+      "p95": 25.39000000001397,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 48,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 3000,
+      "p50": 0.203,
+      "p95": 0.218,
+      "p99": 3.188
+    },
+    "schedule_lag": {
+      "n": 48,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": null
+    },
+    "prompt_tokens_mean": 320.0416666666667,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c32-mixed|R1": {
+    "reps": 1,
+    "offered": 64,
+    "completed": 64,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.8718633354219679,
+      0.8718633354219679,
+      0.8718633354219679
+    ],
+    "output_tokens_per_s": [
+      55.79925346700595,
+      55.79925346700595,
+      55.79925346700595
+    ],
+    "ttft": {
+      "n": 64,
+      "p50": 13.625,
+      "p95": 23.85899999999674,
+      "p99": null
+    },
+    "tpot": {
+      "n": 64,
+      "p50": 0.3525555555552562,
+      "p95": 0.49455555555565905,
+      "p99": null
+    },
+    "e2e": {
+      "n": 64,
+      "p50": 36.49199999999837,
+      "p95": 45.90685000000376,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 4002,
+      "p50": 0.203,
+      "p95": 0.407,
+      "p99": 4.703
+    },
+    "schedule_lag": {
+      "n": 64,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": null
+    },
+    "prompt_tokens_mean": 320.03125,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c32-mixed|R2": {
+    "reps": 1,
+    "offered": 64,
+    "completed": 0,
+    "rejected": 0,
+    "timeout": 64,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "output_tokens_per_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ttft": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "schedule_lag": {
+      "n": 64,
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": null
+    },
+    "prompt_tokens_mean": null,
+    "completion_tokens_mean": null,
+    "stopped_early": 0
+  },
+  "closed-c1-short|R0": {
+    "reps": 1,
+    "offered": 8,
+    "completed": 8,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 1.0,
+    "goodput_rps": [
+      0.256,
+      0.256,
+      0.256
+    ],
+    "completed_rps": [
+      0.256,
+      0.256,
+      0.256
+    ],
+    "output_tokens_per_s": [
+      16.384,
+      16.384,
+      16.384
+    ],
+    "ttft": {
+      "n": 8,
+      "p50": 0.3669999999983702,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 8,
+      "p50": 0.057293650793745036,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 8,
+      "p50": 3.9765000000043074,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 8,
+      "p50": 8.5e-06,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 502,
+      "p50": 0.047,
+      "p95": 0.094,
+      "p99": 0.141
+    },
+    "schedule_lag": {
+      "n": 8,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.0,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-short|R0": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0625,
+    "goodput_rps": [
+      0.01282051282051282,
+      0.01282051282051282,
+      0.01282051282051282
+    ],
+    "completed_rps": [
+      0.20512820512820512,
+      0.20512820512820512,
+      0.20512820512820512
+    ],
+    "output_tokens_per_s": [
+      13.128205128205128,
+      13.128205128205128,
+      13.128205128205128
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 15.055500000002212,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.06845238095238096,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 19.171999999991385,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 16,
+      "p50": 14.633191499999999,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 997,
+      "p50": 0.063,
+      "p95": 0.125,
+      "p99": 0.156
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 128.1875,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  },
+  "closed-c4-long|R0": {
+    "reps": 1,
+    "offered": 16,
+    "completed": 16,
+    "rejected": 0,
+    "timeout": 0,
+    "failed": 0,
+    "good_share": 0.0,
+    "goodput_rps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "completed_rps": [
+      0.21240441801187035,
+      0.21240441801187035,
+      0.21240441801187035
+    ],
+    "output_tokens_per_s": [
+      13.593882752759702,
+      13.593882752759702,
+      13.593882752759702
+    ],
+    "ttft": {
+      "n": 16,
+      "p50": 15.41349999999511,
+      "p95": null,
+      "p99": null
+    },
+    "tpot": {
+      "n": 16,
+      "p50": 0.056182539682523056,
+      "p95": null,
+      "p99": null
+    },
+    "e2e": {
+      "n": 16,
+      "p50": 18.90600000001723,
+      "p95": null,
+      "p99": null
+    },
+    "queue_wait": {
+      "n": 16,
+      "p50": 14.116912000000001,
+      "p95": null,
+      "p99": null
+    },
+    "inter_chunk": {
+      "n": 1004,
+      "p50": 0.047,
+      "p95": 0.094,
+      "p99": 0.125
+    },
+    "schedule_lag": {
+      "n": 16,
+      "p50": 0.0,
+      "p95": null,
+      "p99": null
+    },
+    "prompt_tokens_mean": 512.0625,
+    "completion_tokens_mean": 64.0,
+    "stopped_early": 0
+  }
+}

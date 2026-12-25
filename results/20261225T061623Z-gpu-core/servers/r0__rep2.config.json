@@ -1,0 +1,16 @@
+{
+  "gateway": {
+    "dtype": "float16",
+    "policy": "count",
+    "max_active": 1,
+    "max_queue": 512,
+    "deadline_seconds": 60,
+    "engine": "transformers",
+    "device": "cuda",
+    "host": "0.0.0.0",
+    "port": 8000,
+    "model_path": "/model",
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "slo": null
+}

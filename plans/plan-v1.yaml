@@ -1,0 +1,17 @@
+# Predeclared before any measured model run. These are chosen TARGETS, not product requirements.
+name: interactive-qwen0.5b-gtx1650
+version: 1
+declared: "2026-12-24"
+slo:
+  ttft_seconds: 1.0
+  tpot_seconds: 0.08
+  e2e_seconds: 8.0
+client_timeout_seconds: 60
+server_deadline_seconds: 30
+limits:
+  max_failed_or_timeout_share: 0.01   # rejections are reported separately, never hidden
+  max_quality_exact_drop_tasks: 1     # out of 24, relative to R1 (stock vLLM, direct)
+selection_rule: >
+  Among configurations within the quality and failure limits, choose the highest mean goodput
+  at the highest common offered load. Call it an improvement only if its min-max goodput range
+  over the repetitions does not overlap the baseline's; otherwise report no measurable effect.

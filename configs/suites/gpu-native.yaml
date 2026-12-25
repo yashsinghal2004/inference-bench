@@ -1,0 +1,23 @@
+# The one diagnosis variant that did not finish: vLLM's native Qwen2 implementation.
+name: gpu-native
+kind: genuine
+plan: plans/plan-v1.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 1
+quality_reps: 1
+warmup: {workload: short, requests: 3}
+servers:
+  native:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --model-impl, vllm]
+targets:
+  native: {server: native, via: direct}
+cells:
+  - {name: closed-c1-short, mode: closed, workload: short, concurrency: 1, requests: 8, reset_prefix_cache: true}
+  - {name: closed-c2-short, mode: closed, workload: short, concurrency: 2, requests: 8, reset_prefix_cache: true}
+  - {name: closed-c4-short, mode: closed, workload: short, concurrency: 4, requests: 16, reset_prefix_cache: true}

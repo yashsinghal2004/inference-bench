@@ -1,0 +1,181 @@
+{
+  "target": "R1",
+  "rep": 0,
+  "score": {
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  "results": [
+    {
+      "id": "extract-0",
+      "parsed": null,
+      "exact": true,
+      "answer": "Lisbon",
+      "status": "completed"
+    },
+    {
+      "id": "extract-1",
+      "parsed": null,
+      "exact": false,
+      "answer": "extension 204",
+      "status": "completed"
+    },
+    {
+      "id": "extract-2",
+      "parsed": null,
+      "exact": false,
+      "answer": "178.0",
+      "status": "completed"
+    },
+    {
+      "id": "extract-3",
+      "parsed": null,
+      "exact": true,
+      "answer": "Thursday",
+      "status": "completed"
+    },
+    {
+      "id": "extract-4",
+      "parsed": null,
+      "exact": true,
+      "answer": "ZX-19",
+      "status": "completed"
+    },
+    {
+      "id": "extract-5",
+      "parsed": null,
+      "exact": false,
+      "answer": "Platform 6",
+      "status": "completed"
+    },
+    {
+      "id": "extract-6",
+      "parsed": null,
+      "exact": true,
+      "answer": "2019",
+      "status": "completed"
+    },
+    {
+      "id": "extract-7",
+      "parsed": null,
+      "exact": true,
+      "answer": "Blue",
+      "status": "completed"
+    },
+    {
+      "id": "json-0",
+      "parsed": true,
+      "exact": true,
+      "answer": "{\n  \"name\": \"Asha\",\n  \"age\": 31\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-1",
+      "parsed": true,
+      "exact": false,
+      "answer": "{\n  \"item\": \"Red bicycle\",\n  \"colour\": \"Red\",\n  \"price\": 120\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-2",
+      "parsed": true,
+      "exact": true,
+      "answer": "{\n  \"city\": \"Oslo\",\n  \"country\": \"Norway\"\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-3",
+      "parsed": true,
+      "exact": false,
+      "answer": "{\n  \"keys\": {\n    \"room\": true,\n    \"booked\": false\n  }\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-4",
+      "parsed": true,
+      "exact": false,
+      "answer": "```json\n{\n  \"product\": \"Product Lamp\",\n  \"quantity\": 4\n}\n```",
+      "status": "completed"
+    },
+    {
+      "id": "json-5",
+      "parsed": true,
+      "exact": false,
+      "answer": "{\n  \"flight\": \"Flight AI302\",\n  \"origin\": \"Delhi\"\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-6",
+      "parsed": true,
+      "exact": true,
+      "answer": "{\n  \"file\": \"report.pdf\",\n  \"pages\": 9\n}",
+      "status": "completed"
+    },
+    {
+      "id": "json-7",
+      "parsed": true,
+      "exact": true,
+      "answer": "{\n  \"temperature\": 21,\n  \"unit\": \"C\"\n}",
+      "status": "completed"
+    },
+    {
+      "id": "qa-0",
+      "parsed": null,
+      "exact": true,
+      "answer": "Paris",
+      "status": "completed"
+    },
+    {
+      "id": "qa-1",
+      "parsed": null,
+      "exact": true,
+      "answer": "15",
+      "status": "completed"
+    },
+    {
+      "id": "qa-2",
+      "parsed": null,
+      "exact": true,
+      "answer": "7",
+      "status": "completed"
+    },
+    {
+      "id": "qa-3",
+      "parsed": null,
+      "exact": true,
+      "answer": "Earth",
+      "status": "completed"
+    },
+    {
+      "id": "qa-4",
+      "parsed": null,
+      "exact": true,
+      "answer": "Cold",
+      "status": "completed"
+    },
+    {
+      "id": "qa-5",
+      "parsed": null,
+      "exact": true,
+      "answer": "54",
+      "status": "completed"
+    },
+    {
+      "id": "qa-6",
+      "parsed": null,
+      "exact": true,
+      "answer": "Yellow",
+      "status": "completed"
+    },
+    {
+      "id": "qa-7",
+      "parsed": null,
+      "exact": true,
+      "answer": "8",
+      "status": "completed"
+    }
+  ]
+}

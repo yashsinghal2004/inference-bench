@@ -1,0 +1,17 @@
+# SIMULATED: exercises the harness offline. Not evidence of performance.
+name: fixture
+kind: simulated
+plan: plans/plan-v1.yaml
+workload_dir: workloads/fixture
+seed: 1
+reps: 1
+quality_reps: 0
+warmup: {workload: short, requests: 2}
+servers:
+  sim: {type: fixture}
+targets:
+  SIM: {server: sim, via: direct}
+cells:
+  - {name: closed-c2, mode: closed, workload: short, concurrency: 2, requests: 8}
+  - {name: open-low, mode: open, workload: short, rate: 5, duration: 2}
+  - {name: open-high, mode: open, workload: short, rate: 20, duration: 2}

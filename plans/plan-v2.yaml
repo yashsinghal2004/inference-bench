@@ -1,0 +1,15 @@
+# Revision of v1, written after the pilot and before any core comparison run.
+# SLO and limits are UNCHANGED from v1. Added: the chosen change (R3) and the load levels.
+name: interactive-qwen0.5b-gtx1650
+version: 2
+declared: "2026-12-24"
+slo: {ttft_seconds: 1.0, tpot_seconds: 0.08, e2e_seconds: 8.0}
+client_timeout_seconds: 60
+server_deadline_seconds: 30
+limits: {max_failed_or_timeout_share: 0.01, max_quality_exact_drop_tasks: 1}
+r3: >
+  Admit one request at a time (count policy, max_active=1) with a bounded queue. Reason: in the
+  pilot, a decode step took ~10 ms with one running request and ~190 ms with two or more.
+selection_rule: >
+  Highest mean goodput at the highest common offered load, within quality and failure limits.
+  Improvement only if the min-max goodput ranges over repetitions do not overlap.

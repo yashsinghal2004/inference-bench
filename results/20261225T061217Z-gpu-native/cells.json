@@ -1,0 +1,47 @@
+[
+  {
+    "file": "cells/native__closed-c1-short__rep0.jsonl",
+    "target": "native",
+    "server": "native",
+    "cell": "closed-c1-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/native__closed-c2-short__rep0.jsonl",
+    "target": "native",
+    "server": "native",
+    "cell": "closed-c2-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c2-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 2,
+      "requests": 8,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/native__closed-c4-short__rep0.jsonl",
+    "target": "native",
+    "server": "native",
+    "cell": "closed-c4-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c4-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 4,
+      "requests": 16,
+      "reset_prefix_cache": true
+    }
+  }
+]

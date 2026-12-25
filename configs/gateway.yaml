@@ -1,0 +1,13 @@
+# Interactive serving defaults (ib serve --config configs/gateway.yaml --engine vllm)
+engine: vllm
+upstream_url: http://127.0.0.1:8000
+policy: token
+max_active: 16
+token_budget: 8192
+max_queue: 64
+aging_seconds: 2.0
+deadline_seconds: 30
+max_input_tokens: 1024
+max_output_tokens: 256
+context_limit: 2048
+slo: {ttft_seconds: 1.0, tpot_seconds: 0.08, e2e_seconds: 8.0}  # as in plans/plan-v2.yaml

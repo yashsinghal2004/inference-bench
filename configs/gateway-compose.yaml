@@ -1,0 +1,11 @@
+engine: vllm
+host: 0.0.0.0
+port: 8080
+model_path: /model
+upstream_url: http://vllm:8000
+policy: token
+max_active: 16
+token_budget: 8192
+max_queue: 64
+deadline_seconds: 30
+slo: {ttft_seconds: 1.0, tpot_seconds: 0.08, e2e_seconds: 8.0}  # as in plans/plan-v2.yaml

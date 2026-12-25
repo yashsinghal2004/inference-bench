@@ -1,0 +1,11 @@
+# Local CPU profile: one generation at a time (the reference loop has no batching).
+engine: transformers
+device: cpu
+dtype: float32
+cpu_threads: 6
+policy: count
+max_active: 1
+max_queue: 8
+deadline_seconds: 120
+max_output_tokens: 128
+slo: {ttft_seconds: 5.0, tpot_seconds: 0.25, e2e_seconds: 30.0}  # as in plans/plan-cpu-v1.yaml

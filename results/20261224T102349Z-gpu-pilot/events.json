@@ -1,0 +1,296 @@
+[
+  {
+    "t": 1798107967.6105065,
+    "event": "server_ready",
+    "server": "vllm__rep0",
+    "cold_start_s": 134.0,
+    "vram_before_mib": 360.0,
+    "vram_after_load_mib": 2314.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  {
+    "t": 1798107986.2105832,
+    "event": "reset_prefix_cache",
+    "cell": "R2__closed-c1-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798107993.2205372,
+    "event": "cell",
+    "name": "R2__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 1.21,
+    "ttft_p50": 0.3125
+  },
+  {
+    "t": 1798107993.5505242,
+    "event": "reset_prefix_cache",
+    "cell": "R1__closed-c1-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108000.534424,
+    "event": "cell",
+    "name": "R1__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 1.208,
+    "ttft_p50": 0.3120000000053551
+  },
+  {
+    "t": 1798108000.9295008,
+    "event": "reset_prefix_cache",
+    "cell": "R1__closed-c4-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108057.1009824,
+    "event": "cell",
+    "name": "R1__closed-c4-short__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.5160000000032596
+  },
+  {
+    "t": 1798108057.5381043,
+    "event": "reset_prefix_cache",
+    "cell": "R2__closed-c4-short__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108113.7504935,
+    "event": "cell",
+    "name": "R2__closed-c4-short__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 1.514999999984866
+  },
+  {
+    "t": 1798108114.2577202,
+    "event": "reset_prefix_cache",
+    "cell": "R2__closed-c4-long__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108185.6282766,
+    "event": "cell",
+    "name": "R2__closed-c4-long__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 5.4689999999827705
+  },
+  {
+    "t": 1798108186.084527,
+    "event": "reset_prefix_cache",
+    "cell": "R1__closed-c4-long__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108257.2004888,
+    "event": "cell",
+    "name": "R1__closed-c4-long__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 5.48499999998603
+  },
+  {
+    "t": 1798108257.6735737,
+    "event": "reset_prefix_cache",
+    "cell": "R1__closed-c16-mixed__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108332.942757,
+    "event": "cell",
+    "name": "R1__closed-c16-mixed__rep0",
+    "completed": "48/48",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 9.742499999993015
+  },
+  {
+    "t": 1798108333.4630814,
+    "event": "reset_prefix_cache",
+    "cell": "R2__closed-c16-mixed__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108409.6170466,
+    "event": "cell",
+    "name": "R2__closed-c16-mixed__rep0",
+    "completed": "48/48",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 9.97650000001886
+  },
+  {
+    "t": 1798108409.9151983,
+    "event": "reset_prefix_cache",
+    "cell": "R1__closed-c32-mixed__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108483.6662881,
+    "event": "cell",
+    "name": "R1__closed-c32-mixed__rep0",
+    "completed": "64/64",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 13.625
+  },
+  {
+    "t": 1798108484.1059816,
+    "event": "reset_prefix_cache",
+    "cell": "R2__closed-c32-mixed__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798108544.948395,
+    "event": "cell",
+    "name": "R2__closed-c32-mixed__rep0",
+    "completed": "0/64",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": null
+  },
+  {
+    "t": 1798108550.9947963,
+    "event": "quality",
+    "target": "R1",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798108557.2335923,
+    "event": "quality",
+    "target": "R2",
+    "tasks": 24,
+    "exact": 17,
+    "exact_rate": 0.7083333333333334,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798108583.4440634,
+    "event": "server_ready",
+    "server": "r0__rep0",
+    "cold_start_s": 22.3,
+    "vram_before_mib": 349.0,
+    "vram_after_load_mib": 1389.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-v",
+      "~\\Downloads\\inference-bench\\src:/app/src:ro",
+      "-v",
+      "~\\Downloads\\inference-bench\\results\\20261224T102349Z-gpu-pilot\\servers\\r0__rep0.config.json:/app/run.json:ro",
+      "-e",
+      "PYTHONPATH=/app/src",
+      "--entrypoint",
+      "python3",
+      "vllm/vllm-openai:v0.35.0",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "/app/run.json"
+    ]
+  },
+  {
+    "t": 1798108627.3933108,
+    "event": "cell",
+    "name": "R0__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.256,
+    "ttft_p50": 0.3669999999983702
+  },
+  {
+    "t": 1798108705.7811878,
+    "event": "cell",
+    "name": "R0__closed-c4-short__rep0",
+    "completed": "16/16",
+    "good": 1,
+    "goodput": 0.013,
+    "ttft_p50": 15.055500000002212
+  },
+  {
+    "t": 1798108781.676315,
+    "event": "cell",
+    "name": "R0__closed-c4-long__rep0",
+    "completed": "16/16",
+    "good": 0,
+    "goodput": 0.0,
+    "ttft_p50": 15.41349999999511
+  },
+  {
+    "t": 1798108794.7555113,
+    "event": "quality",
+    "target": "R0",
+    "tasks": 24,
+    "exact": 18,
+    "exact_rate": 0.75,
+    "json_valid": 8,
+    "json_tasks": 8
+  }
+]

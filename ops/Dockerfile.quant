@@ -1,0 +1,4 @@
+# The pinned engine image plus one package, for the in-flight 4-bit experiment only.
+#   docker build -f ops/Dockerfile.quant -t inference-bench/vllm-quant:0.35.0 ops
+FROM vllm/vllm-openai:v0.35.0
+RUN pip install --no-cache-dir --no-deps bitsandbytes==0.51.0

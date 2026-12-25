@@ -1,0 +1,4 @@
+# GPU profile: nothing is pip-installed. The pinned container supplies vLLM, torch and CUDA:
+#   docker pull vllm/vllm-openai:v0.35.0
+# Its exact package list is recorded in every GPU run's manifest.json.
+# The host-side gateway and load generator use cpu.txt.

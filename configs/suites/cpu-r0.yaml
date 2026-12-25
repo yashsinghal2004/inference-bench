@@ -1,0 +1,19 @@
+# Genuine small-model reference on the CPU (Transformers, float32, one request at a time).
+name: cpu-r0
+kind: genuine
+plan: plans/plan-cpu-v1.yaml
+workload_dir: workloads/seed1
+seed: 1
+reps: 3
+quality_reps: 1
+warmup: {workload: short, requests: 1}
+servers:
+  cpu:
+    type: transformers-cpu
+    gateway: {device: cpu, dtype: float32, cpu_threads: 6, policy: count, max_active: 1, max_queue: 64, deadline_seconds: 180}
+targets:
+  R0: {server: cpu, via: direct}
+cells:
+  - {name: closed-c1-short, mode: closed, workload: short, concurrency: 1, requests: 8}
+  - {name: closed-c1-long, mode: closed, workload: long, concurrency: 1, requests: 8}
+  - {name: closed-c2-short, mode: closed, workload: short, concurrency: 2, requests: 8}

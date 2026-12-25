@@ -1,0 +1,32 @@
+# Diagnosis: why does batched decode collapse? One server flag changes per variant. Exploratory.
+name: gpu-diagnose
+kind: genuine
+plan: plans/plan-v1.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 1
+quality_reps: 0
+warmup: {workload: short, requests: 3}
+servers:
+  default:
+    type: vllm
+    flags: &base [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64"]
+  native:
+    type: vllm
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --model-impl, vllm]
+  eager:
+    type: vllm
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --enforce-eager]
+  syncsched:
+    type: vllm
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64", --no-async-scheduling]
+targets:
+  default: {server: default, via: direct}
+  native: {server: native, via: direct}
+  eager: {server: eager, via: direct}
+  syncsched: {server: syncsched, via: direct}
+cells:
+  - {name: closed-c1-short, mode: closed, workload: short, concurrency: 1, requests: 8, reset_prefix_cache: true}
+  - {name: closed-c2-short, mode: closed, workload: short, concurrency: 2, requests: 8, reset_prefix_cache: true}
+  - {name: closed-c4-short, mode: closed, workload: short, concurrency: 4, requests: 16, reset_prefix_cache: true}

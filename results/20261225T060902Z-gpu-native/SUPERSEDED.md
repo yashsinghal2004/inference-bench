@@ -1,0 +1,1 @@
+Superseded. The server was never started: the memory guard measured Windows free RAM, which does not include\nmemory the Docker VM already holds. Kept as a record; not used for any result.\n

@@ -1,0 +1,8 @@
+# Predeclared before any CPU model run. Looser targets: no batching, no accelerator.
+name: cpu-reference-qwen0.5b
+version: 1
+declared: "2026-12-24"
+slo: {ttft_seconds: 5.0, tpot_seconds: 0.25, e2e_seconds: 30.0}
+client_timeout_seconds: 180
+server_deadline_seconds: 180
+selection_rule: Reference measurement only; nothing is selected or compared with GPU results.
