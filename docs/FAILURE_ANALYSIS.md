@@ -45,6 +45,7 @@ memory transfers without pinned memory. No GPU profiler trace was collected
 | Gateway image lacked `transformers` and `jinja2`: the Compose gateway could not start or template | running the image | `requirements/gateway.txt`; CI imports them |
 | Gateway image listened only on container loopback by default | running the image | `--host`; default command binds all interfaces |
 | Latency clock ticked every 15.6 ms on Windows | stepped TTFT values in results | `perf_counter`; test. GPU runs keep the coarse timer |
+| Drill recovery check raced the gateway's cleanup after `[DONE]`; all 5 drills failed on Linux | first CI run | wait for the drain again; CI runs the drills |
 
 The first four did not change any measured number.
 The timer limits GPU TTFT to 15.6 ms steps; the reported gaps are far larger, except gateway

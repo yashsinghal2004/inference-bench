@@ -136,8 +136,9 @@ is tested on its own; the full three-service stack has not been run.
 |---|---|
 | Gateway, admission, cancellation, metrics | 94 automated tests; 5 failure drills on the simulated backend |
 | GPU core comparison, prefix caching, CPU admission | measured, 3 repetitions |
-| CPU int8 quantization, second-seed repeats, live vLLM drills, `vllm bench serve` cross-check, GPU profiler trace | **not run**: `scripts\\run_remaining.ps1` |
-| Full Compose stack, CI workflow | **not run** |
+| CPU int8 quantization, second-seed repeats, live vLLM drills, `vllm bench serve` cross-check, GPU profiler trace | **not run**: `scripts\run_remaining.ps1` |
+| CI (lint, types, tests, fixture drills on Python 3.11 and 3.12; gateway image) | passing |
+| Full Compose stack | **not run** |
 
 - One laptop, shared with a desktop session; load generator on the same host.
 - GPU timings were taken with a 15.6 ms Windows timer (fixed for later runs).
@@ -146,4 +147,4 @@ is tested on its own; the full three-service stack has not been run.
 - Text-only chat, streaming only, one model, one gateway process (limits are per process).
 
 Model: Qwen2.5-0.5B-Instruct (Apache-2.0), revision `7ae557604adf67be50417f59c2c2f167def9a775`.
-Weights are not included. This repository has no licence file yet; choose one before publishing.
+Weights are not included. This repository has no licence file, so no reuse rights are granted.
