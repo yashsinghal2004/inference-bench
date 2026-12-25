@@ -1,0 +1,226 @@
+[
+  {
+    "t": 1798196169.225996,
+    "event": "server_ready",
+    "server": "int8__rep0",
+    "cold_start_s": 25.9,
+    "vram_before_mib": 428.0,
+    "vram_after_load_mib": 402.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\int8__rep0.config.json"
+    ]
+  },
+  {
+    "t": 1798196217.109819,
+    "event": "cell",
+    "name": "INT8__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.197,
+    "ttft_p50": 0.22985045000677928
+  },
+  {
+    "t": 1798196263.7043793,
+    "event": "cell",
+    "name": "INT8__closed-c1-long__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.173,
+    "ttft_p50": 0.7951791500090621
+  },
+  {
+    "t": 1798196329.7192044,
+    "event": "quality",
+    "target": "INT8",
+    "tasks": 24,
+    "exact": 0,
+    "exact_rate": 0.0,
+    "json_valid": 0,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798196339.975545,
+    "event": "server_ready",
+    "server": "fp32__rep0",
+    "cold_start_s": 10.0,
+    "vram_before_mib": 389.0,
+    "vram_after_load_mib": 396.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\fp32__rep0.config.json"
+    ]
+  },
+  {
+    "t": 1798196393.9388652,
+    "event": "cell",
+    "name": "FP32__closed-c1-short__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.169,
+    "ttft_p50": 0.5379705000086688
+  },
+  {
+    "t": 1798196452.1549406,
+    "event": "cell",
+    "name": "FP32__closed-c1-long__rep0",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.138,
+    "ttft_p50": 2.0018925000040326
+  },
+  {
+    "t": 1798196475.1149294,
+    "event": "quality",
+    "target": "FP32",
+    "tasks": 24,
+    "exact": 18,
+    "exact_rate": 0.75,
+    "json_valid": 8,
+    "json_tasks": 8
+  },
+  {
+    "t": 1798196490.0477586,
+    "event": "server_ready",
+    "server": "int8__rep1",
+    "cold_start_s": 14.7,
+    "vram_before_mib": 389.0,
+    "vram_after_load_mib": 389.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\int8__rep1.config.json"
+    ]
+  },
+  {
+    "t": 1798196530.318507,
+    "event": "cell",
+    "name": "INT8__closed-c1-short__rep1",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.226,
+    "ttft_p50": 0.2094803499931004
+  },
+  {
+    "t": 1798196572.3828087,
+    "event": "cell",
+    "name": "INT8__closed-c1-long__rep1",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.192,
+    "ttft_p50": 0.8105891000304837
+  },
+  {
+    "t": 1798196580.2049224,
+    "event": "server_ready",
+    "server": "fp32__rep1",
+    "cold_start_s": 7.6,
+    "vram_before_mib": 391.0,
+    "vram_after_load_mib": 395.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\fp32__rep1.config.json"
+    ]
+  },
+  {
+    "t": 1798196636.5397599,
+    "event": "cell",
+    "name": "FP32__closed-c1-short__rep1",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.161,
+    "ttft_p50": 0.575970599980792
+  },
+  {
+    "t": 1798196697.1935616,
+    "event": "cell",
+    "name": "FP32__closed-c1-long__rep1",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.133,
+    "ttft_p50": 2.0749157500104047
+  },
+  {
+    "t": 1798196704.9820187,
+    "event": "server_ready",
+    "server": "fp32__rep2",
+    "cold_start_s": 7.4,
+    "vram_before_mib": 391.0,
+    "vram_after_load_mib": 399.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\fp32__rep2.config.json"
+    ]
+  },
+  {
+    "t": 1798196756.0373464,
+    "event": "cell",
+    "name": "FP32__closed-c1-short__rep2",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.179,
+    "ttft_p50": 0.5250485000142362
+  },
+  {
+    "t": 1798196818.9489841,
+    "event": "cell",
+    "name": "FP32__closed-c1-long__rep2",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.128,
+    "ttft_p50": 2.1280916499963496
+  },
+  {
+    "t": 1798196833.8704193,
+    "event": "server_ready",
+    "server": "int8__rep2",
+    "cold_start_s": 14.5,
+    "vram_before_mib": 389.0,
+    "vram_after_load_mib": 389.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261225T105540Z-cpu-int8\\servers\\int8__rep2.config.json"
+    ]
+  },
+  {
+    "t": 1798196878.793705,
+    "event": "cell",
+    "name": "INT8__closed-c1-short__rep2",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.204,
+    "ttft_p50": 0.24621235000086017
+  },
+  {
+    "t": 1798196920.0602043,
+    "event": "cell",
+    "name": "INT8__closed-c1-long__rep2",
+    "completed": "8/8",
+    "good": 8,
+    "goodput": 0.196,
+    "ttft_p50": 0.8027527499943972
+  }
+]

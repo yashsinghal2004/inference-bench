@@ -1,0 +1,106 @@
+[
+  {
+    "t": 1798197665.912035,
+    "event": "server_ready",
+    "server": "vllm__rep0",
+    "cold_start_s": 140.5,
+    "vram_before_mib": 426.0,
+    "vram_after_load_mib": 2336.0,
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "inference-bench-server",
+      "--gpus",
+      "all",
+      "--shm-size",
+      "1g",
+      "-p",
+      "127.0.0.1:8000:8000",
+      "-v",
+      "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct:/model:ro",
+      "-e",
+      "HF_HUB_OFFLINE=1",
+      "-e",
+      "TRANSFORMERS_OFFLINE=1",
+      "-e",
+      "VLLM_NO_USAGE_STATS=1",
+      "-e",
+      "VLLM_SERVER_DEV_MODE=1",
+      "vllm/vllm-openai:v0.35.0",
+      "--model",
+      "/model",
+      "--served-model-name",
+      "Qwen/Qwen2.5-0.5B-Instruct",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "2048",
+      "--gpu-memory-utilization",
+      "0.75",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  {
+    "t": 1798197682.7911305,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-0.5__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798197773.841995,
+    "event": "cell",
+    "name": "R3__open-0.5__rep0",
+    "completed": "38/38",
+    "good": 26,
+    "goodput": 0.308,
+    "ttft_p50": 0.6264672999968752
+  },
+  {
+    "t": 1798197774.7081752,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-0.5__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798197875.2256756,
+    "event": "cell",
+    "name": "R1__open-0.5__rep0",
+    "completed": "38/38",
+    "good": 5,
+    "goodput": 0.053,
+    "ttft_p50": 0.9709588000259828
+  },
+  {
+    "t": 1798197875.6258502,
+    "event": "reset_prefix_cache",
+    "cell": "R3__open-1.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798197964.846698,
+    "event": "cell",
+    "name": "R3__open-1.0__rep0",
+    "completed": "70/70",
+    "good": 34,
+    "goodput": 0.397,
+    "ttft_p50": 1.0182354999997187
+  },
+  {
+    "t": 1798197965.7493794,
+    "event": "reset_prefix_cache",
+    "cell": "R1__open-1.0__rep0",
+    "status": 200
+  },
+  {
+    "t": 1798198066.8810608,
+    "event": "cell",
+    "name": "R1__open-1.0__rep0",
+    "completed": "70/70",
+    "good": 1,
+    "goodput": 0.01,
+    "ttft_p50": 1.1010252500127535
+  }
+]

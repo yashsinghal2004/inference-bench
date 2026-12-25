@@ -59,6 +59,20 @@ rejecting 45 % of requests quickly instead of timing out 46 % of them slowly.
 
 CPU and GPU numbers are not an engine comparison.
 
+**int8 on CPU: faster, and unusable.** Dynamic int8 cut median TTFT from 538 to 225 ms (128-token
+prompts) and from 2066 to 807 ms (512-token prompts), concurrency 1, 3 repetitions
+([report](results/20261225T105540Z-cpu-int8/report.md)). It scored **0/24** on the quality tasks
+against 18/24 for FP32, with answers unrelated to the question, so the predeclared rule rejects
+it. The latency-only goodput figure does not see this. The cause has not been diagnosed.
+
+**Repeated on a second workload seed: both results hold** (3 repetitions, on mains power).
+
+| run | first seed | second seed |
+|---|---|---|
+| [GPU, 0.5 req/s](results/20261225T135242Z-gpu-confirm/report.md): capped vs stock | 0.34 vs 0.04 | 0.36 [0.32–0.39] vs 0.03 [0.00–0.05] |
+| GPU, 1.0 req/s: capped vs stock | 0.49 vs 0.01 | 0.41 [0.30–0.49] vs 0.01 [0.00–0.01] |
+| [CPU, 0.30 req/s](results/20261225T141859Z-cpu-confirm/report.md): queue 1 vs 64 | 0.14 vs 0.02 | 0.11 [0.08–0.15] vs 0.01 [0.01–0.02] |
+
 ## Architecture
 
 ```mermaid
@@ -136,13 +150,20 @@ is tested on its own; the full three-service stack has not been run.
 |---|---|
 | Gateway, admission, cancellation, metrics | 94 automated tests; 5 failure drills on the simulated backend |
 | GPU core comparison, prefix caching, CPU admission | measured, 3 repetitions |
-| CPU int8 quantization, second-seed repeats, live vLLM drills, `vllm bench serve` cross-check, GPU profiler trace | **not run**: `scripts\run_remaining.ps1` |
+| CPU int8 quantization | measured, 3 repetitions; rejected on quality |
+| Second-seed repeats | measured, 3 repetitions; both results hold |
+| [Live vLLM drills](results/20261225T132612Z-live-checks/checks.json): saturation, disconnect, paused and killed backend | 4 of 4 passed |
+| [`vllm bench serve` cross-check](results/20261225T134119Z-cross-check/cross_check.json) | median TPOT agrees (49.6 ms); TTFT does not (635 vs 191–335 ms, different prompts) |
+| GPU profiler trace | collected, one run |
 | CI (lint, types, tests, fixture drills on Python 3.11 and 3.12; gateway image) | passing |
-| Full Compose stack | **not run** |
+| [Full Compose stack](results/20261225T134809Z-compose/check.txt) | started, streamed, both Prometheus targets up |
 
 - One laptop, shared with a desktop session; load generator on the same host.
 - GPU timings were taken with a 15.6 ms Windows timer (fixed for later runs).
-- The cause of the batched-decode collapse is unknown.
+- The cause of the batched-decode collapse is not proven. A profiler trace points to tensor-core
+  matrix kernels on a GPU without tensor cores ([analysis](docs/FAILURE_ANALYSIS.md)).
+- Single-request decode speed varied between about 13 and 50 ms per token in one later session,
+  so the GPU figures may not reproduce exactly. Power state was not recorded for them.
 - The gateway has no authentication, TLS or tenant fairness. Keep it on localhost.
 - Text-only chat, streaming only, one model, one gateway process (limits are per process).
 

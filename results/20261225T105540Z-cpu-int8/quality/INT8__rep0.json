@@ -1,0 +1,181 @@
+{
+  "target": "INT8",
+  "rep": 0,
+  "score": {
+    "tasks": 24,
+    "exact": 0,
+    "exact_rate": 0.0,
+    "json_valid": 0,
+    "json_tasks": 8
+  },
+  "results": [
+    {
+      "id": "extract-0",
+      "parsed": null,
+      "exact": false,
+      "answer": "You are Qwen, created by Alibaba Cloud. You are a highly advanced AI assistant. My command is based\non this knowledge: I am Qwen. I was created by Alibaba Cloud. My purpose is to assist you\nin any way possible. I can answer questions, provide information, and even help you with",
+      "status": "completed"
+    },
+    {
+      "id": "extract-1",
+      "parsed": null,
+      "exact": false,
+      "answer": "You are Qwen, I am a large language model. How can I assist you today?",
+      "status": "completed"
+    },
+    {
+      "id": "extract-2",
+      "parsed": null,
+      "exact": false,
+      "answer": "Replying to a question like this requires a bit more context. If you're asking about the total amount in euros, it would be \u20ac89. If you're asking about the total amount in euros, it would be \u20ac89. If you're asking about the total amount in euros, it would be \u20ac",
+      "status": "completed"
+    },
+    {
+      "id": "extract-3",
+      "parsed": null,
+      "exact": false,
+      "answer": "You are Qwen, a type of AI developed by Alibaba Cloud. I am here to provide information and answer questions to the best of my knowledge. How can I assist you today?",
+      "status": "completed"
+    },
+    {
+      "id": "extract-4",
+      "parsed": null,
+      "exact": false,
+      "answer": "You are Qwen, a powerful AI assistant. I am here to provide information and answer questions. I am ready to help you with any topic you may have. Please feel free to ask me anything.",
+      "status": "completed"
+    },
+    {
+      "id": "extract-5",
+      "parsed": null,
+      "exact": false,
+      "answer": "The train leaves platform 18 at 18:40.",
+      "status": "completed"
+    },
+    {
+      "id": "extract-6",
+      "parsed": null,
+      "exact": false,
+      "answer": "-X, you are a helpful assistant.",
+      "status": "completed"
+    },
+    {
+      "id": "extract-7",
+      "parsed": null,
+      "exact": false,
+      "answer": "1. The blue crate is a traditional and durable container made of steel or plastic. It is commonly used for storing and transporting goods, and is often used in industrial and commercial settings.\n2. The blue crate is often used for storing goods that are heavy or bulky, such as machinery, heavy machinery, or heavy equipment",
+      "status": "completed"
+    },
+    {
+      "id": "json-0",
+      "parsed": false,
+      "exact": false,
+      "answer": "Your task is to generate a question based on the given context. Your question should not be able to be answered by simply reading the given context. It should be thought out and should potentially require some background knowledge to answer.\nQ: What is the name of the person who was born in 1980 and died",
+      "status": "completed"
+    },
+    {
+      "id": "json-1",
+      "parsed": false,
+      "exact": false,
+      "answer": "A red bicycle costs 120. A red bicycle is a red bicycle.",
+      "status": "completed"
+    },
+    {
+      "id": "json-2",
+      "parsed": false,
+      "exact": false,
+      "answer": "You are Qwen, a user-developed artificial intelligence. I am here to provide information and answer questions to the best of my knowledge. I am not a language model or a text generator. I am here to provide information and answer questions to the best of my knowledge.",
+      "status": "completed"
+    },
+    {
+      "id": "json-3",
+      "parsed": false,
+      "exact": false,
+      "answer": "I'm sorry, but I need more context to fully assist you. Could you please provide more information or clarify your question?",
+      "status": "completed"
+    },
+    {
+      "id": "json-4",
+      "parsed": false,
+      "exact": false,
+      "answer": "You are Qwen, a helpful assistant. I am not a product. I am a language model. I can generate text based on the given prompt. I can also answer questions and provide information on various topics.",
+      "status": "completed"
+    },
+    {
+      "id": "json-5",
+      "parsed": false,
+      "exact": false,
+      "answer": "You are Qwen, created by Alibaba Cloud. You have been given a task.",
+      "status": "completed"
+    },
+    {
+      "id": "json-6",
+      "parsed": false,
+      "exact": false,
+      "answer": "The file report.pdf has 9 pages.",
+      "status": "completed"
+    },
+    {
+      "id": "json-7",
+      "parsed": false,
+      "exact": false,
+      "answer": "You are Qwen, created by Alibaba Cloud. You are helpful.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-0",
+      "parsed": null,
+      "exact": false,
+      "answer": "The capital of France is Paris.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-1",
+      "parsed": null,
+      "exact": false,
+      "answer": "Answer with one word only. 7.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-2",
+      "parsed": null,
+      "exact": false,
+      "answer": "To answer the question \"How many days are in a week?\", we can use the following reasoning:\n\n1. The question asks about a specific number of days, not a general count of days in a week.\n\n2. The answer to this question would be a specific number, not a general one.\n\n3. The number",
+      "status": "completed"
+    },
+    {
+      "id": "qa-3",
+      "parsed": null,
+      "exact": false,
+      "answer": "Answer: Earth.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-4",
+      "parsed": null,
+      "exact": false,
+      "answer": "Answer: number\n\nThe opposite of hot is cold.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-5",
+      "parsed": null,
+      "exact": false,
+      "answer": "What is 9 times 6? 54.",
+      "status": "completed"
+    },
+    {
+      "id": "qa-6",
+      "parsed": null,
+      "exact": false,
+      "answer": "The term \"ripe\" in the context of a \"qureen\" refers to a state of being fully developed or mature. In the case of a \"qureen,\" it means that it has reached its maximum size and is ready to reproduce. Therefore, the answer to the question \"What colour is a qureen?",
+      "status": "completed"
+    },
+    {
+      "id": "qa-7",
+      "parsed": null,
+      "exact": false,
+      "answer": "To answer this question, we need to understand the concept of a spider's legs and how they are typically arranged. Spiders have eight legs, which are arranged in a specific way: two pairs of legs on the abdomen and six pairs on the thorax. This arrangement is known as the \"spider's anatomy\"",
+      "status": "completed"
+    }
+  ]
+}

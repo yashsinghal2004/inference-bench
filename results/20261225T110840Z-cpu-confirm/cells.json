@@ -1,0 +1,58 @@
+[
+  {
+    "file": "cells/Q1__open-0.30__rep0.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    }
+  },
+  {
+    "file": "cells/Q64__open-0.30__rep0.jsonl",
+    "target": "Q64",
+    "server": "q64",
+    "cell": "open-0.30",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    }
+  },
+  {
+    "file": "cells/Q1__open-0.30__rep1.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 1,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    }
+  },
+  {
+    "file": "cells/Q1__open-0.30__rep2.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 2,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    }
+  }
+]

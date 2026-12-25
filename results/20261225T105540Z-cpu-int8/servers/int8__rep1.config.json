@@ -1,0 +1,18 @@
+{
+  "gateway": {
+    "device": "cpu",
+    "dtype": "float32",
+    "cpu_threads": 6,
+    "policy": "count",
+    "max_active": 1,
+    "deadline_seconds": 30,
+    "max_queue": 64,
+    "quantization": "int8-dynamic",
+    "engine": "transformers",
+    "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_path": "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct",
+    "port": 8000,
+    "host": "127.0.0.1"
+  },
+  "slo": null
+}

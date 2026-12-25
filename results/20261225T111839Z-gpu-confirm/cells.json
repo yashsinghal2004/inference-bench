@@ -1,0 +1,62 @@
+[
+  {
+    "file": "cells/R3__open-0.5__rep0.jsonl",
+    "target": "R3",
+    "server": "vllm",
+    "cell": "open-0.5",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.5",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.5,
+      "duration": 90,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/R1__open-0.5__rep0.jsonl",
+    "target": "R1",
+    "server": "vllm",
+    "cell": "open-0.5",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.5",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.5,
+      "duration": 90,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/R3__open-1.0__rep0.jsonl",
+    "target": "R3",
+    "server": "vllm",
+    "cell": "open-1.0",
+    "rep": 0,
+    "spec": {
+      "name": "open-1.0",
+      "mode": "open",
+      "workload": "short",
+      "rate": 1.0,
+      "duration": 90,
+      "reset_prefix_cache": true
+    }
+  },
+  {
+    "file": "cells/R1__open-1.0__rep0.jsonl",
+    "target": "R1",
+    "server": "vllm",
+    "cell": "open-1.0",
+    "rep": 0,
+    "spec": {
+      "name": "open-1.0",
+      "mode": "open",
+      "workload": "short",
+      "rate": 1.0,
+      "duration": 90,
+      "reset_prefix_cache": true
+    }
+  }
+]

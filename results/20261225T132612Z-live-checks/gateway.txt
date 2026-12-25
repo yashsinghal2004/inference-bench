@@ -1,0 +1,14 @@
+INFO:     Started server process [31308]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+2026-12-25 19:00:34,268 inference_bench.gateway trace=79586e7d704d409f96532926c5425fbe outcome=queue_full seconds=0.000
+2026-12-25 19:00:37,198 inference_bench.gateway trace=dbce8a72758a47a886cf03f63536f029 outcome=completed seconds=2.984
+2026-12-25 19:00:39,009 inference_bench.gateway trace=aad2713e8edf42a2842986f4559ca4ec outcome=completed seconds=4.735
+2026-12-25 19:00:40,428 inference_bench.gateway trace=02c3a6b67061453cb0ab46b9266690ce outcome=cancelled seconds=0.188
+2026-12-25 19:00:41,887 inference_bench.gateway trace=6df9a33771fd4cada23697afa929cbc7 outcome=completed seconds=0.297
+2026-12-25 19:01:12,756 inference_bench.gateway trace=9b71b10df5974e889fb5c568055575ba outcome=upstream_timeout seconds=30.000
+2026-12-25 19:01:14,809 inference_bench.gateway trace=a513dc9da2e84d7ba79b8a7f3a246ce0 outcome=completed seconds=0.579
+2026-12-25 19:03:36,283 inference_bench.gateway trace=94e0d4b946f2492ba681670b7a97e7ba outcome=upstream_failed seconds=1.234
+2026-12-25 19:03:42,481 inference_bench.gateway trace=ae35096299cf417cb12092773f35b7d5 outcome=backend_unavailable seconds=2.031
+2026-12-25 19:06:42,331 inference_bench.gateway trace=aa6eda535e554a17805bd8ac36ff20c7 outcome=completed seconds=0.735

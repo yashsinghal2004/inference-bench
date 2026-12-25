@@ -20,5 +20,5 @@ benchmark containers.
 restart. Nothing is migrated and no state persists.
 
 **Drills.** `ib failure-drill` covers these paths against the simulated backend. Drills against a
-live vLLM (saturation, disconnect, paused and killed backend, recovery) are written in
-`scripts/live_checks.py` and **not yet performed**.
+live vLLM (saturation, disconnect, paused and killed backend, recovery) are in
+`scripts/live_checks.py`; all passed on 2026-12-25.

@@ -1,0 +1,106 @@
+{
+  "concurrency_1": [
+    {
+      "kernel": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, fals",
+      "total_ms": 548.352907999999,
+      "calls": 1096
+    },
+    {
+      "kernel": "volta_fp16_s884gemm_fp16_64x64_ldg8_f2f_tn",
+      "total_ms": 216.599895,
+      "calls": 24
+    },
+    {
+      "kernel": "volta_s884gemm_fp16_64x64_ldg8_tn",
+      "total_ms": 154.41452100000004,
+      "calls": 72
+    },
+    {
+      "kernel": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, true",
+      "total_ms": 30.001340999999996,
+      "calls": 360
+    },
+    {
+      "kernel": "kernel_unified_attention",
+      "total_ms": 5.168486999999997,
+      "calls": 384
+    },
+    {
+      "kernel": "triton_poi_fused_mul_silu_slice_view_1",
+      "total_ms": 3.019769000000005,
+      "calls": 384
+    },
+    {
+      "kernel": "_topk_topp_kernel",
+      "total_ms": 2.802027,
+      "calls": 16
+    },
+    {
+      "kernel": "triton_per_fused_add_rms_norm_view_2",
+      "total_ms": 2.5950429999999938,
+      "calls": 384
+    },
+    {
+      "kernel": "triton_per_fused_add_rms_norm_view_0",
+      "total_ms": 2.345021999999994,
+      "calls": 384
+    },
+    {
+      "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __half, float, __half, false, __hal",
+      "total_ms": 2.3007890000000004,
+      "calls": 72
+    }
+  ],
+  "concurrency_2": [
+    {
+      "kernel": "volta_fp16_s884gemm_fp16_64x64_ldg8_f2f_tn",
+      "total_ms": 2225.7445119999998,
+      "calls": 399
+    },
+    {
+      "kernel": "volta_s884gemm_fp16_64x64_ldg8_tn",
+      "total_ms": 1024.8666580000008,
+      "calls": 1152
+    },
+    {
+      "kernel": "void gemv2T_kernel_val<int, int, __half, __half, __half, float, 128, 16, 2, 4, false, fals",
+      "total_ms": 9.698927000000001,
+      "calls": 74
+    },
+    {
+      "kernel": "kernel_unified_attention",
+      "total_ms": 5.5934829999999955,
+      "calls": 408
+    },
+    {
+      "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __half, float, __half, false, __hal",
+      "total_ms": 4.681679999999987,
+      "calls": 1152
+    },
+    {
+      "kernel": "_topk_topp_kernel",
+      "total_ms": 2.682722,
+      "calls": 17
+    },
+    {
+      "kernel": "triton_poi_fused_mul_silu_slice_view_1",
+      "total_ms": 1.7234019999999972,
+      "calls": 408
+    },
+    {
+      "kernel": "triton_per_fused_add_rms_norm_view_2",
+      "total_ms": 1.4030300000000013,
+      "calls": 408
+    },
+    {
+      "kernel": "triton_per_fused_add_rms_norm_view_0",
+      "total_ms": 1.1571970000000014,
+      "calls": 408
+    },
+    {
+      "kernel": "reduce_segments",
+      "total_ms": 1.027103,
+      "calls": 360
+    }
+  ]
+}

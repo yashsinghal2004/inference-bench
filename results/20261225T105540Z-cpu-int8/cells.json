@@ -1,0 +1,170 @@
+[
+  {
+    "file": "cells/INT8__closed-c1-short__rep0.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/INT8__closed-c1-long__rep0.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-long",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-short__rep0.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-short",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-long__rep0.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-long",
+    "rep": 0,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/INT8__closed-c1-short__rep1.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-short",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/INT8__closed-c1-long__rep1.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-long",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-short__rep1.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-short",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-long__rep1.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-long",
+    "rep": 1,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-short__rep2.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-short",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/FP32__closed-c1-long__rep2.jsonl",
+    "target": "FP32",
+    "server": "fp32",
+    "cell": "closed-c1-long",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/INT8__closed-c1-short__rep2.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-short",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-short",
+      "mode": "closed",
+      "workload": "short",
+      "concurrency": 1,
+      "requests": 8
+    }
+  },
+  {
+    "file": "cells/INT8__closed-c1-long__rep2.jsonl",
+    "target": "INT8",
+    "server": "int8",
+    "cell": "closed-c1-long",
+    "rep": 2,
+    "spec": {
+      "name": "closed-c1-long",
+      "mode": "closed",
+      "workload": "long",
+      "concurrency": 1,
+      "requests": 8
+    }
+  }
+]

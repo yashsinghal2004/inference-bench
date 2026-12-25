@@ -1,0 +1,42 @@
+INFO:     Started server process [21388]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-25 19:59:07,298 inference_bench.gateway trace=54612aa647fe42fa837387f09f657ac7 outcome=completed seconds=6.016
+2026-12-25 19:59:10,553 inference_bench.gateway trace=39150643189941439665406706173acd outcome=queue_full seconds=0.000
+2026-12-25 19:59:11,091 inference_bench.gateway trace=aa36a854996a4a6e9e7f87b6f83a0c58 outcome=queue_full seconds=0.015
+2026-12-25 19:59:11,328 inference_bench.gateway trace=f16faadb90314e3db494ad9aeedb73c4 outcome=queue_full seconds=0.000
+2026-12-25 19:59:13,040 inference_bench.gateway trace=e83cad800aaf4afda76d9b1007b3a1ef outcome=queue_full seconds=0.000
+2026-12-25 19:59:14,894 inference_bench.gateway trace=4d6d845a2b7c44eaa3dafca5e441b128 outcome=completed seconds=6.406
+2026-12-25 19:59:21,193 inference_bench.gateway trace=cc86801fab8a4f7f8e8a2fbf8081796c outcome=completed seconds=12.328
+2026-12-25 19:59:27,382 inference_bench.gateway trace=8f07eab2c99a48fe9a75aaf53f22b574 outcome=completed seconds=6.016
+2026-12-25 19:59:32,416 inference_bench.gateway trace=91b597a8dce844aeb7432a32aea5a79a outcome=queue_full seconds=0.000
+2026-12-25 19:59:33,322 inference_bench.gateway trace=80ad767108a343ad81201d1bf523a80f outcome=completed seconds=6.562
+2026-12-25 19:59:36,055 inference_bench.gateway trace=1b49c04b1a4446dd8f6eea70a8c1a5d3 outcome=queue_full seconds=0.000
+2026-12-25 19:59:36,678 inference_bench.gateway trace=89415b01741a485ea6c7bbd696969a89 outcome=queue_full seconds=0.000
+2026-12-25 19:59:37,062 inference_bench.gateway trace=405eb6e9236043409311a4228f61077b outcome=queue_full seconds=0.000
+2026-12-25 19:59:37,871 inference_bench.gateway trace=3a3b841e7ea94195816bc08c9a44a904 outcome=queue_full seconds=0.000
+2026-12-25 19:59:39,592 inference_bench.gateway trace=53e9db71101f470cb07960a990a6dfc9 outcome=completed seconds=8.031
+2026-12-25 19:59:45,399 inference_bench.gateway trace=00da99bc71e54a568c16794ad7a8e7d5 outcome=completed seconds=10.406
+2026-12-25 19:59:52,537 inference_bench.gateway trace=651f92f325fa4f8588845f5140b103cf outcome=completed seconds=5.906
+2026-12-25 19:59:58,366 inference_bench.gateway trace=a7c9124f4838438c8a9748b220230957 outcome=completed seconds=5.875
+2026-12-25 20:00:04,046 inference_bench.gateway trace=ee949929dbd747b7949aa17f5bfac967 outcome=queue_full seconds=0.000
+2026-12-25 20:00:04,205 inference_bench.gateway trace=2ca165990f8443bd8fe6d4c4b79f0dcb outcome=completed seconds=6.219
+2026-12-25 20:00:08,594 inference_bench.gateway trace=c6ce1c2cff7d4b449caac7289115aa1b outcome=queue_full seconds=0.015
+2026-12-25 20:00:10,037 inference_bench.gateway trace=93c50a1b5e3e40e693f3245b9acd8d5a outcome=completed seconds=6.688
+2026-12-25 20:00:15,933 inference_bench.gateway trace=3b5803d73f1b4b1ead0cbfa77e9bd50b outcome=completed seconds=10.641
+2026-12-25 20:00:21,722 inference_bench.gateway trace=b7edc0f8258345d1827ebd927e75d7e4 outcome=completed seconds=8.750
+2026-12-25 20:00:26,784 inference_bench.gateway trace=df15781861bb45e5ada55db5817c5536 outcome=queue_full seconds=0.000
+2026-12-25 20:00:27,894 inference_bench.gateway trace=2ee38b75605e47cf86815b1efec9e95e outcome=completed seconds=8.500
+2026-12-25 20:00:33,597 inference_bench.gateway trace=281cdabf208949d6a3f4038490e037bb outcome=queue_full seconds=0.000
+2026-12-25 20:00:34,063 inference_bench.gateway trace=c56aa7033b64431db6e8793de2621311 outcome=completed seconds=7.609
+2026-12-25 20:00:36,593 inference_bench.gateway trace=08928b8b39464c17aea78bf22a67cbb7 outcome=queue_full seconds=0.015
+2026-12-25 20:00:38,741 inference_bench.gateway trace=0a1c8789f9614409892386137e80a943 outcome=queue_full seconds=0.000
+2026-12-25 20:00:39,046 inference_bench.gateway trace=0e1216baeb8343c9bffd38f670baf7c0 outcome=queue_full seconds=0.000
+2026-12-25 20:00:40,365 inference_bench.gateway trace=78a17e01b1444abc870235283327c373 outcome=completed seconds=10.484
+2026-12-25 20:00:46,754 inference_bench.gateway trace=ab503f033b7c403b8f54bb8df0bcedea outcome=completed seconds=10.813
+2026-12-25 20:00:57,481 inference_bench.gateway trace=71301cd265754764952b3455603ffc91 outcome=queue_full seconds=0.000
+2026-12-25 20:00:58,659 inference_bench.gateway trace=f2a1edf99c2a40018ec89745ca52dac0 outcome=queue_full seconds=0.000
+2026-12-25 20:01:03,453 inference_bench.gateway trace=130a9667b795414abf08eb4ab9e85fcc outcome=completed seconds=15.328
+2026-12-25 20:01:11,082 inference_bench.gateway trace=d8408e6e3d2049908e082ff62b88457f outcome=completed seconds=16.250
+2026-12-25 20:01:18,022 inference_bench.gateway trace=1019c637e54f4176b840c13f2a74ad8a outcome=completed seconds=11.375

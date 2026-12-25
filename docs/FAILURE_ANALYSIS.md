@@ -25,11 +25,26 @@ explains at most a one-off spike, not a steady step time.
 implementation (`--model-impl vllm`) still took ~193 ms per token at concurrency 2 and ~191 ms at
 4, so the Transformers modeling backend is **not** the cause.
 
-**Untested hypotheses.** (a) the Triton attention kernel on compute capability 7.5; (b) WSL2
-memory transfers without pinned memory. No GPU profiler trace was collected
-(`scripts/live_checks.py` collects one). **Neither is established.**
+**GPU profiler trace** ([kernels](../results/20261225T132612Z-live-checks/gpu_kernels.json),
+16 output tokens, one run). With one request, the largest kernel time is matrix-vector
+(`gemv2T`, 548 ms). With two, it is matrix-matrix kernels named for tensor cores
+(`volta_..._s884gemm`: 2226 ms and 1025 ms), about 190 ms per step, which matches the slowdown.
+The Triton attention kernel takes about 5 ms in both, so it is **not** the cause.
+
+**Leading hypothesis, not proven.** The GTX 1650
+[has no tensor cores](https://www.tomshardware.com/reviews/geforce-gtx-1650-turing-gpu,6096.html),
+so FP16 matrix-matrix multiplication through those kernels is slow on it. **Test:** compare one
+and two concurrent requests with `--dtype float32`. Not yet run.
 
 **Mitigation measured.** One running request at a time; see [decisions](DECISIONS.md).
+
+### Single-request speed also varies on this laptop
+
+On one server, median TPOT at concurrency 1 was 12.8 ms, then 49.6 ms a few minutes later
+([cross-check](../results/20261225T134119Z-cross-check/cross_check.json)). The laptop was found to
+be on battery straight afterwards; that this is the cause is **not verified**, and the power state
+of earlier runs was not recorded. Both values meet the 80 ms target, but any figure that depends
+on 8 ms decoding may not reproduce. Record mains power before benchmarking.
 
 ## 2. Defects found and fixed during development
 
@@ -72,4 +87,4 @@ from the raw records with separate code, and matched per repetition.
 - R3's repetitions at 1.0 range from 0.38 to 0.56: wide, though far from R1.
 - The gain exists only because batching is broken here. Where batching works, a cap of one would
   lower capacity.
-- One GPU, one model, one vLLM version, one workload seed (the second-seed repeat is pending).
+- One GPU, one model, one vLLM version, one workload seed (a second seed gave the same conclusion).
