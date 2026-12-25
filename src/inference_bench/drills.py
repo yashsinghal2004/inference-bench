@@ -91,7 +91,9 @@ async def run_fixture_drills() -> list[dict[str, Any]]:
             async def recovered() -> bool:
                 clean = await drained(state)
                 follow = await send(client, body(config.model_name))
-                return clean and follow.status == "completed" and engine.active == 0
+                # [DONE] reaches the client before the gateway releases the request, so wait again.
+                released = await drained(state)
+                return clean and follow.status == "completed" and released and engine.active == 0
 
             engine.available = False
             record = await send(client, body(config.model_name))
