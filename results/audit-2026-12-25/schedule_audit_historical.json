@@ -1,0 +1,163 @@
+{
+  "schedules": [
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.25/rep0",
+      "requests": 22,
+      "schedule_sha256": "b65c3cafcf59a46b5f52a51aba576077b745258fe766ab29ef13a3b5f3b28700"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.25/rep1",
+      "requests": 16,
+      "schedule_sha256": "fd07c134deb362c1171152f90792ffcb5f8b47ae8c08a476d9ebc307dea58931"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.25/rep2",
+      "requests": 22,
+      "schedule_sha256": "559a62351bca730bfa3b8c7f473b2caba9aa07909a412b4c9c37f946d5cc05fd"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.5/rep0",
+      "requests": 48,
+      "schedule_sha256": "f5616521b168111864921c1d079e8c439b1ec35e04b8ccb700f39882e197f827"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.5/rep1",
+      "requests": 38,
+      "schedule_sha256": "4dea1d04a6b1e28c6689f0bf10cf809b2a063acf8cc3dd57fde4f911571d7546"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-0.5/rep2",
+      "requests": 40,
+      "schedule_sha256": "b4bf2ed0c65fa24e919d2c1d7207d6f972546b76802dc87df7f495afef302ad9"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-1.0/rep0",
+      "requests": 90,
+      "schedule_sha256": "ebab6b8c976995d1fc924b985c02ce7e68ea4eeb46a531ed066c97d336a02655"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-1.0/rep1",
+      "requests": 70,
+      "schedule_sha256": "a202ee6ca62c8a1d022d35beeab67822ddf6cd1d8bcbf15305bede2aaaf93c51"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-1.0/rep2",
+      "requests": 74,
+      "schedule_sha256": "db8d8abd16426406d863f23a688455d91d7eafd411543e686e23b9aa8ac23786"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-2.0/rep0",
+      "requests": 121,
+      "schedule_sha256": "0ad6bea02f151e1a69ea0862b534fe0d6b9ec409f210f8cc9560735d99ac045f"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-2.0/rep1",
+      "requests": 104,
+      "schedule_sha256": "4c90865e5714786daa1a9d27593d5f54ac790813760e3a789b9e3ef92106e38a"
+    },
+    {
+      "slot": "20261225T061623Z-gpu-core/open-2.0/rep2",
+      "requests": 99,
+      "schedule_sha256": "6e3f9239ded9869d92bceb310d5acfec48311e6d725b9c2406f4b3c7dad1a4af"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-0.5/rep0",
+      "requests": 38,
+      "schedule_sha256": "4dea1d04a6b1e28c6689f0bf10cf809b2a063acf8cc3dd57fde4f911571d7546"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-0.5/rep1",
+      "requests": 40,
+      "schedule_sha256": "b4bf2ed0c65fa24e919d2c1d7207d6f972546b76802dc87df7f495afef302ad9"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-0.5/rep2",
+      "requests": 46,
+      "schedule_sha256": "4a5655c17c3c546d3cc8c6a11e3182bdec1716eb94011a542df40f680db7beb5"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-1.0/rep0",
+      "requests": 70,
+      "schedule_sha256": "a202ee6ca62c8a1d022d35beeab67822ddf6cd1d8bcbf15305bede2aaaf93c51"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-1.0/rep1",
+      "requests": 74,
+      "schedule_sha256": "db8d8abd16426406d863f23a688455d91d7eafd411543e686e23b9aa8ac23786"
+    },
+    {
+      "slot": "20261225T135242Z-gpu-confirm/open-1.0/rep2",
+      "requests": 90,
+      "schedule_sha256": "c9cfc52471f8b699bbf79c6cc7df3fb0cd1106d651aae2e89c84494468170930"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.08/rep0",
+      "requests": 11,
+      "schedule_sha256": "c81399efa7cbc38a9328b7cd6b289472d26c405d080d73abae831e87987f666c"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.08/rep1",
+      "requests": 6,
+      "schedule_sha256": "54f07b25db50bb028ab3d8998f7337e7da617ecac64676b8c4c0d02222361d5d"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.08/rep2",
+      "requests": 10,
+      "schedule_sha256": "fc6fe8618fefe65dd43afcbd56405a7aa05d5188a7090bc524c81352410e9d19"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.15/rep0",
+      "requests": 18,
+      "schedule_sha256": "5a3a0f3eae0166ee85310c1c9cdf9cda5c70cff8e2fc39b32c74216de28bdf1a"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.15/rep1",
+      "requests": 15,
+      "schedule_sha256": "88b9523e8e2c7e0ec93cf84b6f28f80969ed1c78b9520725afbe2f0f2f5529cc"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.15/rep2",
+      "requests": 17,
+      "schedule_sha256": "05fed03920b20ea5963587966e85127d2241b9cbf5b508def06844c2a9aa62f5"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.30/rep0",
+      "requests": 41,
+      "schedule_sha256": "6dbe18ae9200b026a1b52a625a5aca8dfabec6c5603132afe21182dc4fc543e9"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.30/rep1",
+      "requests": 33,
+      "schedule_sha256": "6bcf0a466fe978b3c1d22297a8f38dcfc321d92a3cfb48a9f2cc73b5bb74b307"
+    },
+    {
+      "slot": "20261225T080639Z-cpu-admission/open-0.30/rep2",
+      "requests": 33,
+      "schedule_sha256": "b99b6016f8cacbb978344920d2acddb90ed5a736d8cb5921ce5fe6bd9f932946"
+    },
+    {
+      "slot": "20261225T141859Z-cpu-confirm/open-0.30/rep0",
+      "requests": 33,
+      "schedule_sha256": "6bcf0a466fe978b3c1d22297a8f38dcfc321d92a3cfb48a9f2cc73b5bb74b307"
+    },
+    {
+      "slot": "20261225T141859Z-cpu-confirm/open-0.30/rep1",
+      "requests": 33,
+      "schedule_sha256": "b99b6016f8cacbb978344920d2acddb90ed5a736d8cb5921ce5fe6bd9f932946"
+    },
+    {
+      "slot": "20261225T141859Z-cpu-confirm/open-0.30/rep2",
+      "requests": 37,
+      "schedule_sha256": "2d8520cd934f183c4bdefeb49d985b2124cb4493ac307b05dac75446fa30f78b"
+    }
+  ],
+  "problems": [
+    "identical arrival schedule in 20261225T061623Z-gpu-core/open-0.5/rep1 and 20261225T135242Z-gpu-confirm/open-0.5/rep0",
+    "identical arrival schedule in 20261225T061623Z-gpu-core/open-0.5/rep2 and 20261225T135242Z-gpu-confirm/open-0.5/rep1",
+    "identical arrival schedule in 20261225T061623Z-gpu-core/open-1.0/rep1 and 20261225T135242Z-gpu-confirm/open-1.0/rep0",
+    "identical arrival schedule in 20261225T061623Z-gpu-core/open-1.0/rep2 and 20261225T135242Z-gpu-confirm/open-1.0/rep1",
+    "identical arrival schedule in 20261225T080639Z-cpu-admission/open-0.30/rep1 and 20261225T141859Z-cpu-confirm/open-0.30/rep0",
+    "identical arrival schedule in 20261225T080639Z-cpu-admission/open-0.30/rep2 and 20261225T141859Z-cpu-confirm/open-0.30/rep1"
+  ],
+  "warnings": []
+}

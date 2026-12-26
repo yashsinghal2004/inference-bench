@@ -1,0 +1,29 @@
+# Corrected core comparison, part 2: the lower loads. Same experiment and seeds as part 1.
+name: gpu-low-v3
+kind: genuine
+plan: plans/plan-v3.yaml
+image: vllm/vllm-openai:v0.35.0
+workload_dir: workloads/seed1
+seed: 1
+reps: 3
+quality_reps: 0
+seed_scheme: sha256-cell-v1
+experiment: gpu-core
+seeds: [1001, 1002, 1003]
+order_seed: 12
+require_mains: true
+warmup: {workload: short, requests: 3}
+servers:
+  vllm:
+    type: vllm
+    min_free_vram_mib: 3200
+    min_free_ram_mib: 800
+    min_free_vm_mib: 3000
+    flags: [--dtype, float16, --max-model-len, "2048", --gpu-memory-utilization, "0.75", --max-num-seqs, "64"]
+targets:
+  R1: {server: vllm, via: direct}
+  R2: {server: vllm, via: gateway, gateway: {policy: count, max_active: 64, max_queue: 64, deadline_seconds: 30}}
+  R3: {server: vllm, via: gateway, gateway: {policy: count, max_active: 1, max_queue: 64, deadline_seconds: 30}}
+cells:
+  - {name: open-0.5, mode: open, workload: short, rate: 0.5, duration: 90, reset_prefix_cache: true}
+  - {name: open-0.25, mode: open, workload: short, rate: 0.25, duration: 90, reset_prefix_cache: true}

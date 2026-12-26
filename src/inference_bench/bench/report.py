@@ -10,7 +10,8 @@ from typing import Any
 
 from ..config import SLO
 from .records import RequestRecord, read_records
-from .stats import percentile, summarize
+from .schedule import fingerprint, issued, pairing_problems
+from .stats import METRIC_VERSION, percentile, summarize
 
 # Fixed colour per entity (validated default categorical palette, light surface).
 COLOURS = {"R0": "#257de0", "R1": "#f47230", "R2": "#00b894", "R3": "#f2a600"}
@@ -32,10 +33,12 @@ def load_run(
     return manifest, grouped, specs
 
 
-def aggregate(reps: list[list[RequestRecord]], slo: SLO) -> dict[str, Any]:
+def aggregate(
+    reps: list[list[RequestRecord]], slo: SLO, version: int = METRIC_VERSION
+) -> dict[str, Any]:
     """Rates: mean and range across repetitions. Latency percentiles: pooled requests."""
-    each = [summarize(r, slo) for r in reps]
-    pooled = summarize([record for rep in reps for record in rep], slo)
+    each = [summarize(r, slo, version) for r in reps]
+    pooled = summarize([record for rep in reps for record in rep], slo, version)
 
     def across(key: str) -> tuple[float, float, float]:
         values = [s[key] for s in each]
@@ -230,14 +233,87 @@ def charts(
     return made
 
 
-def build_report(run: Path) -> Path:
+def check_records(run: Path) -> list[str]:
+    """Pairing and integrity problems. Versioned runs must have none; see `build_report`."""
+    cells = json.loads((run / "cells.json").read_text(encoding="utf-8"))
+    grouped: dict[tuple[str, int], dict[str, list[RequestRecord]]] = defaultdict(dict)
+    planned: dict[tuple[str, int], set[str]] = defaultdict(set)
+    problems = []
+    for entry in cells:
+        slot = f"{entry['target']}/{entry['cell']}/rep{entry['rep']}"
+        path = run / entry["file"]
+        if not path.is_file():
+            raise ValueError(f"missing records file for {slot}")
+        try:
+            records = read_records(path)
+        except (json.JSONDecodeError, TypeError) as exc:
+            raise ValueError(f"corrupt records file for {slot}: {exc}") from exc
+        key = (entry["cell"], entry["rep"])
+        grouped[key][entry["target"]] = records
+        planned[key].add(entry["spec"]["mode"])
+        if "offered" in entry:
+            if len(records) != entry["offered"]:
+                problems.append(f"{slot}: {len(records)} records, {entry['offered']} offered")
+            elif entry["spec"]["mode"] == "open":
+                offsets = [row[2] for row in issued(records)]
+                if fingerprint(offsets) != entry["schedule_sha256"]:
+                    problems.append(f"{slot}: arrival offsets differ from the planned schedule")
+            if fingerprint([row[1] for row in issued(records)]) != entry["workload_sha256"]:
+                problems.append(f"{slot}: prompts differ from the planned workload")
+    for (cell, rep), targets in sorted(grouped.items()):
+        found = pairing_problems(dict(targets), planned[(cell, rep)] == {"open"})
+        problems += [f"{cell}/rep{rep}: {p}" for p in found]
+    return problems
+
+
+def per_repetition(run: Path, slo: SLO, version: int) -> list[str]:
+    lines = [
+        "## Per repetition",
+        "",
+        "Compliant = completed within every latency target. A repetition is one sample; the",
+        "requests inside it are not independent repetitions.",
+        "",
+        "| cell | target | rep | compliant/offered | compliant req/s | completed | timeout |",
+        "|---|---|--:|--:|--:|--:|--:|",
+    ]
+    cells = json.loads((run / "cells.json").read_text(encoding="utf-8"))
+    for entry in sorted(cells, key=lambda e: (e["cell"], e["target"], e["rep"])):
+        s = summarize(read_records(run / entry["file"]), slo, version)
+        lines.append(
+            f"| {entry['cell']} | {entry['target']} | {entry['rep']} | {s['good']} / "
+            f"{s['offered']} | {s['goodput_rps']:.3f} | {s['completed']} | {s['timeout']} |"
+        )
+    return [*lines, ""]
+
+
+def build_report(run: Path, out_dir: Path | None = None) -> Path:
+    """Render into the run directory, or into `out_dir` to leave saved evidence untouched."""
     manifest, grouped, specs = load_run(run)
     slo = SLO(**manifest["plan"]["slo"])
     simulated = manifest["kind"] == "simulated"
-    aggregates = {key: aggregate(reps, slo) for key, reps in grouped.items()}
+    version = manifest.get("metric_version", 1)
+    legacy = manifest.get("seed_scheme", "legacy") == "legacy"
+    problems = check_records(run)
+    complete = "finished_utc" in manifest and not any(
+        e["event"] == "group_failed"
+        for e in json.loads((run / "events.json").read_text(encoding="utf-8"))
+    )
+    if problems and not legacy and complete:
+        raise ValueError(f"unmatched or altered records: {'; '.join(problems[:5])}")
+    target_dir = out_dir or run
+    target_dir.mkdir(parents=True, exist_ok=True)
+    aggregates = {key: aggregate(reps, slo, version) for key, reps in grouped.items()}
     out = [f"# Benchmark report: {manifest['run']}", ""]
     if banner := run_banner(manifest):
         out += [f"> **{banner}**", ""]
+    if legacy and any(s["mode"] == "open" for s in specs.values()):
+        out += [
+            "> **Legacy arrival seeds** (suite seed + repetition): schedules can be identical in",
+            f"> another run, so do not count such runs as independent. Metric version {version}.",
+            "",
+        ]
+    if problems:
+        out += ["> **Unmatched records**, do not pair these: " + "; ".join(problems[:8]), ""]
     hw = manifest["host"]
     out += [
         f"- Model: `{manifest['model']['id']}` @ `{manifest['model']['revision'][:12]}`",
@@ -300,8 +376,9 @@ def build_report(run: Path) -> Path:
         if not device.startswith("CPU"):
             device = device.split(", ")[0]  # GPU name without memory and driver
         label = f"{manifest['model']['id']} · {device}"
-        for filename in charts(run, load_rows, label, simulated):
+        for filename in charts(target_dir, load_rows, label, simulated):
             out += [f"![{filename}]({filename})", ""]
+    out += per_repetition(run, slo, version)
     quality_files = sorted((run / "quality").glob("*.json"))
     if quality_files:
         out += [
@@ -336,9 +413,9 @@ def build_report(run: Path) -> Path:
     if failures:
         out += ["", "## Failed server groups (kept, not discarded)", ""]
         out += [f"- {e['group']} rep {e['rep']}: {e['error'][:400]}" for e in failures]
-    path = run / "report.md"
+    path = target_dir / "report.md"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
-    (run / "summary.json").write_text(
+    (target_dir / "summary.json").write_text(
         json.dumps({f"{c}|{t}": a for (c, t), a in aggregates.items()}, indent=2), encoding="utf-8"
     )
     return path

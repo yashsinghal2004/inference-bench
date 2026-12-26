@@ -27,10 +27,19 @@ beyond capacity. A better one would name the highest load where the SLO is still
   alike (median wait 8.9 s vs 9.5 s); no starvation was seen.
 - `bitsandbytes` 4-bit is not a supported method in vLLM 0.35.0.
 
+**Correction to decision 8** ([comparison](CORRECTED_RESULTS.md)). The figures above come from
+arrival schedules that the later "confirmation" partly reused. On independent schedules the cap's
+goodput at 1.0 requests/s is much lower, though still above stock, and it fails harder at 2.0.
+Treat the size of the gain as unsettled.
+
 **Decision 9** ([report](../results/20261225T080639Z-cpu-admission/report.md)). Predeclared rule
 met: at 0.30 requests/s the ranges do not overlap (0.12–0.17 vs 0.01–0.02). At 0.08 both are
 equal; the short queue rejects 3 of 27 requests there, which the long queue would have served,
 some of them late.
+
+**Re-measured on independent schedules** ([comparisons](CORRECTED_RESULTS.md)): at 0.30
+requests/s, queue 1 against 64 gave 0.164 against 0.019 compliant requests/s, and 0.148 against
+0.024 on a disjoint set. Brief battery periods are noted in those runs.
 
 **Decision to reproduce yourself:** run `ib bench configs/suites/cpu-admission.yaml` (45 minutes,
 no GPU), then explain why the 64-deep queue's goodput *falls* as load rises.

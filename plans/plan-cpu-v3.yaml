@@ -1,0 +1,26 @@
+# v3, frozen before any corrected measurement. Unchanged from v2: SLO, limits, rates, durations,
+# model, engine flags, prompt and output lengths, warm-up, cache resets and selection rule.
+# Changed: (1) arrival seeds are disjoint per experiment and repetition (the v2 runs reused
+# two of three schedules); (2) metric version 2 rejects completed records with missing or
+# impossible timing; (3) suites refuse to measure on battery.
+name: cpu-admission-and-int8-qwen0.5b
+version: 3
+declared: "2026-12-25"
+slo: {ttft_seconds: 5.0, tpot_seconds: 0.25, e2e_seconds: 30.0}
+client_timeout_seconds: 180
+server_deadline_seconds: 30
+limits: {max_quality_exact_drop_tasks: 1}
+experiments:
+  admission: >
+    Change one setting: max_queue 64 (Q64, baseline) to 1 (Q1). Reason: one request takes about
+    as long as the whole TTFT budget, so a second queued request cannot meet it. Open-loop load
+    0.08, 0.15 and 0.30 req/s, 120 s each, 3 repetitions.
+  int8: >
+    Change one setting: quantization none (FP32) to int8-dynamic (INT8). Closed loop, concurrency 1,
+    short and long, 3 repetitions, plus the greedy quality suite.
+selection_rule: >
+  Admission: higher mean goodput at 0.30 req/s; an improvement only if the min-max ranges over
+  repetitions do not overlap. Report rejections and good share at every load, including where Q1
+  is worse. INT8: adopt only if exact tasks drop by at most 1 and every request completes; an
+  improvement only if requests/s ranges do not overlap.
+metric_version: 2

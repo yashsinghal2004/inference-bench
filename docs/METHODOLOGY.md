@@ -4,6 +4,23 @@
 
 Targets, limits and the selection rule are in [`plans/plan-v1.yaml`](../plans/plan-v1.yaml),
 written before any model was run. A revision gets a new file; old plans and pilot runs are kept.
+Corrected runs use [`plan-v3`](../plans/plan-v3.yaml) and
+[`plan-cpu-v3`](../plans/plan-cpu-v3.yaml): same SLO, rates, durations, prompts and rule.
+
+## Independence of arrival schedules
+
+Policies compared **within** an experiment get identical prompts at identical times. Experiments
+or repetitions claimed to be **independent** must not share a schedule.
+
+Suites without `seed_scheme` (all runs before plan v3) seeded arrivals with `suite seed +
+repetition`, so suites with seeds 1 and 2 shared two of three schedules. Suites with
+`sha256-cell-v1` declare one base seed per repetition (GPU 1001-1003, GPU confirmation
+2001-2003, CPU 3001-3003, CPU confirmation 4001-4003) and derive separate arrival, prompt-order
+and execution-order streams with SHA-256 from the seed and the cell's load definition.
+
+`ib schedule-audit <suites>` checks planned schedules without a model (also in CI);
+`ib schedule-audit --records <runs>` checks the offsets saved runs actually used. Reports of
+versioned runs refuse missing, altered or unpaired records.
 
 ## Metric definitions
 
@@ -19,9 +36,14 @@ on Windows.
 | end-to-end | submission → stream end |
 | queue wait | gateway admission wait (`x-queue-wait-ms`); not available on direct paths |
 | good | completed **and** TTFT, TPOT, end-to-end all within the plan's targets |
+| metric version 2 | additionally, a record with no token count, a missing time or events out of order is not good (version 1 let a missing count pass TPOT) |
 | goodput | good requests / (first scheduled arrival → last outcome, drain included) |
 | good % | good / **offered** (rejections, failures and drops stay in the denominator) |
 | percentiles | linear interpolation; P95 needs ≥ 20 samples, P99 ≥ 100, else omitted |
+
+TTFT and end-to-end start at actual submission, not at the planned arrival; scheduling lag is
+reported beside them. On the saved records, timing from the planned arrival changes 2 of 1518
+compliant requests ([audit](../results/audit-2026-12-25/measurement_audit.md)).
 
 Latency percentiles cover completed requests only, so always read them beside good % and the
 rejection count: a server can improve its percentiles by refusing work.
@@ -42,6 +64,7 @@ rejection count: a server can improve its percentiles by refusing work.
 - Warm-up requests are not recorded. Cold start is reported separately.
 - Target order is shuffled per repetition with a fixed seed.
 - Failed server groups and failed requests are kept and reported.
+- v3 suites refuse to measure on battery, and record GPU clocks, power and mains state.
 
 ## Comparisons that are fair, and ones that are not
 

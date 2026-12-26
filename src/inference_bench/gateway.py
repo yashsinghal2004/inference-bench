@@ -165,22 +165,28 @@ class StreamingGeneration(Response):
                             "completion_tokens": event.completion_tokens,
                         }
                         await emit({"id": self.trace_id, "choices": [], "usage": usage})
-                        self._record_success(first_at, event.completion_tokens or 0)
+                        self._record_success(first_at, event.completion_tokens)
             await emit(DONE, more=False)
         except TimeoutError:
             await self._fail(emit, "deadline_exceeded", "deadline exceeded mid-stream")
         except EngineError as exc:
             await self._fail(emit, exc.code, str(exc))
+        except OSError:
+            pass  # the client connection is gone; the outcome stays "cancelled"
+        except Exception:
+            log.exception("trace=%s unexpected error mid-stream", self.trace_id)
+            await self._fail(emit, "internal_error", "internal error")
 
-    def _record_success(self, first_at: float | None, tokens: int) -> None:
+    def _record_success(self, first_at: float | None, tokens: int | None) -> None:
         self.outcome = "completed"
         state = self.state
         now = time.monotonic()
         e2e = now - self.arrival
         state.metrics.e2e.observe(e2e)
-        state.metrics.tokens.inc(tokens)
+        state.metrics.tokens.inc(tokens or 0)
         slo = state.slo
-        if slo and first_at is not None:
+        # Without a token count, TPOT is unknown, so the target cannot be shown to be met.
+        if slo and first_at is not None and tokens:
             tpot = (now - first_at) / (tokens - 1) if tokens > 1 else 0.0
             ttft = first_at - self.arrival
             if ttft <= slo.ttft_seconds and tpot <= slo.tpot_seconds and e2e <= slo.e2e_seconds:
@@ -290,6 +296,9 @@ def create_app(config: GatewayConfig, engine: Engine, slo: SLO | None = None) ->
             return reject(504, "upstream_timeout", "backend did not accept within the deadline")
         except EngineError as exc:
             return reject(exc.status, exc.code, str(exc))
+        except Exception:
+            log.exception("trace=%s unexpected error opening the stream", trace_id)
+            return reject(500, "internal_error", "internal error")
         finally:
             if not handed_off:
                 permit.release()

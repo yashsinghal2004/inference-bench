@@ -1,77 +1,88 @@
 # inference-bench
 
-Find the fastest **reliable** serving configuration for one small open-weight model on one
-machine: a streaming gateway with admission control, a benchmark harness that rebuilds every
-table from per-request records, and failure drills.
+**Question.** How many requests per second can one 4 GB laptop GPU complete within a latency
+budget, and does limiting how many requests run at once improve that?
 
-**Question.** How many requests per second can this laptop complete within a latency budget, and
-which change improves that without breaking output quality?
+**Finding (GTX 1650, vLLM 0.35.0, Qwen2.5-0.5B).** With two or more requests in a batch, this card
+takes roughly 200 ms per output token instead of about 8 ms. Admitting **one request at a time**
+in the gateway (R3) beats stock vLLM (R1) at 1 request/s, but **by much less on independent arrival schedules than first published** (0.19 and 0.36 requests/s on two new disjoint sets, against
+0.49), and it **fails the overload gate**: at 2 requests/s it does not complete enough requests to pass.
 
-**One verified finding.** On a GTX 1650 4 GB, vLLM 0.35.0 takes about 8 ms per output token with
-one request running and about 200 ms with two or more. Admitting **one request at a time** in the
-gateway (R3) raised goodput at 1 request/s from 0.01 to 0.49 requests/s, with output quality
-unchanged (17/24). Three repetitions.
-Proof: [report](results/20261225T061623Z-gpu-core/report.md) and its `cells/*.jsonl`.
+*Goodput* (shown as "req/s") means requests per second that finished **and** met every target:
+first token within 1 s, at most 80 ms per further token, whole answer within 8 s.
 
-**One important limitation.** The rule declared before the runs judges the highest load
-(2 requests/s), and **R3 does not pass it**: everything is overloaded there, and R3 timed out on
-12 % of requests against a 1 % limit. The gain holds at 0.25–1.0 requests/s. It is specific to
-this GPU, where batching is broken for a reason **not yet identified**.
+<!-- results:start -->
 
-![goodput vs offered load](docs/img/gpu_goodput_vs_load.png)
+### 1.0 requests/s offered
 
-R1 (stock vLLM, orange) is hidden under R2 (same engine behind the gateway, green).
+| run | R1 compliant / offered | R3 compliant / offered | R1 req/s | R3 req/s [min-max] | R3 per repetition | R3 timeouts | gates |
+|---|--:|--:|--:|--:|---|--:|---|
+| old, seeds 1-3 | 4 / 234 | 129 / 234 | 0.013 | 0.485 [0.38-0.56] | 34/90, 44/70, 51/74 | 0 | pass |
+| old confirm, seeds 2-4 (overlaps) | 2 / 234 | 109 / 234 | 0.007 | 0.409 [0.30-0.49] | 38/70, 44/74, 27/90 | 0 | pass |
+| new | 0 / 265 | 52 / 265 | 0.000 | 0.192 [0.12-0.30] | 27/85, 14/90, 11/90 | 0 | pass |
+| new confirm (disjoint) | 1 / 233 | 100 / 233 | 0.003 | 0.364 [0.25-0.47] | 23/90, 34/74, 43/69 | 0 | pass |
 
-## Results
+### 2.0 requests/s offered
 
-SLO (a target chosen for this project): TTFT ≤ 1 s, TPOT ≤ 80 ms, end-to-end ≤ 8 s.
+| run | R1 compliant / offered | R3 compliant / offered | R1 req/s | R3 req/s [min-max] | R3 per repetition | R3 timeouts | gates |
+|---|--:|--:|--:|--:|---|--:|---|
+| old, seeds 1-3 | 2 / 324 | 7 / 324 | 0.009 | 0.027 [0.02-0.03] | 3/121, 2/104, 2/99 | 39 | FAIL: 12% not completed (limit 1%) |
+| old confirm, seeds 2-4 (overlaps) | not run | not run | | | | | |
+| new | 2 / 343 | 5 / 343 | 0.009 | 0.019 [0.00-0.03] | 3/112, 0/103, 2/128 | 69 | FAIL: 20% not completed (limit 1%); FAIL: ranges overlap |
+| new confirm (disjoint) | not run | not run | | | | | |
 
-**GPU, open-loop load, 128 prompt / 64 output tokens.** Goodput in requests/s (share of offered
-requests that met the SLO):
+All planned runs are complete.
 
-| offered load | R1 stock vLLM | R2 via gateway | R3 one at a time |
-|--:|--:|--:|--:|
-| 0.25 | 0.07 (30 %) | 0.06 (28 %) | **0.20 (82 %)** |
-| 0.5 | 0.04 (9 %) | 0.04 (9 %) | **0.34 (71 %)** |
-| 1.0 | 0.01 (2 %) | 0.01 (2 %) | **0.49 (55 %)** |
-| 2.0 | 0.01 (1 %) | 0.01 (1 %) | 0.03 (2 %) |
+<!-- results:end -->
 
-The price of R3: requests wait in the queue instead of slowing each other down. At 2 requests/s
-its TTFT is far worse than R1's ([chart](docs/img/gpu_ttft_vs_load.png)).
+**Correction.** The earlier "second seed" confirmation is not independent: two of its three
+arrival schedules were identical to schedules in the run it confirmed, because arrivals were
+seeded with `suite seed + repetition`. The old records are unchanged and still reproduce their
+own numbers; they are labelled legacy. See the
+[schedule audit](results/audit-2026-12-25/schedule_audit_historical.json),
+[all comparisons](docs/CORRECTED_RESULTS.md) and the
+[independent recomputation](results/audit-2026-12-25/measurement_audit.md).
 
-**CPU, the gateway's own bounded queue** (Transformers, SLO TTFT ≤ 5 s;
-[report](results/20261225T080639Z-cpu-admission/report.md)). At 0.30 requests/s a queue of 1
-gave 0.14 good requests/s [0.12–0.17] against 0.02 [0.01–0.02] for a queue of 64. It does this by
-rejecting 45 % of requests quickly instead of timing out 46 % of them slowly.
+**What this repository adds:** the streaming gateway (admission control, bounded queue,
+deadlines, cancellation, metrics), the load generator, schedule and pairing checks, reports
+rebuilt from per-request records, and failure drills. **What it does not:** batching, the KV
+cache and prefix caching are vLLM's.
 
-![CPU admission](docs/img/cpu_admission_goodput.png)
+## Check it in five minutes (no model, no GPU)
 
-**Other experiments**
+```powershell
+.\.venv\Scripts\ib.exe smoke          # streaming, cancellation, no leaked capacity
+.\.venv\Scripts\ib.exe failure-drill  # unavailable, slow, mid-stream failure, disconnect, overload
+.\.venv\Scripts\ib.exe schedule-audit (Get-ChildItem configs\suites\*-v3.yaml).FullName
+.\.venv\Scripts\ib.exe report results\20261225T150244Z-gpu-high-v3 --out $env:TEMP\ib-report
+.\.venv\Scripts\python.exe scripts\compare.py   # rebuild the table above from raw records
+```
 
-| experiment | result |
+The first two use a **simulated** backend and say so. Raw records are in each run's `cells/`
+folder. Quality is a separate 24-task suite (`src/inference_bench/bench/quality.py`), too small to
+say more than "no large change". Method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+## Legacy measurements (first schedules)
+
+Valid as records of what ran; do not read them as confirmed. Arrival schedules were seeds 1–3.
+
+- [GPU core comparison](results/20261225T061623Z-gpu-core/report.md)
+  ([chart](docs/img/gpu_goodput_vs_load.png), [TTFT](docs/img/gpu_ttft_vs_load.png)): at 0.25 and
+  0.5 requests/s R3 was ahead of R1, and the
+  [corrected runs at those loads](docs/CORRECTED_RESULTS.md) agree.
+- [CPU queue of 1 vs 64](results/20261225T080639Z-cpu-admission/report.md)
+  ([chart](docs/img/cpu_admission_goodput.png)), 0.30 requests/s.
+
+| other experiment | result |
 |---|---|
-| Gateway overhead (R2 vs R1) | not detectable (timer step 15.6 ms) |
-| Prefix caching off → on, repeated 512-token prompts, concurrency 1 | TTFT p50 1188 → 172 ms; no change on unique prompts ([report](results/20261225T073509Z-gpu-prefix/report.md)). vLLM's feature, on by default |
+| Gateway overhead (R2 vs R1) | not detectable in either run |
+| Prefix caching off → on (**a vLLM feature**, on by default), repeated 512-token prompts | TTFT p50 1188 → 172 ms; no change on unique prompts ([report](results/20261225T073509Z-gpu-prefix/report.md)) |
 | `--model-impl vllm` | does **not** fix batched decode ([report](results/20261225T061217Z-gpu-native/report.md)) |
-| Token budget (700) vs one-at-a-time, mixed lengths | 0.58 vs 0.77 completed requests/s: the budget still lets requests batch |
+| Token budget (700) vs one-at-a-time, mixed lengths | 0.58 vs 0.77 completed requests/s |
 | 4-bit `bitsandbytes` | **not supported** by this vLLM version; server refused to start |
-| Output quality, 24 greedy tasks | 18/24 Transformers, 17/24 vLLM (all paths) |
+| Dynamic int8 on CPU | faster first token, **0/24** quality against 18/24, so rejected ([report](results/20261225T105540Z-cpu-int8/report.md), [diagnosis](results/20261226T031358Z-int8-diagnosis/diagnosis.json)) |
 
 CPU and GPU numbers are not an engine comparison.
-
-**int8 on CPU: faster, and unusable.** Dynamic int8 cut median TTFT from 538 to 225 ms (128-token
-prompts) and from 2066 to 807 ms (512-token prompts), concurrency 1, 3 repetitions
-([report](results/20261225T105540Z-cpu-int8/report.md)). It scored **0/24** on the quality tasks
-against 18/24 for FP32, with answers unrelated to the question, so the predeclared rule rejects
-it. The latency-only goodput figure does not see this. The cause has not been diagnosed.
-
-**Repeated on a second workload seed: both results hold** (3 repetitions, on mains power).
-
-| run | first seed | second seed |
-|---|---|---|
-| [GPU, 0.5 req/s](results/20261225T135242Z-gpu-confirm/report.md): capped vs stock | 0.34 vs 0.04 | 0.36 [0.32–0.39] vs 0.03 [0.00–0.05] |
-| GPU, 1.0 req/s: capped vs stock | 0.49 vs 0.01 | 0.41 [0.30–0.49] vs 0.01 [0.00–0.01] |
-| [CPU, 0.30 req/s](results/20261225T141859Z-cpu-confirm/report.md): queue 1 vs 64 | 0.14 vs 0.02 | 0.11 [0.08–0.15] vs 0.01 [0.01–0.02] |
 
 ## Architecture
 
@@ -99,15 +110,6 @@ py -3.12 -m venv .venv
 Linux/WSL uses `python3.12 -m venv .venv`, `. .venv/bin/activate` and plain `ib`. For the
 offline fixture profile only, install `requirements/fixture.txt` and skip torch.
 
-## Quick demonstration (no model, about a minute)
-
-```powershell
-.\.venv\Scripts\ib.exe smoke          # streaming, cancellation, no leaked capacity
-.\.venv\Scripts\ib.exe failure-drill  # unavailable, slow, mid-stream failure, disconnect, overload
-```
-
-Both use the **simulated** fixture backend and say so.
-
 ## Real model
 
 ```powershell
@@ -122,50 +124,39 @@ GPU (Docker Desktop with WSL2; the image is about 36 GB on disk):
 ```powershell
 docker pull vllm/vllm-openai:v0.35.0
 powershell -ExecutionPolicy Bypass -File scripts\run_gpu.ps1      # GPU experiments, ~2 h
-powershell -ExecutionPolicy Bypass -File scripts\run_remaining.ps1 # pending checks (not yet run)
+powershell -ExecutionPolicy Bypass -File scripts\run_v3.ps1       # corrected runs and diagnostics
 .\.venv\Scripts\ib.exe report results\<run>                       # rebuild tables and charts
 .\.venv\Scripts\ib.exe down                                       # remove this project's container
 ```
 
-The serving stack (`docker compose up`) is in [docs/RUNBOOK.md](docs/RUNBOOK.md). The gateway image
-is tested on its own; the full three-service stack has not been run.
-
-## Under five minutes: reviewer checklist
-
-1. `ib smoke` and `ib failure-drill` pass.
-2. `pytest tests/unit/test_metrics.py`: hand-calculated goodput and denominators.
-3. `ib report results/20261225T061623Z-gpu-core` regenerates the headline table from records.
-4. `src/inference_bench/admission.py`: the policy, fairness rule and cancel/grant race.
-5. `docs/FAILURE_ANALYSIS.md`: what the headline does *not* establish.
+The serving stack (`docker compose up`) is in [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 ## Documentation
 
 [Hardware](docs/HARDWARE.md) · [Methodology](docs/METHODOLOGY.md) · [API](docs/API.md) ·
 [Decisions](docs/DECISIONS.md) · [Failure analysis](docs/FAILURE_ANALYSIS.md) ·
-[Runbook](docs/RUNBOOK.md) · [Status](STATUS.md) · [Learning notes](LEARNING.md)
+[Runbook](docs/RUNBOOK.md)
 
 ## Status and limitations
 
 | area | state |
 |---|---|
-| Gateway, admission, cancellation, metrics | 94 automated tests; 5 failure drills on the simulated backend |
-| GPU core comparison, prefix caching, CPU admission | measured, 3 repetitions |
-| CPU int8 quantization | measured, 3 repetitions; rejected on quality |
-| Second-seed repeats | measured, 3 repetitions; both results hold |
-| [Live vLLM drills](results/20261225T132612Z-live-checks/checks.json): saturation, disconnect, paused and killed backend | 4 of 4 passed |
-| [`vllm bench serve` cross-check](results/20261225T134119Z-cross-check/cross_check.json) | median TPOT agrees (49.6 ms); TTFT does not (635 vs 191–335 ms, different prompts) |
-| GPU profiler trace | collected, one run |
-| CI (lint, types, tests, fixture drills on Python 3.11 and 3.12; gateway image) | passing |
-| [Full Compose stack](results/20261225T134809Z-compose/check.txt) | started, streamed, both Prometheus targets up |
+| Gateway, measurement and schedule checks | 120 automated tests; fixture failure drills |
+| Corrected GPU comparison, 1.0 and 2.0 requests/s | measured, 3 repetitions |
+| Corrected GPU 0.25 and 0.5, and GPU confirmation at 0.5 and 1.0 | measured, 3 repetitions; one R2 cell at 0.25 [partly on battery](results/20261226T050709Z-gpu-low-v3/NOTES.md) |
+| Corrected CPU queue of 1 vs 64, and its confirmation | measured, 3 repetitions each; brief battery periods ([core](results/20261226T073145Z-cpu-core-v3/NOTES.md), [confirmation](results/20261226T074635Z-cpu-confirm-v3/NOTES.md)) |
+| [Matched cross-check](results/20261226T055748Z-cross-check-matched/cross_check.json) | identical token counts; median TTFT within 4 ms and TPOT within 0.1 ms of `vllm bench serve` (24 requests, concurrency 1) |
+| [Batching diagnosis](results/20261226T054705Z-batching-diagnosis/diagnosis.json) | FP16: 8 ms per token at concurrency 1, 191 ms at 2 and 4; FP32 did not fit in 4 GB |
+| [int8 diagnosis](results/20261226T031358Z-int8-diagnosis/diagnosis.json) | run: the converted model itself diverges from FP32; root cause open |
+| [Live vLLM drills](results/20261226T031930Z-live-checks/checks.json) and [Compose stack](results/20261226T033027Z-compose/check.txt) | passed after the gateway error-handling fix (run on battery: pass/fail only) |
 
-- One laptop, shared with a desktop session; load generator on the same host.
-- GPU timings were taken with a 15.6 ms Windows timer (fixed for later runs).
-- The cause of the batched-decode collapse is not proven. A profiler trace points to tensor-core
-  matrix kernels on a GPU without tensor cores ([analysis](docs/FAILURE_ANALYSIS.md)).
-- Single-request decode speed varied between about 13 and 50 ms per token in one later session,
-  so the GPU figures may not reproduce exactly. Power state was not recorded for them.
+- One laptop shared with a desktop session; load generator on the same host.
+- Results at 1 request/s are sensitive to how many arrivals a 90 s window happens to draw.
+- The cause of the batched-decode slowdown is not proven. A trace points to tensor-core matrix
+  kernels on a card without tensor cores ([analysis](docs/FAILURE_ANALYSIS.md)).
+- The earlier cross-check used different prompts for each client, so it shows no parity.
 - The gateway has no authentication, TLS or tenant fairness. Keep it on localhost.
-- Text-only chat, streaming only, one model, one gateway process (limits are per process).
+- Text-only chat, streaming only, one model, one gateway process.
 
 Model: Qwen2.5-0.5B-Instruct (Apache-2.0), revision `7ae557604adf67be50417f59c2c2f167def9a775`.
 Weights are not included. This repository has no licence file, so no reuse rights are granted.

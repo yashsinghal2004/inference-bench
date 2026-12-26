@@ -29,7 +29,8 @@ def gpu_sample() -> dict[str, float]:
             subprocess.run(
                 [
                     "nvidia-smi",
-                    "--query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu,memory.total",
+                    "--query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu,memory.total,"
+                    "clocks.sm,clocks.mem",
                     "--format=csv,noheader,nounits",
                 ],
                 capture_output=True,
@@ -42,7 +43,15 @@ def gpu_sample() -> dict[str, float]:
         )
     except (OSError, subprocess.SubprocessError, IndexError):
         return {}
-    names = ("gpu_util_pct", "vram_used_mib", "gpu_power_w", "gpu_temp_c", "vram_total_mib")
+    names = (
+        "gpu_util_pct",
+        "vram_used_mib",
+        "gpu_power_w",
+        "gpu_temp_c",
+        "vram_total_mib",
+        "gpu_sm_clock_mhz",
+        "gpu_mem_clock_mhz",
+    )
     values: dict[str, float] = {}
     for name, raw in zip(names, out.split(","), strict=False):
         try:
@@ -85,6 +94,8 @@ class Sampler:
             "host_ram_available_mib": psutil.virtual_memory().available / 2**20,
             "host_cpu_pct": psutil.cpu_percent(interval=None),
         }
+        if battery := psutil.sensors_battery():
+            row["mains_power"] = bool(battery.power_plugged)
         for name, pid in self.pids.items():
             try:
                 process = psutil.Process(pid)

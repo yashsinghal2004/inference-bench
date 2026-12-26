@@ -10,6 +10,7 @@ from ..config import SLO
 from .records import STATUSES, RequestRecord
 
 MIN_SAMPLES = {50: 1, 95: 20, 99: 100}
+METRIC_VERSION = 2
 
 
 def percentile(values: Sequence[float], q: int) -> float | None:
@@ -40,21 +41,46 @@ def tpot(r: RequestRecord) -> float | None:
     return (r.last_content - r.first_content) / (r.completion_tokens - 1)
 
 
-def is_good(r: RequestRecord, slo: SLO) -> bool:
-    """Completed and within every applicable target. TPOT does not apply to 1-token output."""
+def record_problems(r: RequestRecord) -> list[str]:
+    """Why a completed record cannot be shown to meet any latency target."""
+    if r.status != "completed":
+        return []
+    problems = []
+    if r.submitted is None or r.first_content is None:
+        problems.append("missing submit or first-content time")
+    if not r.completion_tokens or r.completion_tokens < 1:
+        problems.append("missing output token count")
+    elif r.completion_tokens > 1 and r.last_content is None:
+        problems.append("missing last-content time")
+    times = [t for t in (r.submitted, r.first_content, r.last_content, r.done) if t is not None]
+    if times != sorted(times):
+        problems.append("events out of order")
+    return problems
+
+
+def is_good(r: RequestRecord, slo: SLO, version: int = METRIC_VERSION) -> bool:
+    """Completed and within every applicable target. TPOT does not apply to 1-token output.
+
+    Version 1 (runs before 2026-12-25) let a record with a missing token count pass the TPOT
+    target. Version 2 rejects any record with `record_problems`.
+    """
     first, total, per_token = ttft(r), e2e(r), tpot(r)
     if r.status != "completed" or first is None or total is None:
+        return False
+    if version >= 2 and record_problems(r):
         return False
     if first > slo.ttft_seconds or total > slo.e2e_seconds:
         return False
     return per_token is None or per_token <= slo.tpot_seconds
 
 
-def summarize(records: Sequence[RequestRecord], slo: SLO) -> dict[str, Any]:
+def summarize(
+    records: Sequence[RequestRecord], slo: SLO, version: int = METRIC_VERSION
+) -> dict[str, Any]:
     offered = len(records)
     counts = {s: sum(r.status == s for r in records) for s in STATUSES}
     completed = [r for r in records if r.status == "completed"]
-    good = sum(is_good(r, slo) for r in records)
+    good = sum(is_good(r, slo, version) for r in records)
     # Wall time runs from the first scheduled arrival to the last outcome, so drain counts.
     wall = max((r.done for r in records), default=0.0) - min(
         (r.scheduled for r in records), default=0.0
@@ -73,6 +99,7 @@ def summarize(records: Sequence[RequestRecord], slo: SLO) -> dict[str, Any]:
         "offered": offered,
         **counts,
         "good": good,
+        "invalid_records": sum(bool(record_problems(r)) for r in records),
         "good_share": good / offered if offered else 0.0,
         "rejection_rate": counts["rejected"] / offered if offered else 0.0,
         "error_rate": (offered - counts["completed"]) / offered if offered else 0.0,
