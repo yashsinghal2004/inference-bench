@@ -1,0 +1,51 @@
+{
+  "saturation": {
+    "statuses": [
+      200,
+      200,
+      429
+    ],
+    "passed": true
+  },
+  "mid_stream_disconnect": {
+    "drained": true,
+    "follow_up": [
+      200,
+      true
+    ],
+    "passed": true
+  },
+  "slow_backend": {
+    "status": 504,
+    "follow_up": [
+      200,
+      true
+    ],
+    "passed": true
+  },
+  "vllm_bench_serve": {
+    "summary": [
+      "Successful requests:                     24        ",
+      "Mean TTFT (ms):                          836.58    ",
+      "Median TTFT (ms):                        660.83    ",
+      "P99 TTFT (ms):                           3382.09   ",
+      "Mean TPOT (ms):                          52.66     ",
+      "Median TPOT (ms):                        51.40     ",
+      "P99 TPOT (ms):                           133.71    "
+    ],
+    "passed": true
+  },
+  "gpu_trace": {
+    "passed": true
+  },
+  "killed_backend_and_recovery": {
+    "partial_stream_marked_error": true,
+    "ready_while_down": 503,
+    "status_while_down": 503,
+    "follow_up_after_restart": [
+      200,
+      true
+    ],
+    "passed": true
+  }
+}

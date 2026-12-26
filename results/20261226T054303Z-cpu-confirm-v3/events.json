@@ -1,0 +1,50 @@
+[
+  {
+    "t": 1798263789.0875404,
+    "event": "group_failed",
+    "group": "q1",
+    "rep": 0,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  },
+  {
+    "t": 1798263789.2843313,
+    "event": "group_failed",
+    "group": "q64",
+    "rep": 0,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  },
+  {
+    "t": 1798263789.46993,
+    "event": "group_failed",
+    "group": "q1",
+    "rep": 1,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  },
+  {
+    "t": 1798263789.677991,
+    "event": "group_failed",
+    "group": "q64",
+    "rep": 1,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  },
+  {
+    "t": 1798263789.895912,
+    "event": "group_failed",
+    "group": "q1",
+    "rep": 2,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  },
+  {
+    "t": 1798263790.1182814,
+    "event": "group_failed",
+    "group": "q64",
+    "rep": 2,
+    "error": "running on battery; this suite requires mains power",
+    "trace": "Traceback (most recent call last):\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 266, in run_group\n    server = self.start_server(group, tag)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 134, in start_server\n    require_mains(self.suite)\n  File \"~\\Downloads\\inference-bench\\src\\inference_bench\\bench\\runner.py\", line 71, in require_mains\n    raise RuntimeError(\"running on battery; this suite requires mains power\")\nRuntimeError: running on battery; this suite requires mains power\n"
+  }
+]

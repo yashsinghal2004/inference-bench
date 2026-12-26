@@ -29,7 +29,10 @@ from inference_bench.client import stream_chat
 from inference_bench.config import MODEL_ID
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "vllm/vllm-openai:v0.35.0"
+# The stock image lacks pandas, which the custom dataset needs. Build once:
+#   printf 'FROM vllm/vllm-openai:v0.35.0\nRUN pip install --no-cache-dir pandas\n' |
+#     docker build -t inference-bench/vllm-bench:0.35.0 -
+IMAGE = "inference-bench/vllm-bench:0.35.0"
 MODEL = str(ROOT / "models" / "qwen2.5-0.5b-instruct")
 URL = "http://127.0.0.1:8000"
 FLAGS = [

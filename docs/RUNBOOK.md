@@ -1,6 +1,6 @@
 # Runbook
 
-**Stack (full stack not yet run; the gateway image is tested alone):** `ib download`, then `docker compose up --build`. Gateway on
+**Stack ([last check](../results/20261226T033027Z-compose/check.txt)):** `ib download`, then `docker compose up --build`. Gateway on
 `127.0.0.1:8080`, vLLM on `:8000`, Prometheus on `:9090`. Check panels with
 `python scripts/check_queries.py`. Goodput is counted only when the serving config has an `slo`
 block; without one the goodput panel stays at 0. **Teardown:** `docker compose down`, or `ib down` for

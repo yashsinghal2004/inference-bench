@@ -92,7 +92,9 @@ class GatewayProcess(Server):
 
 
 def docker(*args: str, check: bool = True) -> str:
-    done = subprocess.run(["docker", *args], capture_output=True, text=True, check=False)
+    done = subprocess.run(
+        ["docker", *args], capture_output=True, encoding="utf-8", errors="replace", check=False
+    )
     if check and done.returncode:
         raise RuntimeError(f"docker {args[0]} failed: {done.stderr.strip()[-800:]}")
     return done.stdout.strip()

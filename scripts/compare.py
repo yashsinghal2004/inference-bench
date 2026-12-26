@@ -80,7 +80,7 @@ def tables(
         for label in groups:
             a, b = data[label].get(f"{cell}|{base}"), data[label].get(f"{cell}|{change}")
             if not (a and b):
-                lines.append(f"| {label} | pending | pending | | | | | |")
+                lines.append(f"| {label} | not run | not run | | | | | |")
                 continue
             version = "v2" if label.startswith("new") else "v1"
 

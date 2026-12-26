@@ -37,5 +37,9 @@ met: at 0.30 requests/s the ranges do not overlap (0.12–0.17 vs 0.01–0.02). 
 equal; the short queue rejects 3 of 27 requests there, which the long queue would have served,
 some of them late.
 
+**Re-measured on independent schedules** ([comparisons](CORRECTED_RESULTS.md)): at 0.30
+requests/s, queue 1 against 64 gave 0.164 against 0.019 compliant requests/s, and 0.148 against
+0.024 on a disjoint set. Brief battery periods are noted in those runs.
+
 **Decision to reproduce yourself:** run `ib bench configs/suites/cpu-admission.yaml` (45 minutes,
 no GPU), then explain why the 64-deep queue's goodput *falls* as load rises.

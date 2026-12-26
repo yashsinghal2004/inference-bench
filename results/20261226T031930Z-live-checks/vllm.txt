@@ -1,0 +1,619 @@
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38] 
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38]   █▄█▀ █     █     █     █  model   /model
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:38] 
+(APIServer pid=1) INFO 12-26 03:20:01 [startup.py:96] non-default args: {'model_tag': '/model', 'model': '/model', 'dtype': 'float16', 'max_model_len': 2048, 'served_model_name': ['Qwen/Qwen2.5-0.5B-Instruct'], 'gpu_memory_utilization': 0.75, 'profiler_config': ProfilerConfig(profiler='torch', torch_profiler_dir='/traces', torch_profiler_activities=None, proton_profiler_dir='', proton_context='shadow', proton_data='tree', proton_backend=None, proton_mode=None, proton_hook=None, proton_output_format=None, proton_graph_attribution=False, torch_profiler_with_stack=True, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, capture_torch_profiler=False, detailed_trace_annotation=False, ignore_frontend=False, delay_iterations=0, max_iterations=0, warmup_iterations=0, active_iterations=5, wait_iterations=0)}
+(APIServer pid=1) INFO 12-26 03:20:19 [model.py:788] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1) WARNING 12-26 03:20:19 [model.py:2781] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-26 03:20:19 [model.py:2434] Using max model len 2048
+(APIServer pid=1) INFO 12-26 03:20:20 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) INFO 12-26 03:20:29 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=80) INFO 12-26 03:20:41 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/model', speculative_config=None, tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=80) INFO 12-26 03:20:44 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0860f4a5034b49ca93e89042139d2d1d backend=nccl
+(EngineCore pid=80) INFO 12-26 03:20:44 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=80) INFO 12-26 03:20:45 [cuda.py:238] NVIDIA Confidential Computing not detected: NVML failed: NVMLError_NotSupported(3)
+(EngineCore pid=80) WARNING 12-26 03:20:45 [buffer_utils.py:69] Pinned host memory is not available on this platform; UVA buffers fall back to pageable host memory with explicit host-to-device copies.
+(EngineCore pid=80) INFO 12-26 03:20:45 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=80) INFO 12-26 03:20:45 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=80) INFO 12-26 03:20:49 [base.py:789] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=80) WARNING 12-26 03:20:49 [fa_utils.py:190] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability >= 8); it will not be used.
+(EngineCore pid=80) INFO 12-26 03:20:49 [base_loader.py:149] Initializing model took 4.731909 seconds
+(EngineCore pid=80) INFO 12-26 03:20:50 [weight_utils.py:1090] Filesystem type for checkpoints: 9P. Checkpoint size: 0.92 GiB. Available RAM: 4.56 GiB.
+(EngineCore pid=80) INFO 12-26 03:20:50 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=80) WARNING 12-26 03:20:50 [utils.py:344] Attempted to load weight model.embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:51 [utils.py:344] Attempted to load weight model.layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:52 [utils.py:344] Attempted to load weight model.layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:53 [utils.py:344] Attempted to load weight model.layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:54 [utils.py:344] Attempted to load weight model.layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:55 [utils.py:344] Attempted to load weight model.layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) WARNING 12-26 03:20:56 [utils.py:344] Attempted to load weight model.norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=80) INFO 12-26 03:20:56 [default_loader.py:572] Loading weights took 6.48 seconds
+(EngineCore pid=80) INFO 12-26 03:20:56 [utils.py:415] Backends selected for TransformersForCausalLM (/model):
+(EngineCore pid=80) INFO 12-26 03:20:56 [utils.py:415]   layer     | count | backend                 | modules
+(EngineCore pid=80) INFO 12-26 03:20:56 [utils.py:415]   attention |    24 | TRITON_ATTN             | model.layers.[0-23].self_attn.attn
+(EngineCore pid=80) INFO 12-26 03:20:56 [utils.py:415]   linear    |    98 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=80) INFO 12-26 03:20:57 [model_runner.py:461] Model loading took 0.92 GiB memory and 11.818850 seconds
+(EngineCore pid=80) WARNING 12-26 03:20:57 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=80) INFO 12-26 03:20:57 [torch_utils.py:302] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=80) INFO 12-26 03:20:57 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=80) INFO 12-26 03:20:57 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=80) INFO 12-26 03:21:16 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/7b2d688cdc/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=80) INFO 12-26 03:21:16 [backends.py:1122] [backbone] Dynamo bytecode transform time: 19.63 s
+(EngineCore pid=80) INFO 12-26 03:21:30 [backends.py:378] [backbone] Compiling a graph for compile range (1, 2048) takes 13.52 s
+(EngineCore pid=80) INFO 12-26 03:21:31 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 34.58 s in total
+(EngineCore pid=80) INFO 12-26 03:21:48 [gpu_worker.py:866] Available KV cache memory: 1.58 GiB
+(EngineCore pid=80) INFO 12-26 03:21:48 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=80) INFO 12-26 03:21:48 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=80) INFO 12-26 03:23:13 [model_runner.py:1247] Graph capturing finished in 50 secs, took 0.34 GiB
+(EngineCore pid=80) INFO 12-26 03:23:13 [gpu_worker.py:1237] Free memory on device (3.18/4.0 GiB) on startup. Desired GPU memory utilization is (0.75, 3.0 GiB). Actual usage is 1.16 GiB for consumed memory (weights + non-torch), 0.25 GiB for peak activation, and 0.34 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1177470464` (1.1 GiB) to fit into requested memory, or `--kv-cache-memory=1374065358` (1.28 GiB) to fully utilize gpu memory. Current kv cache memory in use is 1.58 GiB.
+(EngineCore pid=80) INFO 12-26 03:23:15 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=80) INFO 12-26 03:23:16 [extensible_kv_cache.py:710] Memory after warmup: 1.63 GiB free, 0.05 GiB committed to the KV cache, 0.35 GiB kept for transient activations (0.3 GiB allocated at peak, 0.35 GiB of torch reservation growth); 448 KV cache blocks (0.33 GiB) fit within the requested 3.0 GiB. Torch may reserve up to 2.07 GiB.
+(EngineCore pid=80) INFO 12-26 03:23:16 [kv_cache_utils.py:1218] GPU KV cache size: 28,672 tokens, Maximum concurrency for 2,048 tokens per request: 14.00x
+(EngineCore pid=80) INFO 12-26 03:23:16 [extensible_kv_cache.py:546] Extended KV cache to 448 blocks (0.33 GiB).
+(EngineCore pid=80) INFO 12-26 03:23:16 [core.py:445] init engine (profile, create kv cache, warmup model) took 139.85 s (compilation: 34.58 s)
+(EngineCore pid=80) INFO 12-26 03:23:18 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) INFO 12-26 03:23:18 [wrapper.py:794] Torch profiler enabled. AsyncLLM CPU traces will be collected under /traces
+(APIServer pid=1) INFO 12-26 03:23:18 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /traces
+(APIServer pid=1) INFO 12-26 03:23:18 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1) WARNING 12-26 03:23:18 [api_router.py:63] Profiler with mode 'torch' is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=1) INFO 12-26 03:23:19 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1) INFO 12-26 03:23:21 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 12-26 03:23:21 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-26 03:23:21 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:189] Available routes are:
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /start_profile, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /stop_profile, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:23:21 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     172.17.0.1:55492 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56684 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=80) WARNING 12-26 03:23:53 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=1) INFO 12-26 03:23:54 [loggers.py:347] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 1.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+INFO:     172.17.0.1:56684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:24:04 [loggers.py:347] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 24.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.4%, Prefix cache hit rate: 0.0%
+INFO:     172.17.0.1:38056 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:56684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:24:14 [loggers.py:347] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 13.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     172.17.0.1:38070 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:24:47 [loggers.py:347] Engine 000: Avg prompt throughput: 1.0 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     172.17.0.1:37608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:24:57 [loggers.py:347] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 1.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-26 03:25:07 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36950 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:25:17 [loggers.py:347] Engine 000: Avg prompt throughput: 46.5 tokens/s, Avg generation throughput: 13.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:25:27 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 1 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:25:37 [loggers.py:347] Engine 000: Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 13.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:25:47 [loggers.py:347] Engine 000: Avg prompt throughput: 31.4 tokens/s, Avg generation throughput: 17.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.9%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:25:57 [loggers.py:347] Engine 000: Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 15.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:07 [loggers.py:347] Engine 000: Avg prompt throughput: 31.4 tokens/s, Avg generation throughput: 17.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.9%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:17 [loggers.py:347] Engine 000: Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 16.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:27 [loggers.py:347] Engine 000: Avg prompt throughput: 31.4 tokens/s, Avg generation throughput: 16.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:37 [loggers.py:347] Engine 000: Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 16.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.9%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:47 [loggers.py:347] Engine 000: Avg prompt throughput: 47.1 tokens/s, Avg generation throughput: 15.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, Finished: 3 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:36958 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36958 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:53 [api_router.py:42] Starting profiler...
+(EngineCore pid=80) INFO 12-26 03:26:53 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /traces
+(APIServer pid=1) INFO 12-26 03:26:53 [api_router.py:47] Profiler started.
+INFO:     172.17.0.1:48860 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     172.17.0.1:48864 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:26:55 [api_router.py:53] Stopping profiler...
+(APIServer pid=1) INFO 12-26 03:26:57 [loggers.py:347] Engine 000: Avg prompt throughput: 3.4 tokens/s, Avg generation throughput: 7.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+
+(APIServer pid=1) INFO 12-26 03:26:57 [wrapper.py:98] Profiler stopped successfully.
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                  execute_context_1(34)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     368.397ms        79.37%     368.397ms     368.397ms             1  
+             volta_fp16_s884gemm_fp16_64x64_ldg8_f2f_tn         0.00%       0.000us         0.00%       0.000us       0.000us     191.304ms        41.22%     191.304ms       7.971ms            24  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us     166.416ms        35.85%     166.416ms      11.094ms            15  
+                      volta_s884gemm_fp16_64x64_ldg8_tn         0.00%       0.000us         0.00%       0.000us       0.000us     132.513ms        28.55%     132.513ms       1.840ms            72  
+void gemv2T_kernel_val<int, int, __half, __half, __h...         0.00%       0.000us         0.00%       0.000us       0.000us     115.246ms        24.83%     115.246ms     105.152us          1096  
+                                               aten::mm         0.58%       2.570ms         0.84%       3.723ms     232.673us      33.470ms         7.21%      33.470ms       2.092ms            16  
+void gemv2T_kernel_val<int, int, __half, __half, __h...         0.00%       0.000us         0.00%       0.000us       0.000us       8.068ms         1.74%       8.068ms      22.410us           360  
+                               kernel_unified_attention         0.00%       0.000us         0.00%       0.000us       0.000us       3.929ms         0.85%       3.929ms      10.232us           384  
+                                      _topk_topp_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.047ms         0.66%       3.047ms     190.447us            16  
+                    vllm::unified_attention_with_output         0.12%     528.098us         4.00%      17.709ms     737.892us       1.501ms         0.32%       1.501ms      62.532us            24  
+                   triton_per_fused_add_rms_norm_view_2         0.00%       0.000us         0.00%       0.000us       0.000us       1.460ms         0.31%       1.460ms       3.801us           384  
+                 triton_poi_fused_mul_silu_slice_view_1         0.00%       0.000us         0.00%       0.000us       0.000us       1.385ms         0.30%       1.385ms       3.606us           384  
+                   triton_per_fused_add_rms_norm_view_0         0.00%       0.000us         0.00%       0.000us       0.000us       1.287ms         0.28%       1.287ms       3.351us           384  
+                                        reduce_segments         0.00%       0.000us         0.00%       0.000us       0.000us     995.635us         0.21%     995.635us       2.766us           360  
+                         reshape_and_cache_kernel_flash         0.00%       0.000us         0.00%       0.000us       0.000us     985.362us         0.21%     985.362us       2.566us           384  
+                                     triton_poi_fused_3         0.00%       0.000us         0.00%       0.000us       0.000us     931.544us         0.20%     931.544us       2.531us           368  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     643.157us         0.14%     643.157us      13.399us            48  
+void cublasLt::splitKreduce_kernel<32, 16, int, floa...         0.00%       0.000us         0.00%       0.000us       0.000us     525.920us         0.11%     525.920us      21.913us            24  
+                                            aten::copy_         1.09%       4.831ms         5.76%      25.488ms     193.094us     329.932us         0.07%     329.932us       2.499us           132  
+                                            aten::index         1.31%       5.811ms         2.76%      12.230ms     152.873us     285.489us         0.06%     285.489us       3.569us            80  
+                                      _penalties_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     262.862us         0.06%     262.862us      16.429us            16  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     161.622us         0.03%     161.622us      10.101us            16  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us     161.367us         0.03%     161.367us      10.085us            16  
+                          vllm::unified_kv_cache_update         0.13%     564.219us         3.18%      14.076ms     586.502us     144.248us         0.03%     144.248us       6.010us            24  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     135.708us         0.03%     135.708us       2.827us            48  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us     134.232us         0.03%     134.232us       1.598us            84  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      94.970us         0.02%      94.970us       5.936us            16  
+                                    _temperature_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      81.435us         0.02%      81.435us       5.090us            16  
+         triton_per_fused__to_copy_embedding_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us      73.148us         0.02%      73.148us       4.572us            16  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      66.779us         0.01%      66.779us       4.174us            16  
+                                            aten::fill_         0.44%       1.955ms         1.27%       5.604ms      70.054us      65.948us         0.01%      65.948us       0.824us            80  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      54.811us         0.01%      54.811us       3.426us            16  
+                                      aten::index_fill_         0.04%     188.808us         0.09%     413.678us     206.839us      53.885us         0.01%      53.885us      26.943us             2  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      53.885us         0.01%      53.885us      26.943us             2  
+                                       cuLaunchKernelEx         2.93%      12.958ms         2.93%      12.958ms      56.341us      53.499us         0.01%      53.499us       0.233us           230  
+          triton_poi_fused__to_copy_cat_mul_unsqueeze_1         0.00%       0.000us         0.00%       0.000us       0.000us      47.932us         0.01%      47.932us       2.996us            16  
+                                     triton_poi_fused_2         0.00%       0.000us         0.00%       0.000us       0.000us      46.974us         0.01%      46.974us       2.936us            16  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      46.398us         0.01%      46.398us       2.900us            16  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      44.415us         0.01%      44.415us       2.776us            16  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      42.204us         0.01%      42.204us      10.551us             4  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      39.645us         0.01%      39.645us       1.239us            32  
+                                 _gumbel_combine_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      35.133us         0.01%      35.133us       2.196us            16  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      34.559us         0.01%      34.559us       2.160us            16  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us      34.333us         0.01%      34.333us       1.073us            32  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      30.812us         0.01%      30.812us       1.926us            16  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      28.896us         0.01%      28.896us       1.806us            16  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us      25.760us         0.01%      25.760us       1.717us            15  
+                                       _bincount_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      23.902us         0.01%      23.902us      23.902us             1  
+                                           aten::arange         0.34%       1.518ms         1.63%       7.215ms     225.457us      23.582us         0.01%      47.164us       1.474us            32  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us      23.582us         0.01%      23.582us       1.474us            16  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      21.983us         0.00%      21.983us       1.374us            16  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      11.167us         0.00%      11.167us      11.167us             1  
+                                        cudaEventRecord         0.04%     186.359us         0.04%     186.359us       5.824us       4.992us         0.00%       4.992us       0.156us            32  
+void at::native::vectorized_elementwise_kernel<2, at...         0.00%       0.000us         0.00%       0.000us       0.000us       4.320us         0.00%       4.320us       4.320us             1  
+                   execute_context_0(0)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us       1.888us         0.00%       1.888us       0.944us             2  
+                                    cudaStreamWaitEvent         0.03%     131.780us         0.03%     131.780us       8.236us       1.216us         0.00%       1.216us       0.076us            16  
+                  execute_context_1(34)_generation_0(0)         1.78%       7.864ms        22.04%      97.595ms      97.595ms       0.000us         0.00%       1.863ms       1.863ms             1  
+                                            aten::slice         1.15%       5.097ms         1.51%       6.688ms      13.790us       0.000us         0.00%       0.000us       0.000us           485  
+                                       aten::as_strided         0.55%       2.445ms         0.55%       2.445ms       3.414us       0.000us         0.00%       0.000us       0.000us           716  
+                                Activity Buffer Request         2.36%      10.471ms         2.36%      10.471ms      10.471ms       0.000us         0.00%       0.000us       0.000us             1  
+                                  cudaStreamIsCapturing         0.13%     556.272us         0.13%     556.272us       3.759us       0.000us         0.00%       0.000us       0.000us           148  
+                                        cudaMemcpyAsync         1.97%       8.738ms         1.97%       8.738ms      75.329us       0.000us         0.00%       0.000us       0.000us           116  
+                                            aten::empty         0.78%       3.447ms         0.78%       3.447ms      22.528us       0.000us         0.00%       0.000us       0.000us           153  
+                                               aten::to         0.10%     460.503us         1.96%       8.693ms      66.356us       0.000us         0.00%      45.245us       0.345us           131  
+                                       aten::lift_fresh         0.02%      85.929us         0.02%      85.929us       1.061us       0.000us         0.00%       0.000us       0.000us            81  
+                                          aten::detach_         0.00%       1.134us         0.00%       1.134us       1.134us       0.000us         0.00%       0.000us       0.000us             1  
+                                         aten::_to_copy         0.19%     822.387us         1.86%       8.232ms     168.003us       0.000us         0.00%      45.245us       0.923us            49  
+                                    aten::empty_strided         0.41%       1.807ms         0.76%       3.359ms      41.468us       0.000us         0.00%       0.000us       0.000us            81  
+                                       cudaLaunchKernel         3.03%      13.417ms         3.03%      13.417ms      74.956us       0.000us         0.00%       0.000us       0.000us           179  
+                                          aten::resize_         0.06%     287.154us         0.06%     287.154us      17.947us       0.000us         0.00%       0.000us       0.000us            16  
+                                            aten::zeros         0.08%     347.517us         0.61%       2.722ms     170.119us       0.000us         0.00%      21.565us       1.348us            16  
+                                            aten::zero_         0.04%     163.685us         0.42%       1.876ms     117.273us       0.000us         0.00%      21.565us       1.348us            16  
+                                           aten::unbind         0.23%       1.009ms         0.27%       1.181ms      73.840us       0.000us         0.00%       0.000us       0.000us            16  
+                                           aten::select         0.07%     301.093us         0.08%     354.536us      10.744us       0.000us         0.00%       0.000us       0.000us            33  
+                                              aten::max         0.10%     427.234us         0.16%     699.474us      43.717us       0.000us         0.00%       0.000us       0.000us            16  
+                                             aten::item         0.05%     220.018us         0.06%     250.056us      15.628us       0.000us         0.00%       0.000us       0.000us            16  
+                              aten::_local_scalar_dense         0.01%      30.038us         0.01%      30.038us       1.877us       0.000us         0.00%       0.000us       0.000us            16  
+                                        aten::unsqueeze         0.00%      17.607us         0.00%      22.020us      11.010us       0.000us         0.00%       0.000us       0.000us             2  
+                                      Pregraph bytecode         0.06%     261.744us         0.08%     348.282us     348.282us       0.000us         0.00%       0.000us       0.000us             1  
+                                        cudaGraphLaunch         5.75%      25.459ms         5.75%      25.459ms     636.480us       0.000us         0.00%       0.000us       0.000us            40  
+                                        aten::transpose         0.10%     452.805us         0.14%     637.620us       9.963us       0.000us         0.00%       0.000us       0.000us            64  
+                                            aten::split         0.06%     261.443us         0.19%     821.881us      17.123us       0.000us         0.00%       0.000us       0.000us            48  
+                                           aten::narrow         0.05%     228.823us         0.13%     560.438us       5.838us       0.000us         0.00%       0.000us       0.000us            96  
+                                        aten::new_empty         0.09%     408.344us         0.47%       2.076ms      23.586us       0.000us         0.00%       0.000us       0.000us            88  
+                                           aten::expand         0.04%     173.399us         0.05%     210.723us       4.390us       0.000us         0.00%       0.000us       0.000us            48  
+                                          aten::reshape         0.07%     287.920us         0.11%     503.208us       6.290us       0.000us         0.00%       0.000us       0.000us            80  
+                                             aten::view         0.07%     288.655us         0.07%     288.655us       3.007us       0.000us         0.00%       0.000us       0.000us            96  
+                                           aten::linear         0.04%     192.864us         1.02%       4.508ms     281.763us       0.000us         0.00%      33.470ms       2.092ms            16  
+                                                aten::t         0.05%     231.873us         0.09%     401.550us      25.097us       0.000us         0.00%       0.000us       0.000us            16  
+                                           aten::matmul         0.04%     191.017us         0.88%       3.914ms     244.612us       0.000us         0.00%      33.470ms       2.092ms            16  
+                                            aten::alias         0.02%      67.833us         0.02%      67.833us       4.240us       0.000us         0.00%       0.000us       0.000us            16  
+                                           aten::detach         0.03%     143.193us         0.03%     143.193us       2.983us       0.000us         0.00%       0.000us       0.000us            48  
+                                     aten::resolve_conj         0.03%     112.122us         0.03%     112.122us       2.336us       0.000us         0.00%       0.000us       0.000us            48  
+                                      aten::resolve_neg         0.00%      20.347us         0.00%      20.347us       0.424us       0.000us         0.00%       0.000us       0.000us            48  
+                                       aten::empty_like         0.04%     185.063us         0.21%     914.876us      28.590us       0.000us         0.00%       0.000us       0.000us            32  
+                                         aten::new_ones         0.04%     178.188us         0.38%       1.667ms     104.211us       0.000us         0.00%      18.080us       1.130us            16  
+                                         cudaEventQuery         0.35%       1.552ms         0.35%       1.552ms      45.654us       0.000us         0.00%       0.000us       0.000us            34  
+                   execute_context_0(0)_generation_1(1)         1.60%       7.095ms        25.94%     114.847ms       7.656ms       0.000us         0.00%      87.962us       5.864us            15  
+                                   cudaEventSynchronize        60.51%     267.957ms        60.51%     267.957ms      16.747ms       0.000us         0.00%       0.000us       0.000us            16  
+                               cudaEventRecordWithFlags         0.08%     340.876us         0.08%     340.876us      10.652us       0.000us         0.00%       0.000us       0.000us            32  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 442.825ms
+Self CUDA time total: 464.142ms
+
+(EngineCore pid=80) INFO 12-26 03:27:02 [wrapper.py:98] Profiler stopped successfully.
+(APIServer pid=1) INFO 12-26 03:27:02 [api_router.py:55] Profiler stopped.
+INFO:     172.17.0.1:48878 - "POST /stop_profile HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:27:07 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-26 03:27:07 [api_router.py:42] Starting profiler...
+(APIServer pid=1) INFO 12-26 03:27:07 [api_router.py:47] Profiler started.
+INFO:     172.17.0.1:47020 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:27:12 [api_router.py:53] Stopping profiler...
+
+(APIServer pid=1) INFO 12-26 03:27:17 [loggers.py:347] Engine 000: Avg prompt throughput: 6.8 tokens/s, Avg generation throughput: 3.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 2 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=1) INFO 12-26 03:27:19 [api_router.py:55] Profiler stopped.
+INFO:     172.17.0.1:58204 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41476 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38] 
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.35.0
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38]   █▄█▀ █     █     █     █  model   /model
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:38] 
+(APIServer pid=1) INFO 12-26 03:27:49 [startup.py:96] non-default args: {'model_tag': '/model', 'model': '/model', 'dtype': 'float16', 'max_model_len': 2048, 'served_model_name': ['Qwen/Qwen2.5-0.5B-Instruct'], 'gpu_memory_utilization': 0.75, 'profiler_config': ProfilerConfig(profiler='torch', torch_profiler_dir='/traces', torch_profiler_activities=None, proton_profiler_dir='', proton_context='shadow', proton_data='tree', proton_backend=None, proton_mode=None, proton_hook=None, proton_output_format=None, proton_graph_attribution=False, torch_profiler_with_stack=True, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, capture_torch_profiler=False, detailed_trace_annotation=False, ignore_frontend=False, delay_iterations=0, max_iterations=0, warmup_iterations=0, active_iterations=5, wait_iterations=0)}
+(APIServer pid=1) INFO 12-26 03:27:49 [model.py:788] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=1) WARNING 12-26 03:27:49 [model.py:2781] Casting torch.bfloat16 to torch.float16.
+(APIServer pid=1) INFO 12-26 03:27:49 [model.py:2434] Using max model len 2048
+(APIServer pid=1) INFO 12-26 03:27:50 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) INFO 12-26 03:27:58 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+(EngineCore pid=46) INFO 12-26 03:28:11 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='/model', speculative_config=None, tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::qwen_gdn_attention_core_fused_norm_rocm', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::nemotron_shortcut_gdp', 'vllm::nemotron_shortcut_sdsa_indexer', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)
+(EngineCore pid=46) INFO 12-26 03:28:13 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_a0a06a6d7e074b3787a433ea821d47de backend=nccl
+(EngineCore pid=46) INFO 12-26 03:28:13 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=46) INFO 12-26 03:28:14 [cuda.py:238] NVIDIA Confidential Computing not detected: NVML failed: NVMLError_NotSupported(3)
+(EngineCore pid=46) WARNING 12-26 03:28:14 [buffer_utils.py:69] Pinned host memory is not available on this platform; UVA buffers fall back to pageable host memory with explicit host-to-device copies.
+(EngineCore pid=46) INFO 12-26 03:28:14 [model_runner.py:421] Loading model from scratch...
+(EngineCore pid=46) INFO 12-26 03:28:15 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -> qkv_proj (QKVParallelLinear)
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Found: self_attn (Qwen2Attention) -> attention interface
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -> gate_up_proj (MergedColumnParallelLinear)
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=46) INFO 12-26 03:28:18 [base.py:789] Fused: norm (Qwen2RMSNorm) -> RMSNorm (CustomOp)
+(EngineCore pid=46) WARNING 12-26 03:28:18 [fa_utils.py:190] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability >= 8); it will not be used.
+(EngineCore pid=46) INFO 12-26 03:28:19 [base_loader.py:149] Initializing model took 4.345093 seconds
+(EngineCore pid=46) INFO 12-26 03:28:19 [weight_utils.py:1090] Filesystem type for checkpoints: 9P. Checkpoint size: 0.92 GiB. Available RAM: 4.53 GiB.
+(EngineCore pid=46) INFO 12-26 03:28:19 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=46) WARNING 12-26 03:28:19 [utils.py:344] Attempted to load weight model.embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:20 [utils.py:344] Attempted to load weight model.layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:21 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:22 [utils.py:344] Attempted to load weight model.layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:23 [utils.py:344] Attempted to load weight model.layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:24 [utils.py:344] Attempted to load weight model.layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:25 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:25 [utils.py:344] Attempted to load weight model.layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) WARNING 12-26 03:28:25 [utils.py:344] Attempted to load weight model.norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(EngineCore pid=46) INFO 12-26 03:28:25 [default_loader.py:572] Loading weights took 6.13 seconds
+(EngineCore pid=46) INFO 12-26 03:28:25 [utils.py:415] Backends selected for TransformersForCausalLM (/model):
+(EngineCore pid=46) INFO 12-26 03:28:25 [utils.py:415]   layer     | count | backend                 | modules
+(EngineCore pid=46) INFO 12-26 03:28:25 [utils.py:415]   attention |    24 | TRITON_ATTN             | model.layers.[0-23].self_attn.attn
+(EngineCore pid=46) INFO 12-26 03:28:25 [utils.py:415]   linear    |    98 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}, lm_head
+(EngineCore pid=46) INFO 12-26 03:28:25 [model_runner.py:461] Model loading took 0.92 GiB memory and 11.217478 seconds
+(EngineCore pid=46) WARNING 12-26 03:28:25 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=46) INFO 12-26 03:28:25 [torch_utils.py:302] Reducing Torch threads from 6 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=46) INFO 12-26 03:28:25 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=46) INFO 12-26 03:28:26 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=46) INFO 12-26 03:28:48 [backends.py:1065] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/7b2d688cdc/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=46) INFO 12-26 03:28:48 [backends.py:1122] [backbone] Dynamo bytecode transform time: 22.49 s
+(EngineCore pid=46) INFO 12-26 03:28:49 [backends.py:378] [backbone] Compiling a graph for compile range (1, 2048) takes 0.70 s
+(EngineCore pid=46) INFO 12-26 03:28:50 [monitor.py:62] [backbone] torch.compile and initial profiling/warmup run together took 24.48 s in total
+(EngineCore pid=46) INFO 12-26 03:28:56 [gpu_worker.py:866] Available KV cache memory: 1.61 GiB
+(EngineCore pid=46) INFO 12-26 03:28:56 [kernel_warmup.py:298] JIT kernel warmup starting.
+(EngineCore pid=46) INFO 12-26 03:28:56 [kernel_warmup.py:308] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=46) INFO 12-26 03:29:55 [model_runner.py:1247] Graph capturing finished in 48 secs, took 0.34 GiB
+(EngineCore pid=46) INFO 12-26 03:29:55 [gpu_worker.py:1237] Free memory on device (3.18/4.0 GiB) on startup. Desired GPU memory utilization is (0.75, 3.0 GiB). Actual usage is 1.16 GiB for consumed memory (weights + non-torch), 0.23 GiB for peak activation, and 0.34 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1206074368` (1.12 GiB) to fit into requested memory, or `--kv-cache-memory=1402669262` (1.31 GiB) to fully utilize gpu memory. Current kv cache memory in use is 1.61 GiB.
+(EngineCore pid=46) INFO 12-26 03:29:58 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=46) INFO 12-26 03:29:58 [extensible_kv_cache.py:710] Memory after warmup: 1.63 GiB free, 0.05 GiB committed to the KV cache, 0.35 GiB kept for transient activations (0.3 GiB allocated at peak, 0.35 GiB of torch reservation growth); 448 KV cache blocks (0.33 GiB) fit within the requested 3.0 GiB. Torch may reserve up to 2.07 GiB.
+(EngineCore pid=46) INFO 12-26 03:29:58 [kv_cache_utils.py:1218] GPU KV cache size: 28,672 tokens, Maximum concurrency for 2,048 tokens per request: 14.00x
+(EngineCore pid=46) INFO 12-26 03:29:58 [extensible_kv_cache.py:546] Extended KV cache to 448 blocks (0.33 GiB).
+(EngineCore pid=46) INFO 12-26 03:29:58 [core.py:445] init engine (profile, create kv cache, warmup model) took 92.82 s (compilation: 24.48 s)
+(EngineCore pid=46) INFO 12-26 03:29:59 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+(APIServer pid=1) INFO 12-26 03:29:59 [wrapper.py:794] Torch profiler enabled. AsyncLLM CPU traces will be collected under /traces
+(APIServer pid=1) INFO 12-26 03:29:59 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /traces
+(APIServer pid=1) INFO 12-26 03:29:59 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=1) WARNING 12-26 03:29:59 [api_router.py:63] Profiler with mode 'torch' is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=1) INFO 12-26 03:30:00 [factories.py:109] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=1) INFO 12-26 03:30:01 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=1) WARNING 12-26 03:30:01 [model.py:2156] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.1, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=1) INFO 12-26 03:30:01 [entry.py:139] Starting vLLM server on http://0.0.0.0:8000
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:189] Available routes are:
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /docs, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /load, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /version, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /kv_event_sources, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /health, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /health_generate, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /metrics, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /start_profile, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /stop_profile, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /tokenize, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /detokenize, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/models, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/systemone, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/decisions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /ping, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /ping, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /invocations, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/responses, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/completions, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/messages, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /generative_scoring, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/chat/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/messages/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/completions/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/responses/render, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/chat/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /v1/completions/derender, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /inference/v1/generate, Methods: POST (disabled)
+(APIServer pid=1) INFO 12-26 03:30:01 [launcher.py:199] Route: /inference/v1/abort_requests, Methods: POST (disabled)
+INFO:     172.17.0.1:51774 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=46) WARNING 12-26 03:30:04 [jit_monitor.py:143] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:06<00:00,  6.26s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:06<00:00,  6.27s/it]
+
+[rank0]:W1226 03:21:26.475000 80 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:01<01:02,  1.25s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:02<00:59,  1.22s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:03<00:57,  1.21s/it]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:04<00:56,  1.19s/it]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:05<00:54,  1.19s/it]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:07<00:53,  1.19s/it]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:08<00:52,  1.19s/it]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:09<00:50,  1.19s/it]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:10<00:47,  1.12s/it]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:11<00:44,  1.09s/it]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:12<00:42,  1.07s/it]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:13<00:40,  1.05s/it]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:14<00:39,  1.04s/it]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:15<00:38,  1.03s/it]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:16<00:36,  1.02s/it]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:17<00:35,  1.01s/it]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:18<00:30,  1.11it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:18<00:27,  1.22it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:19<00:24,  1.29it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:20<00:23,  1.35it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:20<00:21,  1.39it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:21<00:20,  1.42it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:22<00:19,  1.44it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:22<00:18,  1.46it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:23<00:17,  1.48it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:24<00:16,  1.50it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:24<00:15,  1.52it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:25<00:14,  1.54it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:26<00:14,  1.53it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:26<00:13,  1.54it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:27<00:13,  1.53it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:28<00:12,  1.55it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:28<00:10,  1.80it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:28<00:08,  2.03it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:29<00:07,  2.17it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:29<00:06,  2.32it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:29<00:05,  2.47it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:30<00:05,  2.56it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:30<00:04,  2.66it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:30<00:04,  2.72it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:32<00:06,  1.52it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:32<00:04,  1.93it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:32<00:03,  2.35it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:32<00:02,  2.79it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:33<00:01,  3.06it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:33<00:01,  3.37it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:33<00:01,  3.57it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:33<00:00,  3.69it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:33<00:00,  3.95it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:34<00:00,  3.83it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:34<00:00,  1.49it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/35 [00:00<00:22,  1.49it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:01<00:21,  1.55it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:01<00:20,  1.53it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:02<00:20,  1.54it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:03<00:19,  1.56it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:03<00:18,  1.57it/s]Capturing CUDA graphs (FULL):  20%|██        | 7/35 [00:04<00:17,  1.58it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:05<00:17,  1.57it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:05<00:16,  1.59it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:06<00:15,  1.61it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 11/35 [00:06<00:14,  1.60it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:07<00:14,  1.62it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:08<00:13,  1.63it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:08<00:12,  1.63it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:09<00:12,  1.63it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:10<00:11,  1.63it/s]Capturing CUDA graphs (FULL):  49%|████▊     | 17/35 [00:10<00:09,  1.92it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:10<00:07,  2.18it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:10<00:06,  2.42it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:11<00:05,  2.61it/s]Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:11<00:05,  2.76it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:11<00:04,  2.79it/s]Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:12<00:04,  2.75it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:12<00:03,  2.84it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:12<00:02,  3.34it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:12<00:02,  3.79it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:13<00:01,  4.19it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:13<00:01,  4.44it/s]Capturing CUDA graphs (FULL):  83%|████████▎ | 29/35 [00:13<00:01,  4.54it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:13<00:01,  4.77it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:13<00:00,  4.80it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:14<00:00,  5.09it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:14<00:00,  5.00it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:14<00:00,  4.99it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:14<00:00,  2.39it/s]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+USDT:2026-12-26 03:26:53 80:80 SyncActivityProfilerHandler.cpp:39] profiler_start
+ERROR: External init callback must run in same thread as registerClient (-889203008 != -19270912)
+USDT:2026-12-26 03:26:53 1:295 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-26 03:26:55 1:295 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-26 03:26:55 80:80 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-26 03:27:07 80:80 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-26 03:27:07 1:295 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-26 03:27:12 1:295 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-26 03:27:12 80:80 SyncActivityProfilerHandler.cpp:46] profiler_stop
+With `vllm serve`, you should provide the model as a positional argument or in a config file instead of via the `--model` option. The `--model` option will be removed in a future version.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:05<00:00,  5.93s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:05<00:00,  5.93s/it]
+
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:01<01:00,  1.22s/it]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:02<00:59,  1.21s/it]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:03<00:57,  1.21s/it]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:04<00:56,  1.20s/it]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:06<00:55,  1.20s/it]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:07<00:54,  1.20s/it]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:08<00:52,  1.20s/it]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:09<00:51,  1.20s/it]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:10<00:47,  1.14s/it]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:11<00:44,  1.10s/it]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:12<00:42,  1.06s/it]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:13<00:40,  1.04s/it]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:14<00:39,  1.03s/it]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:15<00:37,  1.02s/it]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:16<00:36,  1.01s/it]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:17<00:35,  1.01s/it]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:18<00:31,  1.09it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:18<00:27,  1.19it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:19<00:25,  1.27it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:20<00:23,  1.34it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:20<00:21,  1.39it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:21<00:20,  1.42it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:22<00:19,  1.44it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:22<00:18,  1.46it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:23<00:17,  1.49it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:24<00:16,  1.50it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:24<00:15,  1.52it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:25<00:14,  1.54it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:26<00:14,  1.53it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:26<00:13,  1.55it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:27<00:12,  1.56it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:28<00:12,  1.56it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:28<00:09,  1.81it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:28<00:08,  2.06it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:29<00:07,  2.28it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:29<00:06,  2.46it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:29<00:05,  2.57it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:30<00:04,  2.67it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:30<00:04,  2.77it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:30<00:04,  2.73it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:31<00:03,  3.03it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:31<00:02,  3.48it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:31<00:02,  3.90it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:31<00:01,  4.20it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:31<00:01,  4.48it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:31<00:01,  4.74it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:32<00:00,  4.85it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:32<00:00,  5.03it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:32<00:00,  5.06it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:32<00:00,  5.06it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:32<00:00,  1.55it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/35 [00:00<00:22,  1.53it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:01<00:21,  1.56it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:01<00:20,  1.58it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:02<00:20,  1.55it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:03<00:19,  1.54it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:03<00:18,  1.54it/s]Capturing CUDA graphs (FULL):  20%|██        | 7/35 [00:04<00:18,  1.55it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:05<00:17,  1.54it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:05<00:16,  1.55it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:06<00:15,  1.58it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 11/35 [00:07<00:15,  1.55it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:07<00:14,  1.57it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:08<00:13,  1.60it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:08<00:13,  1.61it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:09<00:12,  1.62it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:10<00:11,  1.61it/s]Capturing CUDA graphs (FULL):  49%|████▊     | 17/35 [00:10<00:09,  1.88it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:10<00:07,  2.13it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:11<00:06,  2.36it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:11<00:06,  2.47it/s]Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:11<00:05,  2.59it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:12<00:04,  2.68it/s]Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:12<00:04,  2.80it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:12<00:03,  2.91it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:13<00:03,  3.22it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:13<00:02,  3.71it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:13<00:01,  4.15it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:13<00:01,  4.37it/s]Capturing CUDA graphs (FULL):  83%|████████▎ | 29/35 [00:13<00:01,  4.63it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:13<00:01,  4.76it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:14<00:00,  4.87it/s]Capturing CUDA graphs (FULL):  91%|█████████▏| 32/35 [00:14<00:00,  5.18it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:14<00:00,  5.43it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:14<00:00,  5.58it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:14<00:00,  2.38it/s]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.

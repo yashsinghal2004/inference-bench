@@ -21,7 +21,6 @@ foreach ($suite in "gpu-low-v3", "gpu-confirm-v3", "cpu-core-v3", "cpu-confirm-v
 }
 Invoke-Step "cross-check" { & $py scripts\cross_check.py }
 Invoke-Step "batching-diagnosis" { & $py scripts\diagnose_batching.py }
-Invoke-Step "int8-diagnosis" { & $py scripts\diagnose_int8.py }
 if ($failed) { Write-Host "Steps with errors (send these to Claude): $($failed -join ', ')" }
 & $py scripts\compare.py
 Write-Host "Done. Ask Claude to analyze the new folders in results\."

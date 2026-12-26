@@ -5,9 +5,8 @@ budget, and does limiting how many requests run at once improve that?
 
 **Finding (GTX 1650, vLLM 0.35.0, Qwen2.5-0.5B).** With two or more requests in a batch, this card
 takes roughly 200 ms per output token instead of about 8 ms. Admitting **one request at a time**
-in the gateway (R3) beats stock vLLM (R1) at 1 request/s, but **by much less on independent
-arrival schedules than first published**, and it **fails the overload gate**: at 2 requests/s it
-does not complete enough requests to pass.
+in the gateway (R3) beats stock vLLM (R1) at 1 request/s, but **by much less on independent arrival schedules than first published** (0.19 and 0.36 requests/s on two new disjoint sets, against
+0.49), and it **fails the overload gate**: at 2 requests/s it does not complete enough requests to pass.
 
 *Goodput* (shown as "req/s") means requests per second that finished **and** met every target:
 first token within 1 s, at most 80 ms per further token, whole answer within 8 s.
@@ -21,18 +20,18 @@ first token within 1 s, at most 80 ms per further token, whole answer within 8 s
 | old, seeds 1-3 | 4 / 234 | 129 / 234 | 0.013 | 0.485 [0.38-0.56] | 34/90, 44/70, 51/74 | 0 | pass |
 | old confirm, seeds 2-4 (overlaps) | 2 / 234 | 109 / 234 | 0.007 | 0.409 [0.30-0.49] | 38/70, 44/74, 27/90 | 0 | pass |
 | new | 0 / 265 | 52 / 265 | 0.000 | 0.192 [0.12-0.30] | 27/85, 14/90, 11/90 | 0 | pass |
-| new confirm (disjoint) | pending | pending | | | | | |
+| new confirm (disjoint) | 1 / 233 | 100 / 233 | 0.003 | 0.364 [0.25-0.47] | 23/90, 34/74, 43/69 | 0 | pass |
 
 ### 2.0 requests/s offered
 
 | run | R1 compliant / offered | R3 compliant / offered | R1 req/s | R3 req/s [min-max] | R3 per repetition | R3 timeouts | gates |
 |---|--:|--:|--:|--:|---|--:|---|
 | old, seeds 1-3 | 2 / 324 | 7 / 324 | 0.009 | 0.027 [0.02-0.03] | 3/121, 2/104, 2/99 | 39 | FAIL: 12% not completed (limit 1%) |
-| old confirm, seeds 2-4 (overlaps) | pending | pending | | | | | |
+| old confirm, seeds 2-4 (overlaps) | not run | not run | | | | | |
 | new | 2 / 343 | 5 / 343 | 0.009 | 0.019 [0.00-0.03] | 3/112, 0/103, 2/128 | 69 | FAIL: 20% not completed (limit 1%); FAIL: ranges overlap |
-| new confirm (disjoint) | pending | pending | | | | | |
+| new confirm (disjoint) | not run | not run | | | | | |
 
-Not yet run: cpu-confirm-v3, cpu-core-v3, gpu-confirm-v3, gpu-low-v3.
+All planned runs are complete.
 
 <!-- results:end -->
 
@@ -69,8 +68,8 @@ Valid as records of what ran; do not read them as confirmed. Arrival schedules w
 
 - [GPU core comparison](results/20261225T061623Z-gpu-core/report.md)
   ([chart](docs/img/gpu_goodput_vs_load.png), [TTFT](docs/img/gpu_ttft_vs_load.png)): at 0.25 and
-  0.5 requests/s R3 was ahead of R1; corrected runs at those loads are listed above as pending
-  until they exist.
+  0.5 requests/s R3 was ahead of R1, and the
+  [corrected runs at those loads](docs/CORRECTED_RESULTS.md) agree.
 - [CPU queue of 1 vs 64](results/20261225T080639Z-cpu-admission/report.md)
   ([chart](docs/img/cpu_admission_goodput.png)), 0.30 requests/s.
 
@@ -81,7 +80,7 @@ Valid as records of what ran; do not read them as confirmed. Arrival schedules w
 | `--model-impl vllm` | does **not** fix batched decode ([report](results/20261225T061217Z-gpu-native/report.md)) |
 | Token budget (700) vs one-at-a-time, mixed lengths | 0.58 vs 0.77 completed requests/s |
 | 4-bit `bitsandbytes` | **not supported** by this vLLM version; server refused to start |
-| Dynamic int8 on CPU | faster first token, **0/24** quality against 18/24, so rejected ([report](results/20261225T105540Z-cpu-int8/report.md)); cause not yet diagnosed |
+| Dynamic int8 on CPU | faster first token, **0/24** quality against 18/24, so rejected ([report](results/20261225T105540Z-cpu-int8/report.md), [diagnosis](results/20261226T031358Z-int8-diagnosis/diagnosis.json)) |
 
 CPU and GPU numbers are not an engine comparison.
 
@@ -136,17 +135,20 @@ The serving stack (`docker compose up`) is in [docs/RUNBOOK.md](docs/RUNBOOK.md)
 
 [Hardware](docs/HARDWARE.md) · [Methodology](docs/METHODOLOGY.md) · [API](docs/API.md) ·
 [Decisions](docs/DECISIONS.md) · [Failure analysis](docs/FAILURE_ANALYSIS.md) ·
-[Runbook](docs/RUNBOOK.md) · [Status](STATUS.md) · [Learning notes](LEARNING.md)
+[Runbook](docs/RUNBOOK.md)
 
 ## Status and limitations
 
 | area | state |
 |---|---|
-| Gateway, measurement and schedule checks | 115 automated tests; fixture failure drills |
+| Gateway, measurement and schedule checks | 120 automated tests; fixture failure drills |
 | Corrected GPU comparison, 1.0 and 2.0 requests/s | measured, 3 repetitions |
-| Corrected GPU 0.25 and 0.5, GPU confirmation, CPU queue runs | **pending**: `scripts\run_v3.ps1` |
-| Diagnostics: matched cross-check, batching at FP16/FP32, int8 | **pending**: same script, not yet run |
-| [Live vLLM drills](results/20261225T132612Z-live-checks/checks.json) and [Compose stack](results/20261225T134809Z-compose/check.txt) | passed, run before the gateway error-handling fix |
+| Corrected GPU 0.25 and 0.5, and GPU confirmation at 0.5 and 1.0 | measured, 3 repetitions; one R2 cell at 0.25 [partly on battery](results/20261226T050709Z-gpu-low-v3/NOTES.md) |
+| Corrected CPU queue of 1 vs 64, and its confirmation | measured, 3 repetitions each; brief battery periods ([core](results/20261226T073145Z-cpu-core-v3/NOTES.md), [confirmation](results/20261226T074635Z-cpu-confirm-v3/NOTES.md)) |
+| [Matched cross-check](results/20261226T055748Z-cross-check-matched/cross_check.json) | identical token counts; median TTFT within 4 ms and TPOT within 0.1 ms of `vllm bench serve` (24 requests, concurrency 1) |
+| [Batching diagnosis](results/20261226T054705Z-batching-diagnosis/diagnosis.json) | FP16: 8 ms per token at concurrency 1, 191 ms at 2 and 4; FP32 did not fit in 4 GB |
+| [int8 diagnosis](results/20261226T031358Z-int8-diagnosis/diagnosis.json) | run: the converted model itself diverges from FP32; root cause open |
+| [Live vLLM drills](results/20261226T031930Z-live-checks/checks.json) and [Compose stack](results/20261226T033027Z-compose/check.txt) | passed after the gateway error-handling fix (run on battery: pass/fail only) |
 
 - One laptop shared with a desktop session; load generator on the same host.
 - Results at 1 request/s are sensitive to how many arrivals a 90 s window happens to draw.

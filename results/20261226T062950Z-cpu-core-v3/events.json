@@ -1,0 +1,27 @@
+[
+  {
+    "t": 1798266608.7571256,
+    "event": "server_ready",
+    "server": "q1__rep0",
+    "cold_start_s": 15.0,
+    "vram_before_mib": 140.0,
+    "vram_after_load_mib": 140.0,
+    "command": [
+      "~\\Downloads\\inference-bench\\.venv\\Scripts\\python.exe",
+      "-m",
+      "inference_bench.cli",
+      "serve",
+      "--run-config",
+      "~\\Downloads\\inference-bench\\results\\20261226T062950Z-cpu-core-v3\\servers\\q1__rep0.config.json"
+    ]
+  },
+  {
+    "t": 1798266745.874818,
+    "event": "cell",
+    "name": "Q1__open-0.30__rep0",
+    "completed": "20/29",
+    "good": 14,
+    "goodput": 0.111,
+    "ttft_p50": 4.181723400019109
+  }
+]

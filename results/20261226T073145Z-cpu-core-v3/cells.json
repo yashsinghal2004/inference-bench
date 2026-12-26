@@ -1,0 +1,116 @@
+[
+  {
+    "file": "cells/Q1__open-0.30__rep0.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 29,
+    "arrival_seed": 431575179336075268,
+    "schedule_sha256": "1fc7c4f3b30efdb8d748810563550eab9e0f95af49af0b283fb1b4958fc1cfc7",
+    "workload_sha256": "69d4b08e7ea94cacca3e4564f24f83425fa7bab4aab7c6cd26399ecf7bc8db42",
+    "config_sha256": "15e7c8b66b760c7c77f0bd11e8b1d4cae9c5ef92e3aa7d6a933a59934d175369"
+  },
+  {
+    "file": "cells/Q64__open-0.30__rep0.jsonl",
+    "target": "Q64",
+    "server": "q64",
+    "cell": "open-0.30",
+    "rep": 0,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 29,
+    "arrival_seed": 431575179336075268,
+    "schedule_sha256": "1fc7c4f3b30efdb8d748810563550eab9e0f95af49af0b283fb1b4958fc1cfc7",
+    "workload_sha256": "69d4b08e7ea94cacca3e4564f24f83425fa7bab4aab7c6cd26399ecf7bc8db42",
+    "config_sha256": "5f69690a607660edeaa28fc714c51329b7d1c9264fc8ce07422703ac359dd489"
+  },
+  {
+    "file": "cells/Q1__open-0.30__rep1.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 1,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 43,
+    "arrival_seed": 3782783738771939511,
+    "schedule_sha256": "8a52be120f6af02bc0d7719206e17703a4c4044600b483c5ee93dcea40e42456",
+    "workload_sha256": "878da7361d5db41e1a91694bbe92e6a7157d84b5bb9b2cc1699238bee6ea4675",
+    "config_sha256": "15e7c8b66b760c7c77f0bd11e8b1d4cae9c5ef92e3aa7d6a933a59934d175369"
+  },
+  {
+    "file": "cells/Q64__open-0.30__rep1.jsonl",
+    "target": "Q64",
+    "server": "q64",
+    "cell": "open-0.30",
+    "rep": 1,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 43,
+    "arrival_seed": 3782783738771939511,
+    "schedule_sha256": "8a52be120f6af02bc0d7719206e17703a4c4044600b483c5ee93dcea40e42456",
+    "workload_sha256": "878da7361d5db41e1a91694bbe92e6a7157d84b5bb9b2cc1699238bee6ea4675",
+    "config_sha256": "5f69690a607660edeaa28fc714c51329b7d1c9264fc8ce07422703ac359dd489"
+  },
+  {
+    "file": "cells/Q64__open-0.30__rep2.jsonl",
+    "target": "Q64",
+    "server": "q64",
+    "cell": "open-0.30",
+    "rep": 2,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 37,
+    "arrival_seed": 15949528519947032703,
+    "schedule_sha256": "1c89734969f8c87571903305dadf2c144838334a9714218be4cf036f2bf6ba1b",
+    "workload_sha256": "a37d269257dc98b3073cf650bef8f25db727dc780c760d8365879d728157231e",
+    "config_sha256": "5f69690a607660edeaa28fc714c51329b7d1c9264fc8ce07422703ac359dd489"
+  },
+  {
+    "file": "cells/Q1__open-0.30__rep2.jsonl",
+    "target": "Q1",
+    "server": "q1",
+    "cell": "open-0.30",
+    "rep": 2,
+    "spec": {
+      "name": "open-0.30",
+      "mode": "open",
+      "workload": "short",
+      "rate": 0.3,
+      "duration": 120
+    },
+    "offered": 37,
+    "arrival_seed": 15949528519947032703,
+    "schedule_sha256": "1c89734969f8c87571903305dadf2c144838334a9714218be4cf036f2bf6ba1b",
+    "workload_sha256": "a37d269257dc98b3073cf650bef8f25db727dc780c760d8365879d728157231e",
+    "config_sha256": "15e7c8b66b760c7c77f0bd11e8b1d4cae9c5ef92e3aa7d6a933a59934d175369"
+  }
+]

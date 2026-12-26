@@ -1,0 +1,14 @@
+{
+  "gateway": {
+    "engine": "vllm",
+    "model_path": "~\\Downloads\\inference-bench\\models\\qwen2.5-0.5b-instruct",
+    "upstream_url": "http://127.0.0.1:8000",
+    "policy": "count",
+    "max_active": 1,
+    "max_queue": 1,
+    "deadline_seconds": 30,
+    "port": 8100,
+    "host": "127.0.0.1"
+  },
+  "slo": null
+}

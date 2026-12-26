@@ -34,9 +34,22 @@ The Triton attention kernel takes about 5 ms in both, so it is **not** the cause
 **Leading hypothesis, not proven.** The GTX 1650
 [has no tensor cores](https://www.tomshardware.com/reviews/geforce-gtx-1650-turing-gpu,6096.html),
 so FP16 matrix-matrix multiplication through those kernels is slow on it. **Test:** compare one
-and two concurrent requests with `--dtype float32`. Not yet run.
+and two concurrent requests with `--dtype float32`.
+
+**That test was attempted and could not run** ([record](../results/20261226T054705Z-batching-diagnosis/diagnosis.json)). At the same memory setting
+(`--gpu-memory-utilization 0.75`) FP32 left no room for the KV cache, so vLLM refused to start.
+The FP16 half reproduced the slowdown on mains power: median TPOT 8.1 ms at concurrency 1, 190.6 ms
+at 2 and 191.3 ms at 4, with mean GPU clocks no lower in the batched cells, so clock throttling does
+not explain it. The hypothesis stays unproven.
 
 **Mitigation measured.** One running request at a time; see [decisions](DECISIONS.md).
+
+### Client measurements agree on matched input
+
+[Matched cross-check](../results/20261226T055748Z-cross-check-matched/cross_check.json): the same 24 rendered prompts, forced 64 output tokens, concurrency 1,
+alternating clients, on mains. Token counts were identical. Median TTFT was 304 and 305 ms for this
+harness against 301 and 302 ms for `vllm bench serve`; median TPOT was 8.2 to 8.3 ms for both. This
+covers concurrency 1 only.
 
 ### Single-request speed also varies on this laptop
 
@@ -109,3 +122,18 @@ from the raw records with separate code, and matched per repetition.
 - The gain exists only because batching is broken here. Where batching works, a cap of one would
   lower capacity.
 - One GPU, one model, one vLLM version, one workload seed (the runs on a second prompt set reused arrival schedules; see section 0).
+
+## Dynamic int8 scored 0/24
+
+[Diagnosis record](../results/20261226T031358Z-int8-diagnosis/diagnosis.json): same prompts, one per call, no padding, evaluation mode.
+
+| variant | quality | first-token logit cosine to FP32 (6 prompts) | same top token |
+|---|--:|--:|--:|
+| FP32 | 18/24 | 1.00 | 6/6 |
+| int8, all linear layers (169) | 0/24 | 0.21 to 0.56 | 0/6 |
+| int8, `lm_head` kept in FP32 (168) | 0/24 | 0.24 to 0.57 | 0/6 |
+
+The error is in the converted model's forward pass, before decoding, and `lm_head` alone does not
+explain it. Sampled answers reply to the system prompt and ignore the question. A problem in the
+oneDNN dynamic-quantization kernels on this CPU is a **hypothesis, not tested** (no other engine or
+layer subset was compared). int8 stays rejected.

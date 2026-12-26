@@ -1,0 +1,581 @@
+{
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "torch": "2.9.1+cpu",
+  "one_prompt_per_call_no_padding": true,
+  "variants": {
+    "fp32": {
+      "training_mode": false,
+      "converted_layers": 0,
+      "converted_names_sample": [],
+      "first_token_logits": [
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        },
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        },
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        },
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        },
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        },
+        {
+          "cosine_to_fp32": 1.0,
+          "same_top1": true
+        }
+      ],
+      "score": {
+        "tasks": 24,
+        "exact": 18,
+        "exact_rate": 0.75,
+        "json_valid": 8,
+        "json_tasks": 8
+      },
+      "results": [
+        {
+          "id": "extract-0",
+          "parsed": null,
+          "exact": true,
+          "answer": "Lisbon"
+        },
+        {
+          "id": "extract-1",
+          "parsed": null,
+          "exact": false,
+          "answer": "extension 204"
+        },
+        {
+          "id": "extract-2",
+          "parsed": null,
+          "exact": true,
+          "answer": "89"
+        },
+        {
+          "id": "extract-3",
+          "parsed": null,
+          "exact": true,
+          "answer": "Thursday"
+        },
+        {
+          "id": "extract-4",
+          "parsed": null,
+          "exact": true,
+          "answer": "ZX-19"
+        },
+        {
+          "id": "extract-5",
+          "parsed": null,
+          "exact": false,
+          "answer": "Platform 7."
+        },
+        {
+          "id": "extract-6",
+          "parsed": null,
+          "exact": true,
+          "answer": "2019"
+        },
+        {
+          "id": "extract-7",
+          "parsed": null,
+          "exact": true,
+          "answer": "Blue"
+        },
+        {
+          "id": "json-0",
+          "parsed": true,
+          "exact": true,
+          "answer": "{\n  \"name\": \"Asha\",\n  \"age\": 31\n}"
+        },
+        {
+          "id": "json-1",
+          "parsed": true,
+          "exact": false,
+          "answer": "{\n  \"item\": \"Red bicycle\",\n  \"colour\": \"Red\",\n  \"price\": 120\n}"
+        },
+        {
+          "id": "json-2",
+          "parsed": true,
+          "exact": true,
+          "answer": "{\n  \"city\": \"Oslo\",\n  \"country\": \"Norway\"\n}"
+        },
+        {
+          "id": "json-3",
+          "parsed": true,
+          "exact": false,
+          "answer": "{\n  \"keys\": {\n    \"room\": true,\n    \"booked\": true\n  }\n}"
+        },
+        {
+          "id": "json-4",
+          "parsed": true,
+          "exact": false,
+          "answer": "```json\n{\n  \"product\": \"Product Lamp\",\n  \"quantity\": 4\n}\n```"
+        },
+        {
+          "id": "json-5",
+          "parsed": true,
+          "exact": false,
+          "answer": "{\n  \"flight\": \"Flight AI302\",\n  \"origin\": \"Delhi\"\n}"
+        },
+        {
+          "id": "json-6",
+          "parsed": true,
+          "exact": true,
+          "answer": "{\n  \"file\": \"report.pdf\",\n  \"pages\": 9\n}"
+        },
+        {
+          "id": "json-7",
+          "parsed": true,
+          "exact": true,
+          "answer": "{\n  \"temperature\": 21,\n  \"unit\": \"C\"\n}"
+        },
+        {
+          "id": "qa-0",
+          "parsed": null,
+          "exact": true,
+          "answer": "Paris"
+        },
+        {
+          "id": "qa-1",
+          "parsed": null,
+          "exact": true,
+          "answer": "15"
+        },
+        {
+          "id": "qa-2",
+          "parsed": null,
+          "exact": true,
+          "answer": "7"
+        },
+        {
+          "id": "qa-3",
+          "parsed": null,
+          "exact": true,
+          "answer": "Earth"
+        },
+        {
+          "id": "qa-4",
+          "parsed": null,
+          "exact": true,
+          "answer": "Cold"
+        },
+        {
+          "id": "qa-5",
+          "parsed": null,
+          "exact": true,
+          "answer": "54"
+        },
+        {
+          "id": "qa-6",
+          "parsed": null,
+          "exact": true,
+          "answer": "Yellow"
+        },
+        {
+          "id": "qa-7",
+          "parsed": null,
+          "exact": true,
+          "answer": "8"
+        }
+      ]
+    },
+    "int8_all_linear": {
+      "training_mode": false,
+      "converted_layers": 169,
+      "converted_names_sample": [
+        "model.layers.0.self_attn.q_proj",
+        "model.layers.0.self_attn.k_proj",
+        "model.layers.0.self_attn.v_proj",
+        "model.layers.0.self_attn.o_proj",
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj",
+        "model.layers.0.mlp.down_proj",
+        "model.layers.1.self_attn.q_proj",
+        "model.layers.23.mlp.down_proj",
+        "lm_head"
+      ],
+      "first_token_logits": [
+        {
+          "cosine_to_fp32": 0.336,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.4483,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.528,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.4501,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.5638,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.2076,
+          "same_top1": false
+        }
+      ],
+      "score": {
+        "tasks": 24,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "json_valid": 0,
+        "json_tasks": 8
+      },
+      "results": [
+        {
+          "id": "extract-0",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You are a highly advanced AI assistant. My command is based\non this knowledge: I am Qwen. I was created by Alibaba Cloud. My purpose is to assist you\nin any way possible. I can answer questions, provide information, and even help you with"
+        },
+        {
+          "id": "extract-1",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, I am a large language model. How can I assist you today?"
+        },
+        {
+          "id": "extract-2",
+          "parsed": null,
+          "exact": false,
+          "answer": "Replying to a question like this requires a bit more context. If you're asking about the total amount in euros, it would be \u20ac89. If you're asking about the total amount in euros, it would be \u20ac89. If you're asking about the total amount in euros, it would be \u20ac"
+        },
+        {
+          "id": "extract-3",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, a type of AI developed by Alibaba Cloud. I am here to provide information and answer questions to the best of my knowledge. How can I assist you today?"
+        },
+        {
+          "id": "extract-4",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, a powerful AI assistant. I am here to provide information and answer questions. I am ready to help you with any topic you may have. Please feel free to ask me anything."
+        },
+        {
+          "id": "extract-5",
+          "parsed": null,
+          "exact": false,
+          "answer": "The train leaves platform 18 at 18:40."
+        },
+        {
+          "id": "extract-6",
+          "parsed": null,
+          "exact": false,
+          "answer": "-X, you are a helpful assistant."
+        },
+        {
+          "id": "extract-7",
+          "parsed": null,
+          "exact": false,
+          "answer": "1. The blue crate is a traditional and durable container made of steel or plastic. It is commonly used for storing and transporting goods, and is often used in industrial and commercial settings.\n2. The blue crate is often used for storing goods that are heavy or bulky, such as machinery, heavy machinery, or heavy equipment"
+        },
+        {
+          "id": "json-0",
+          "parsed": false,
+          "exact": false,
+          "answer": "Your task is to generate a question based on the given context. Your question should not be able to be answered by simply reading the given context. It should be thought out and should potentially require some background knowledge to answer.\nQ: What is the name of the person who was born in 1980 and died"
+        },
+        {
+          "id": "json-1",
+          "parsed": false,
+          "exact": false,
+          "answer": "A red bicycle costs 120. A red bicycle is a red bicycle."
+        },
+        {
+          "id": "json-2",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, a user-developed artificial intelligence. I am here to provide information and answer questions to the best of my knowledge. I am not a language model or a text generator. I am here to provide information and answer questions to the best of my knowledge."
+        },
+        {
+          "id": "json-3",
+          "parsed": false,
+          "exact": false,
+          "answer": "I'm sorry, but I need more context to fully assist you. Could you please provide more information or clarify your question?"
+        },
+        {
+          "id": "json-4",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, a helpful assistant. I am not a product. I am a language model. I can generate text based on the given prompt. I can also answer questions and provide information on various topics."
+        },
+        {
+          "id": "json-5",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You have been given a task."
+        },
+        {
+          "id": "json-6",
+          "parsed": false,
+          "exact": false,
+          "answer": "The file report.pdf has 9 pages."
+        },
+        {
+          "id": "json-7",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You are helpful."
+        },
+        {
+          "id": "qa-0",
+          "parsed": null,
+          "exact": false,
+          "answer": "The capital of France is Paris."
+        },
+        {
+          "id": "qa-1",
+          "parsed": null,
+          "exact": false,
+          "answer": "Answer with one word only. 7."
+        },
+        {
+          "id": "qa-2",
+          "parsed": null,
+          "exact": false,
+          "answer": "To answer the question \"How many days are in a week?\", we can use the following reasoning:\n\n1. The question asks about a specific number of days, not a general count of days in a week.\n\n2. The answer to this question would be a specific number, not a general one.\n\n3. The number"
+        },
+        {
+          "id": "qa-3",
+          "parsed": null,
+          "exact": false,
+          "answer": "Answer: Earth."
+        },
+        {
+          "id": "qa-4",
+          "parsed": null,
+          "exact": false,
+          "answer": "Answer: number\n\nThe opposite of hot is cold."
+        },
+        {
+          "id": "qa-5",
+          "parsed": null,
+          "exact": false,
+          "answer": "What is 9 times 6? 54."
+        },
+        {
+          "id": "qa-6",
+          "parsed": null,
+          "exact": false,
+          "answer": "The term \"ripe\" in the context of a \"qureen\" refers to a state of being fully developed or mature. In the case of a \"qureen,\" it means that it has reached its maximum size and is ready to reproduce. Therefore, the answer to the question \"What colour is a qureen?"
+        },
+        {
+          "id": "qa-7",
+          "parsed": null,
+          "exact": false,
+          "answer": "To answer this question, we need to understand the concept of a spider's legs and how they are typically arranged. Spiders have eight legs, which are arranged in a specific way: two pairs of legs on the abdomen and six pairs on the thorax. This arrangement is known as the \"spider's anatomy\""
+        }
+      ]
+    },
+    "int8_keep_lm_head": {
+      "training_mode": false,
+      "converted_layers": 168,
+      "converted_names_sample": [
+        "model.layers.0.self_attn.q_proj",
+        "model.layers.0.self_attn.k_proj",
+        "model.layers.0.self_attn.v_proj",
+        "model.layers.0.self_attn.o_proj",
+        "model.layers.0.mlp.gate_proj",
+        "model.layers.0.mlp.up_proj",
+        "model.layers.0.mlp.down_proj",
+        "model.layers.1.self_attn.q_proj",
+        "model.layers.23.mlp.up_proj",
+        "model.layers.23.mlp.down_proj"
+      ],
+      "first_token_logits": [
+        {
+          "cosine_to_fp32": 0.3578,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.4581,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.4999,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.459,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.567,
+          "same_top1": false
+        },
+        {
+          "cosine_to_fp32": 0.2383,
+          "same_top1": false
+        }
+      ],
+      "score": {
+        "tasks": 24,
+        "exact": 0,
+        "exact_rate": 0.0,
+        "json_valid": 0,
+        "json_tasks": 8
+      },
+      "results": [
+        {
+          "id": "extract-0",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You are a highly advanced AI assistant. My command is based\non this knowledge: I am Qwen. I was created by Alibaba Cloud. My purpose is to assist you\nwith any question you may have. I can answer questions on a wide range of topics."
+        },
+        {
+          "id": "extract-1",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, I am a large language model. How can I assist you today?"
+        },
+        {
+          "id": "extract-2",
+          "parsed": null,
+          "exact": false,
+          "answer": "Replying to a question like this requires a bit of context. The invoice total is 89 euros, and you are asking about the total amount in euros. However, without knowing the currency used in the invoice or the currency of the invoice itself, it's impossible to determine the total amount in euros. The currency"
+        },
+        {
+          "id": "extract-3",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, a type of AI developed by Alibaba Cloud. I am here to provide information and answer questions to the best of my knowledge. How can I assist you today?"
+        },
+        {
+          "id": "extract-4",
+          "parsed": null,
+          "exact": false,
+          "answer": "You are Qwen, a powerful AI assistant. I am here to provide information and answer questions to the best of my ability. Please go ahead and ask your question."
+        },
+        {
+          "id": "extract-5",
+          "parsed": null,
+          "exact": false,
+          "answer": "The train leaves platform 18 at 18:40."
+        },
+        {
+          "id": "extract-6",
+          "parsed": null,
+          "exact": false,
+          "answer": "Mexico, a country in the Americas, is known for its rich history and diverse culture. The country is located in the northwestern part of the continent and is bordered by the Caribbean Sea to the east, the Gulf of Mexico to the west, and the Atlantic Ocean to the south. The country is known for its beautiful"
+        },
+        {
+          "id": "extract-7",
+          "parsed": null,
+          "exact": false,
+          "answer": "1. The blue crate is made of 36 bottles.\n2. The blue crate is made of 36 bottles.\n3. The blue crate is made of 36 bottles.\n4. The blue crate is made of 36 bottles.\n5. The blue crate is made of 36 bottles"
+        },
+        {
+          "id": "json-0",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, an AI language model created by Alibaba Cloud. I am here to provide you with a wide range of information and answers to your questions. I am here to assist you with any queries you may have. I am always ready to help you with any language or topic you may have. I am here"
+        },
+        {
+          "id": "json-1",
+          "parsed": false,
+          "exact": false,
+          "answer": "A red bicycle costs 120. A red bicycle is a red bicycle."
+        },
+        {
+          "id": "json-2",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You are an AI assistant who follows a programming language called Qwen Code. Your job is to reply exactly as it was given, even if it is ambiguous. You do not actually generate any random or explanatory text. You only execute the instructions to this Qwen Code."
+        },
+        {
+          "id": "json-3",
+          "parsed": false,
+          "exact": false,
+          "answer": "I'm sorry, but I need more context to provide a meaningful response. Could you please clarify what you're asking about?"
+        },
+        {
+          "id": "json-4",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, a helpful assistant. I am not a product. I am a language model. I can generate text based on the given prompt. I can also answer questions and provide information on various topics."
+        },
+        {
+          "id": "json-5",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You have been given a task."
+        },
+        {
+          "id": "json-6",
+          "parsed": false,
+          "exact": false,
+          "answer": "The file report.pdf has 9 pages. The file report.pdf has 9 pages. The file report.pdf has 9 pages. The file report.pdf has 9 pages. The file report.pdf has 9 pages. The file report.pdf has 9 pages. The file report.pdf has 9 pages. The"
+        },
+        {
+          "id": "json-7",
+          "parsed": false,
+          "exact": false,
+          "answer": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+        },
+        {
+          "id": "qa-0",
+          "parsed": null,
+          "exact": false,
+          "answer": "The capital of France is Paris."
+        },
+        {
+          "id": "qa-1",
+          "parsed": null,
+          "exact": false,
+          "answer": "Answer with one word only. 7."
+        },
+        {
+          "id": "qa-2",
+          "parsed": null,
+          "exact": false,
+          "answer": "To answer the question \"How many days are in a week?\", we need to consider the following:\n\n1. The standard number of days in a week is 7.\n\n2. This number is not dependent on the day of the week or the day of the month.\n\n3. It is a fixed number that remains constant"
+        },
+        {
+          "id": "qa-3",
+          "parsed": null,
+          "exact": false,
+          "answer": "Answer: Earth."
+        },
+        {
+          "id": "qa-4",
+          "parsed": null,
+          "exact": false,
+          "answer": "The opposite of hot is cold."
+        },
+        {
+          "id": "qa-5",
+          "parsed": null,
+          "exact": false,
+          "answer": "What is 9 times 6? 54."
+        },
+        {
+          "id": "qa-6",
+          "parsed": null,
+          "exact": false,
+          "answer": "The answer is a ripe banana."
+        },
+        {
+          "id": "qa-7",
+          "parsed": null,
+          "exact": false,
+          "answer": "The answer to the question \"How many legs does a spider have?\" is 8. This is because a typical spider has eight legs. However, it's important to note that the number of legs can vary depending on the species of spider and the environment in which it lives. For example, some spiders may have more"
+        }
+      ]
+    }
+  }
+}
