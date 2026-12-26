@@ -85,3 +85,16 @@ are small and short; treat tails with caution.
 
 Before starting a server the runner checks free VRAM, free host RAM and, for containers, free
 memory inside the Docker VM. A refused server is recorded as a failed group, not dropped.
+
+## Commit ids in older records
+
+The public history was rewritten once to drop private working notes, which changed commit ids. Run
+manifests record the original ids; code is otherwise the same:
+
+| id in records | id in this history |
+|---|---|
+| `274b615` | `9216f95` |
+| `21515af` | `4130478` |
+| `dea442c` | `bd02623` |
+| `999da10` | `a474bdc` |
+| `943b928` | `32c58fd` |

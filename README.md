@@ -1,15 +1,67 @@
 # inference-bench
 
-**Question.** How many requests per second can one 4 GB laptop GPU complete within a latency
-budget, and does limiting how many requests run at once improve that?
+[![CI](https://github.com/yashsinghal2004/inference-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/yashsinghal2004/inference-bench/actions/workflows/ci.yml)
 
-**Finding (GTX 1650, vLLM 0.35.0, Qwen2.5-0.5B).** With two or more requests in a batch, this card
-takes roughly 200 ms per output token instead of about 8 ms. Admitting **one request at a time**
-in the gateway (R3) beats stock vLLM (R1) at 1 request/s, but **by much less on independent arrival schedules than first published** (0.19 and 0.36 requests/s on two new disjoint sets, against
-0.49), and it **fails the overload gate**: at 2 requests/s it does not complete enough requests to pass.
+A streaming gateway for serving a language model, and a benchmark harness that measures how many
+requests it can answer **fast enough** on a 4 GB laptop GPU.
 
-*Goodput* (shown as "req/s") means requests per second that finished **and** met every target:
-first token within 1 s, at most 80 ms per further token, whole answer within 8 s.
+**Built with:** Python, FastAPI, asyncio, server-sent events, vLLM, Docker Compose, Prometheus,
+pytest, GitHub Actions.
+
+## Headline result
+
+On this GPU (GTX 1650), vLLM slows from about 8 ms to 200 ms per output token as soon as two
+requests run together. Making the gateway run **one request at a time** raises the number of
+requests per second that meet every latency target, up to 1 request per second. **It does not
+survive overload.**
+
+<!-- summary:start -->
+
+| requests sent per second | without the limit | with the limit | repeat on new traffic |
+|---|--:|--:|--:|
+| GPU, 0.25 | 0.043 | 0.219 | not run |
+| GPU, 0.5 | 0.027 | 0.390 | 0.014 → 0.432 |
+| GPU, 1.0 | 0.000 | 0.192 | 0.003 → 0.364 |
+| GPU, 2.0 | 0.009 | 0.019 (**fails**: 20% unfinished) | not run |
+| CPU, 0.30 | 0.019 | 0.164 | 0.024 → 0.148 |
+
+<!-- summary:end -->
+
+Figures are requests per second that finished **and** met every target: first token within 1 s, at
+most 80 ms per further token, whole answer within 8 s. Each is the mean of three repetitions on one
+laptop; the CPU row limits the queue (64 down to 1) instead. Model: Qwen2.5-0.5B-Instruct.
+
+**I found a flaw in my own first confirmation run and fixed it.** It had reused two of the three
+traffic schedules it was meant to check. After re-measuring on independent traffic, the gain at
+1 request/s fell from 0.49 to between 0.19 and 0.36. [Details](#detailed-results).
+
+## What it does
+
+- **Gateway:** token streaming, admission control, bounded queue, deadlines, cancellation, metrics.
+- **Benchmarking:** reproducible random traffic, per-request records, reports rebuilt from them.
+- **Reliability:** failure drills for a slow, dead or disconnected backend and for overload.
+
+Batching and caching inside the model server are vLLM's, not this project's.
+See [architecture](#architecture).
+
+## Check it in five minutes (no model, no GPU)
+
+```powershell
+.\.venv\Scripts\ib.exe smoke          # streaming, cancellation, no leaked capacity
+.\.venv\Scripts\ib.exe failure-drill  # unavailable, slow, mid-stream failure, disconnect, overload
+.\.venv\Scripts\ib.exe schedule-audit (Get-ChildItem configs\suites\*-v3.yaml).FullName
+.\.venv\Scripts\ib.exe report results\20261225T150244Z-gpu-high-v3 --out $env:TEMP\ib-report
+.\.venv\Scripts\python.exe scripts\compare.py   # rebuild the table above from raw records
+```
+
+The first two use a **simulated** backend and say so. Raw records are in each run's `cells/`
+folder. Quality is a separate 24-task suite (`src/inference_bench/bench/quality.py`), too small to
+say more than "no large change". Method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+## Detailed results
+
+R1 is stock vLLM; R3 is the gateway running one request at a time. "Old" rows are the first
+measurements, kept for the record.
 
 <!-- results:start -->
 
@@ -42,25 +94,6 @@ own numbers; they are labelled legacy. See the
 [schedule audit](results/audit-2026-12-25/schedule_audit_historical.json),
 [all comparisons](docs/CORRECTED_RESULTS.md) and the
 [independent recomputation](results/audit-2026-12-25/measurement_audit.md).
-
-**What this repository adds:** the streaming gateway (admission control, bounded queue,
-deadlines, cancellation, metrics), the load generator, schedule and pairing checks, reports
-rebuilt from per-request records, and failure drills. **What it does not:** batching, the KV
-cache and prefix caching are vLLM's.
-
-## Check it in five minutes (no model, no GPU)
-
-```powershell
-.\.venv\Scripts\ib.exe smoke          # streaming, cancellation, no leaked capacity
-.\.venv\Scripts\ib.exe failure-drill  # unavailable, slow, mid-stream failure, disconnect, overload
-.\.venv\Scripts\ib.exe schedule-audit (Get-ChildItem configs\suites\*-v3.yaml).FullName
-.\.venv\Scripts\ib.exe report results\20261225T150244Z-gpu-high-v3 --out $env:TEMP\ib-report
-.\.venv\Scripts\python.exe scripts\compare.py   # rebuild the table above from raw records
-```
-
-The first two use a **simulated** backend and say so. Raw records are in each run's `cells/`
-folder. Quality is a separate 24-task suite (`src/inference_bench/bench/quality.py`), too small to
-say more than "no large change". Method: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Legacy measurements (first schedules)
 
@@ -154,7 +187,6 @@ The serving stack (`docker compose up`) is in [docs/RUNBOOK.md](docs/RUNBOOK.md)
 - Results at 1 request/s are sensitive to how many arrivals a 90 s window happens to draw.
 - The cause of the batched-decode slowdown is not proven. A trace points to tensor-core matrix
   kernels on a card without tensor cores ([analysis](docs/FAILURE_ANALYSIS.md)).
-- The earlier cross-check used different prompts for each client, so it shows no parity.
 - The gateway has no authentication, TLS or tenant fairness. Keep it on localhost.
 - Text-only chat, streaming only, one model, one gateway process.
 

@@ -2,7 +2,7 @@
 
     python scripts/compare.py
 
-Writes docs/CORRECTED_RESULTS.md and refreshes the block between the `results` markers in
+Writes docs/CORRECTED_RESULTS.md and refreshes the `summary` and `results` blocks in
 README.md. Runs that are missing or marked PARTIAL or SUPERSEDED are listed as pending.
 """
 
@@ -107,6 +107,50 @@ def tables(
     return lines, pending
 
 
+def summary() -> list[str]:
+    """Plain-language table for the top of the README, from the corrected runs only."""
+    lines = [
+        "| requests sent per second | without the limit | with the limit | repeat on new traffic |",
+        "|---|--:|--:|--:|",
+    ]
+    rows = [("GPU", GPU, ("R1", "R3"), rate) for rate in ("0.25", "0.5", "1.0", "2.0")]
+    rows.append(("CPU", CPU, ("Q64", "Q1"), "0.30"))
+    for device, groups, targets, rate in rows:
+        found: dict[str, list[tuple[float, float]]] = {}
+        for label in ("new", "new confirm (disjoint)"):
+            cells: dict[str, dict] = {}
+            for run in find(groups[label])[0]:
+                cells.update(audit(run))
+            pair = [cells.get(f"open-{rate}|{t}") for t in targets]
+            if all(pair):
+                found[label] = [
+                    (
+                        fmean(r["compliant_per_s"]["v2"] for r in entry["repetitions"]),
+                        sum(
+                            r[k]
+                            for r in entry["repetitions"]
+                            for k in ("failed", "timeout", "cancelled", "dropped", "rejected")
+                        )
+                        / entry["offered"],
+                    )
+                    for entry in pair
+                ]
+        (before, _), (after, unfinished) = found["new"]
+        repeat = found.get("new confirm (disjoint)")
+        note = ""
+        if device == "GPU" and unfinished > 0.01:
+            note = f" (**fails**: {unfinished:.0%} unfinished)"
+        again = f"{repeat[0][0]:.3f} \u2192 {repeat[1][0]:.3f}" if repeat else "not run"
+        lines.append(f"| {device}, {rate} | {before:.3f} | {after:.3f}{note} | {again} |")
+    return lines
+
+
+def replace_block(text: str, name: str, body: list[str]) -> str:
+    opening, closing = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    start, end = text.index(opening), text.index(closing) + len(closing)
+    return text[:start] + "\n".join([opening, "", *body, "", closing]) + text[end:]
+
+
 def main() -> None:
     gpu, gpu_pending = tables(GPU, ("R1", "R3"), ["open-1.0", "open-2.0", "open-0.5", "open-0.25"])
     cpu, cpu_pending = tables(CPU, ("Q64", "Q1"), ["open-0.30"], completion_limit=False)
@@ -139,12 +183,11 @@ def main() -> None:
     (ROOT / "docs" / "CORRECTED_RESULTS.md").write_text("\n".join(doc), "utf-8", newline="\n")
 
     head, _ = tables(GPU, ("R1", "R3"), ["open-1.0", "open-2.0"])
-    block = ["<!-- results:start -->", "", *head, status, "", "<!-- results:end -->"]
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    start = text.index("<!-- results:start -->")
-    end = text.index("<!-- results:end -->") + len("<!-- results:end -->")
-    readme.write_text(text[:start] + "\n".join(block) + text[end:], "utf-8", newline="\n")
+    text = replace_block(text, "results", [*head, status])
+    text = replace_block(text, "summary", summary())
+    readme.write_text(text, "utf-8", newline="\n")
     print(status)
 
 
